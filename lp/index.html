@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>やきたて！まるパン だいぼうけん</title>
+<meta name="description" content="てきを すいこんで へんしん！ まるパンが カレーパン・アンパン・メロンパン・ウインナーパンに なって、パンの くに・うみ・いわやまを ぼうけんする 2D アクションゲーム。ブラウザで むりょうで あそべます。">
+<meta name="theme-color" content="#f6b85a">
+<meta property="og:title" content="やきたて！まるパン だいぼうけん">
+<meta property="og:description" content="てきを すいこんで へんしん！ パンの せかいを ぼうけんする 2D アクション。ブラウザで むりょうで あそべます。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23c47530'/%3E%3Cstop offset='.55' stop-color='%23e8a85a'/%3E%3Cstop offset='1' stop-color='%23f9deaa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 46C4 20 17 4 32 4s28 16 28 42c0 6-6 7-28 7S4 52 4 46z' fill='url(%23b)' stroke='%237a431a' stroke-width='4'/%3E%3Cellipse cx='24' cy='31' rx='3.4' ry='5' fill='%233a1c08'/%3E%3Cellipse cx='40' cy='31' rx='3.4' ry='5' fill='%233a1c08'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- まるパンたち（ページの なかで つかいまわす） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-plain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c47530"/><stop offset=".55" stop-color="#e8a85a"/><stop offset="1" stop-color="#f9deaa"/></linearGradient>
+    <linearGradient id="g-curry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b0581a"/><stop offset=".55" stop-color="#d98a3a"/><stop offset="1" stop-color="#f0c278"/></linearGradient>
+    <linearGradient id="g-anko" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e3414"/><stop offset=".55" stop-color="#a2582a"/><stop offset="1" stop-color="#ebbd80"/></linearGradient>
+    <linearGradient id="g-melon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c050"/><stop offset=".55" stop-color="#f2da84"/><stop offset="1" stop-color="#fcf0c4"/></linearGradient>
+    <linearGradient id="g-wiener" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c27a32"/><stop offset=".55" stop-color="#e5a75e"/><stop offset="1" stop-color="#f8dca6"/></linearGradient>
+    <symbol id="face" viewBox="0 0 64 56">
+      <ellipse cx="24" cy="31" rx="3.4" ry="5" fill="#3a1c08"/>
+      <ellipse cx="40" cy="31" rx="3.4" ry="5" fill="#3a1c08"/>
+      <circle cx="25.2" cy="29" r="1.2" fill="#fff"/><circle cx="41.2" cy="29" r="1.2" fill="#fff"/>
+      <ellipse cx="16" cy="39" rx="4.5" ry="2.6" fill="#f2836f" opacity=".55"/>
+      <ellipse cx="48" cy="39" rx="4.5" ry="2.6" fill="#f2836f" opacity=".55"/>
+      <path d="M28.5 39q3.5 3.6 7 0" fill="none" stroke="#3a1c08" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="bun-plain" viewBox="0 0 64 56">
+      <path d="M4 46C4 20 17 4 32 4s28 16 28 42c0 6-6 7-28 7S4 52 4 46z" fill="url(#g-plain)" stroke="#7a431a" stroke-width="3"/>
+      <ellipse cx="22" cy="14" rx="7" ry="3.5" fill="#fff" opacity=".35" transform="rotate(-24 22 14)"/>
+      <use href="#face"/>
+    </symbol>
+    <symbol id="bun-curry" viewBox="0 0 64 56">
+      <path d="M3 44C3 22 16 8 32 8s29 14 29 36c0 7-7 9-29 9S3 51 3 44z" fill="url(#g-curry)" stroke="#6a3510" stroke-width="3"/>
+      <g fill="#8a4514" opacity=".55"><circle cx="18" cy="18" r="1.6"/><circle cx="30" cy="13" r="1.6"/><circle cx="44" cy="17" r="1.6"/><circle cx="52" cy="26" r="1.6"/><circle cx="12" cy="28" r="1.6"/></g>
+      <use href="#face"/>
+    </symbol>
+    <symbol id="bun-anko" viewBox="0 0 64 56">
+      <path d="M4 46C4 20 17 4 32 4s28 16 28 42c0 6-6 7-28 7S4 52 4 46z" fill="url(#g-anko)" stroke="#43200a" stroke-width="3"/>
+      <ellipse cx="32" cy="12" rx="5" ry="2.6" fill="#f3e6cf"/>
+      <use href="#face"/>
+    </symbol>
+    <symbol id="bun-melon" viewBox="0 0 64 56">
+      <path d="M4 46C4 20 17 4 32 4s28 16 28 42c0 6-6 7-28 7S4 52 4 46z" fill="url(#g-melon)" stroke="#8a6a20" stroke-width="3"/>
+      <g stroke="#c9a23a" stroke-width="1.6" opacity=".7" fill="none"><path d="M14 12l30 30M26 6l30 30M8 24l22 22M42 6L12 36M54 14L22 46M58 30L42 46"/></g>
+      <use href="#face"/>
+    </symbol>
+    <symbol id="bun-wiener" viewBox="0 0 64 56">
+      <path d="M3 44C3 24 16 12 32 12s29 12 29 32c0 7-7 9-29 9S3 51 3 44z" fill="url(#g-wiener)" stroke="#7a431a" stroke-width="3"/>
+      <rect x="0" y="16" width="64" height="11" rx="5.5" fill="#d0503a" stroke="#8a2a1a" stroke-width="2"/>
+      <path d="M10 13l4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4" fill="none" stroke="#f2c230" stroke-width="2.4" stroke-linejoin="round"/>
+      <use href="#face"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-plain"/></svg><span>やきたて！まるパン だいぼうけん</span></a>
+    <nav aria-label="ページの なか">
+      <a class="link" href="#henshin">へんしん</a>
+      <a class="link" href="#world">ステージ</a>
+      <a class="link" href="#howto">あそびかた</a>
+      <a class="lang" href="en.html" lang="en" hreflang="en">English</a>
+      <a class="btn play" href="../index.html?lang=ja">あそぶ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== ヒーロー ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="text">
+        <h1><span class="logo-1">やきたて！</span><span class="logo-2"><span class="nb">まるパン</span> <span class="nb">だいぼうけん</span></span></h1>
+        <p class="catch"><span class="nb">てきを すいこんで、</span><span class="nb">パンに へんしん！</span></p>
+        <p class="lead"><span class="nb">まんまるの パンが しゅじんこう。</span><span class="nb">カレーパンや メロンパンに なって、</span><span class="nb">パンの せかいを ぼうけんする</span> <span class="nb">2D アクションゲームです。</span></p>
+        <div class="cta">
+          <a class="btn play" href="../index.html?lang=ja"><span class="tri" aria-hidden="true"></span>ブラウザで あそぶ</a>
+          <a class="btn ghost" href="#henshin">どんな ゲーム？</a>
+        </div>
+        <ul class="chips" aria-label="とくちょう">
+          <li>むりょう</li>
+          <li>インストール なし</li>
+          <li>パソコン・スマホ</li>
+          <li>にほんご / English</li>
+        </ul>
+      </div>
+      <figure class="screen">
+        <img src="img/title.jpg" alt="タイトルがめん。こむぎばたけに まるパン・カレーパン・アンパン・メロンパン・ウインナーパンが ならんでいる" width="1280" height="720">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== すいこみ ===== -->
+  <section class="section" id="suikomi">
+    <div class="wrap suck">
+      <figure class="screen">
+        <img src="img/inhale.jpg" alt="まるパンが おおきく くちを あけて、カレーの てきを すいこんでいる" width="720" height="450" loading="lazy">
+      </figure>
+      <div>
+        <p class="eyebrow"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-plain"/></svg>すいこみ</p>
+        <h2><span class="nb">すって、たべて、</span><span class="nb"><em>へんしん！</em></span></h2>
+        <ol class="steps">
+          <li><b><kbd>X</kbd> を ながおしして すいこむ</b><span>まるパンは くちを あけて、まえの てきを すいこめます。</span></li>
+          <li><b>ぐざいを たべると へんしん</b><span>カレー・あんこ・メロン・ウインナーの てきを すいこむと、その パンに なれます。</span></li>
+          <li><b><kbd>↓</kbd> で はきだして もとに もどる</b><span>はきだした ぐざいは まえに とんで、てきに あたります。</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== へんしん ===== -->
+  <section class="section stripe" id="henshin">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">へんしん</p>
+        <h2><span class="nb">4つの パンで、</span><span class="nb">こうげきが <em>がらりと かわる</em></span></h2>
+        <p><span class="nb">ばめんに あわせて、</span><span class="nb">つかいやすい パンを えらぼう。</span></p>
+      </div>
+      <div class="forms">
+        <article class="form curry">
+          <figure><img src="img/curry.jpg" alt="カレーパンが ひを ふいて てきを やっつけている" width="720" height="450" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><svg class="bun" style="font-size:34px" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-curry"/></svg><h3>カレーパン</h3><span class="tag">ファイヤーブレス</span></div>
+            <p class="how"><kbd>X</kbd> ながおし</p>
+            <p>くちから ひを ふいて、まえに いる てきを まとめて こんがり やっつける。</p>
+          </div>
+        </article>
+        <article class="form anko">
+          <figure><img src="img/anko.jpg" alt="アンパンが おおきく なって ごろごろ ころがり、ラスクブロックを こわしている" width="720" height="450" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><svg class="bun" style="font-size:34px" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-anko"/></svg><h3>アンパン</h3><span class="tag">ごろごろアタック</span></div>
+            <p class="how"><kbd>X</kbd></p>
+            <p>おおきく なって ごろごろ ころがる。かたい ラスクブロックも こなごなに。</p>
+          </div>
+        </article>
+        <article class="form melon">
+          <figure><img src="img/melon.jpg" alt="メロンパンが クッキーの ブーメランを なげている" width="720" height="450" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><svg class="bun" style="font-size:34px" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-melon"/></svg><h3>メロンパン</h3><span class="tag">クッキーブーメラン</span></div>
+            <p class="how"><kbd>X</kbd></p>
+            <p>クッキーを なげると、くるっと もどって くる。はなれた てきにも とどく。</p>
+          </div>
+        </article>
+        <article class="form wiener">
+          <figure><img src="img/wiener.jpg" alt="ウインナーパンが ながい ウインナーの むちを ふっている" width="720" height="450" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><svg class="bun" style="font-size:34px" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-wiener"/></svg><h3>ウインナーパン</h3><span class="tag">ウインナーむち</span></div>
+            <p class="how"><kbd>X</kbd></p>
+            <p>ながーい ウインナーを むちに して、とおくの てきや ブロックを ぴしっ！</p>
+          </div>
+        </article>
+      </div>
+      <p class="note"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-plain"/></svg><span>へんしんした すがたは、おなじ エリアの つぎの ステージにも もちこせます。きにいった パンで すすもう！</span></p>
+    </div>
+  </section>
+
+  <!-- ===== ステージ ===== -->
+  <section class="section" id="world">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">ステージ</p>
+        <h2><span class="nb">3つの エリア、</span><span class="nb"><em>9つの ステージ</em></span></h2>
+        <p><span class="nb">パンの くにから うみの そこ、</span><span class="nb">くもの うえの いわやままで。</span></p>
+      </div>
+      <div class="areas">
+        <article class="area a1">
+          <figure><img src="img/area1.jpg" alt="こむぎばたけの ステージ。かざぐるまと バゲットの あしば" width="1280" height="720" loading="lazy"></figure>
+          <div class="body">
+            <span class="no">エリア 1</span>
+            <h3>パンの くに</h3>
+            <p>パンこうぼうから こむぎばたけへ。ふかふかの パンきじで ボヨーンと とびはねよう。</p>
+            <ul class="stages">
+              <li><span class="n">1-1</span>パン工房の朝</li>
+              <li><span class="n">1-2</span>こむぎばたけ</li>
+              <li><span class="n">1-3</span>こげこげオーブン城 <span class="boss-mark">ボス</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="area a2">
+          <figure><img src="img/area2.jpg" alt="うみの そこの ステージ。あおい みずの なかに かいそうと あわ" width="1280" height="720" loading="lazy"></figure>
+          <div class="body">
+            <span class="no">エリア 2</span>
+            <h3>うみの せかい</h3>
+            <p>みずの なかは すいすい およいで すすむ。<b>あわ</b>が なくなると ふやけちゃう！ シャボンで あわを ほきゅうしよう。</p>
+            <ul class="stages">
+              <li><span class="n">2-1</span>ぷくぷく うみのそこ</li>
+              <li><span class="n">2-2</span>ゆらゆら サンゴしょう</li>
+              <li><span class="n">2-3</span>まっくら しんかい <span class="boss-mark">ボス</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="area a3">
+          <figure><img src="img/area3.jpg" alt="くもの うえの がけの ステージ。たかい いわかべと バゲットの あしば" width="1280" height="720" loading="lazy"></figure>
+          <div class="body">
+            <span class="no">エリア 3</span>
+            <h3>ゴツゴツ いわやま</h3>
+            <p>うえへ うえへと のぼる、たてに ながい ステージ。おちてくる ズシンいわや ぺったんいわに ちゅうい！</p>
+            <ul class="stages">
+              <li><span class="n">3-1</span>ゴツゴツ さかみち</li>
+              <li><span class="n">3-2</span>くもの うえの がけ</li>
+              <li><span class="n">3-3</span>いただきの こげこげ大王 <span class="boss-mark">ボス</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ボス ===== -->
+  <section class="section boss" id="boss">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">ボス</p>
+        <h2><span class="nb">こげこげ大王を</span><span class="nb"><em>3かい</em> やっつけろ！</span></h2>
+        <p><span class="nb">パンの せかいを こがそうとする こげこげ大王。</span><span class="nb">エリアごとに ちがう たたかいかたで まちうけている。</span></p>
+      </div>
+      <div class="bosses">
+        <article class="bosscard">
+          <img src="img/boss1.jpg" alt="オーブン城に こげこげ大王が あらわれた" width="1280" height="720" loading="lazy">
+          <div class="body">
+            <span class="where">1-3 こげこげオーブン城</span>
+            <h3>こげこげ大王 あらわる！</h3>
+            <p>へんしんパワーで まっこうしょうぶ。</p>
+          </div>
+        </article>
+        <article class="bosscard">
+          <img src="img/boss2.jpg" alt="まっくらな しんかいで あわに つつまれた こげこげ大王" width="1280" height="720" loading="lazy">
+          <div class="body">
+            <span class="where">2-3 まっくら しんかい</span>
+            <h3>あわに つつまれた 大王</h3>
+            <p>まもりの あわを こわせば かちだ！</p>
+          </div>
+        </article>
+        <article class="bosscard">
+          <img src="img/boss3.jpg" alt="ゆうやけの やまの いただきで まちうける こげこげ大王" width="1280" height="720" loading="lazy">
+          <div class="body">
+            <span class="where">3-3 いただき</span>
+            <h3>いただきの けっせん</h3>
+            <p>つぶされないように にげまわりながら たたかおう。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== あつめよう ===== -->
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">あつめよう</p>
+        <h2>ぼうけんの おたすけ</h2>
+      </div>
+      <div class="items">
+        <div class="item">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="9" ry="16" fill="#f2c048" stroke="#a8741c" stroke-width="3" transform="rotate(28 24 24)"/><path d="M19 13q5 11 10 22" stroke="#a8741c" stroke-width="2" fill="none" opacity=".6"/></svg>
+          <b>こむぎ</b><span>50こ あつめるごとに げんき +1</span>
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41S7 30 7 18c0-6 4-10 9-10 4 0 7 2 8 5 1-3 4-5 8-5 5 0 9 4 9 10 0 12-17 23-17 23z" fill="#ee4f6a" stroke="#a8243c" stroke-width="3" stroke-linejoin="round"/><ellipse cx="16" cy="17" rx="3" ry="2" fill="#fff" opacity=".6"/></svg>
+          <b>いちごジャム</b><span>げんきが 2つ かいふく</span>
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="6" width="4" height="36" rx="2" fill="#8a5a2a"/><path d="M16 8h22l-6 8 6 8H16z" fill="#4aa564" stroke="#2c7a42" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="14" cy="42" rx="9" ry="3" fill="#d9b98a"/></svg>
+          <b>チェックポイント</b><span>やられても ここから やりなおせる</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== あそびかた ===== -->
+  <section class="section" id="howto">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">あそびかた</p>
+        <h2><span class="nb">キーボードでも、</span><span class="nb">スマホでも</span></h2>
+      </div>
+      <div class="howto">
+        <div class="panel">
+          <h3><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="7" width="24" height="15" rx="3" fill="none" stroke="#c47530" stroke-width="2.5"/><path d="M6 11h2M10 11h2M14 11h2M18 11h2M9 17h10" stroke="#c47530" stroke-width="2.5" stroke-linecap="round"/></svg>パソコン（キーボード）</h3>
+          <table class="keys">
+            <tr><th><kbd>←</kbd><kbd>→</kbd></th><td>いどう</td></tr>
+            <tr><th><kbd>Z</kbd> / <kbd>スペース</kbd></th><td>ジャンプ（ながおしで ふんわり）。みずの なかでは およぐ</td></tr>
+            <tr><th><kbd>X</kbd></th><td>ながおしで すいこみ。へんしん ちゅうは こうげき</td></tr>
+            <tr><th><kbd>↓</kbd> / <kbd>C</kbd></th><td>ぐざいを はきだして まるパンに もどる</td></tr>
+            <tr><th><kbd>P</kbd></th><td>ポーズ</td></tr>
+            <tr><th><kbd>M</kbd></th><td>おとの オン / オフ</td></tr>
+          </table>
+        </div>
+        <div class="panel">
+          <h3><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="7" y="2" width="14" height="24" rx="3" fill="none" stroke="#c47530" stroke-width="2.5"/><path d="M12 22h4" stroke="#c47530" stroke-width="2.5" stroke-linecap="round"/></svg>スマホ・タブレット</h3>
+          <div class="pads">
+            <div class="pad"><i>◀ ▶</i>いどう</div>
+            <div class="pad"><i>ジャンプ</i>ジャンプ</div>
+            <div class="pad"><i>すう</i>すいこみ・こうげき</div>
+            <div class="pad"><i>はく</i>はきだす</div>
+          </div>
+          <p class="small">がめんに ボタンが でてきます。よこむきが おすすめ。<br>タイトルがめんで <kbd>L</kbd> を おすと English に きりかわります。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== おうちの かたへ ===== -->
+  <section class="section alt">
+    <div class="wrap parents">
+      <div class="sec-head">
+        <p class="eyebrow">おうちの かたへ</p>
+        <h2>ブラウザで すぐに あそべます</h2>
+      </div>
+      <ul>
+        <li>無料で、インストールや会員登録は不要です。</li>
+        <li>パソコンはキーボード、スマートフォン・タブレットはタッチで操作できます。</li>
+        <li>ゲーム内の文字はひらがな・カタカナ中心で、小さなお子さんにも読みやすくしています。</li>
+        <li>日本語と英語を切り替えられます。</li>
+        <li>全3エリア・9ステージ。やられても、ステージの途中のチェックポイントからやり直せます。</li>
+        <li>ポーズメニュー（<kbd>P</kbd>）から、ステージの最初やタイトルにいつでも戻れます。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== さいご ===== -->
+  <section class="final">
+    <div class="wrap">
+      <div class="buns" aria-hidden="true">
+        <svg class="hop" viewBox="0 0 64 56"><use href="#bun-curry"/></svg>
+        <svg class="hop" viewBox="0 0 64 56"><use href="#bun-anko"/></svg>
+        <svg class="hop" viewBox="0 0 64 56"><use href="#bun-plain"/></svg>
+        <svg class="hop" viewBox="0 0 64 56"><use href="#bun-melon"/></svg>
+        <svg class="hop" viewBox="0 0 64 56"><use href="#bun-wiener"/></svg>
+      </div>
+      <h2><span class="nb">さあ、</span><span class="nb">やきたての ぼうけんへ！</span></h2>
+      <p>こんがり おいしく、パンの せかいを まもろう。</p>
+      <a class="btn play" href="../index.html?lang=ja"><span class="tri" aria-hidden="true"></span>ブラウザで あそぶ</a>
+      <small>むりょう・インストール なし</small>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>やきたて！まるパン だいぼうけん · © 2026 tomozo</span>
+    <a href="../index.html?lang=ja">ゲームを ひらく</a>
+  </div>
+</footer>
+
+</body>
+</html>

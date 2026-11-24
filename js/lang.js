@@ -7,6 +7,8 @@
 const LANGS=['ja','en'];
 const LANG_KEY='pan2-lang';
 let LANG=(()=>{
+  // index.html?lang=en のように URL で えらべる（LP の リンクから つかう）
+  try{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))return q;}catch(_){}
   try{const s=localStorage.getItem(LANG_KEY);if(LANGS.includes(s))return s;}catch(_){}
   return /^ja\b/i.test(navigator.language||'')?'ja':'en';
 })();

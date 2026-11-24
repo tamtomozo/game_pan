@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresh Baked! Round Bun's Big Adventure</title>
+<meta name="description" content="Inhale enemies and transform! Become a Curry Bun, Bean Bun, Melon Bun or Sausage Bun and adventure through Bread Land, the ocean and a rocky mountain in this 2D action game. Free to play in your browser.">
+<meta name="theme-color" content="#f6b85a">
+<meta property="og:title" content="Fresh Baked! Round Bun's Big Adventure">
+<meta property="og:description" content="Inhale enemies and transform into different buns! A 2D action adventure you can play free in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/en/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23c47530'/%3E%3Cstop offset='.55' stop-color='%23e8a85a'/%3E%3Cstop offset='1' stop-color='%23f9deaa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 46C4 20 17 4 32 4s28 16 28 42c0 6-6 7-28 7S4 52 4 46z' fill='url(%23b)' stroke='%237a431a' stroke-width='4'/%3E%3Cellipse cx='24' cy='31' rx='3.4' ry='5' fill='%233a1c08'/%3E%3Cellipse cx='40' cy='31' rx='3.4' ry='5' fill='%233a1c08'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* English-only tweaks */
+  .eyebrow { letter-spacing: .08em; text-transform: uppercase; }
+  .logo-1 { font-size: .5em; }
+  .hero h1 { font-size: clamp(36px, 5vw, 58px); }
+  .sec-head p, .hero .lead { text-wrap: pretty; }
+</style>
+</head>
+<body>
+
+<!-- Buns (reused on this page) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-plain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c47530"/><stop offset=".55" stop-color="#e8a85a"/><stop offset="1" stop-color="#f9deaa"/></linearGradient>
+    <linearGradient id="g-curry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b0581a"/><stop offset=".55" stop-color="#d98a3a"/><stop offset="1" stop-color="#f0c278"/></linearGradient>
+    <linearGradient id="g-anko" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e3414"/><stop offset=".55" stop-color="#a2582a"/><stop offset="1" stop-color="#ebbd80"/></linearGradient>
+    <linearGradient id="g-melon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c050"/><stop offset=".55" stop-color="#f2da84"/><stop offset="1" stop-color="#fcf0c4"/></linearGradient>
+    <linearGradient id="g-wiener" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c27a32"/><stop offset=".55" stop-color="#e5a75e"/><stop offset="1" stop-color="#f8dca6"/></linearGradient>
+    <symbol id="face" viewBox="0 0 64 56">
+      <ellipse cx="24" cy="31" rx="3.4" ry="5" fill="#3a1c08"/>
+      <ellipse cx="40" cy="31" rx="3.4" ry="5" fill="#3a1c08"/>
+      <circle cx="25.2" cy="29" r="1.2" fill="#fff"/><circle cx="41.2" cy="29" r="1.2" fill="#fff"/>
+      <ellipse cx="16" cy="39" rx="4.5" ry="2.6" fill="#f2836f" opacity=".55"/>
+      <ellipse cx="48" cy="39" rx="4.5" ry="2.6" fill="#f2836f" opacity=".55"/>
+      <path d="M28.5 39q3.5 3.6 7 0" fill="none" stroke="#3a1c08" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="bun-plain" viewBox="0 0 64 56">
+      <path d="M4 46C4 20 17 4 32 4s28 16 28 42c0 6-6 7-28 7S4 52 4 46z" fill="url(#g-plain)" stroke="#7a431a" stroke-width="3"/>
+      <ellipse cx="22" cy="14" rx="7" ry="3.5" fill="#fff" opacity=".35" transform="rotate(-24 22 14)"/>
+      <use href="#face"/>
+    </symbol>
+    <symbol id="bun-curry" viewBox="0 0 64 56">
+      <path d="M3 44C3 22 16 8 32 8s29 14 29 36c0 7-7 9-29 9S3 51 3 44z" fill="url(#g-curry)" stroke="#6a3510" stroke-width="3"/>
+      <g fill="#8a4514" opacity=".55"><circle cx="18" cy="18" r="1.6"/><circle cx="30" cy="13" r="1.6"/><circle cx="44" cy="17" r="1.6"/><circle cx="52" cy="26" r="1.6"/><circle cx="12" cy="28" r="1.6"/></g>
+      <use href="#face"/>
+    </symbol>
+    <symbol id="bun-anko" viewBox="0 0 64 56">
+      <path d="M4 46C4 20 17 4 32 4s28 16 28 42c0 6-6 7-28 7S4 52 4 46z" fill="url(#g-anko)" stroke="#43200a" stroke-width="3"/>
+      <ellipse cx="32" cy="12" rx="5" ry="2.6" fill="#f3e6cf"/>
+      <use href="#face"/>
+    </symbol>
+    <symbol id="bun-melon" viewBox="0 0 64 56">
+      <path d="M4 46C4 20 17 4 32 4s28 16 28 42c0 6-6 7-28 7S4 52 4 46z" fill="url(#g-melon)" stroke="#8a6a20" stroke-width="3"/>
+      <g stroke="#c9a23a" stroke-width="1.6" opacity=".7" fill="none"><path d="M14 12l30 30M26 6l30 30M8 24l22 22M42 6L12 36M54 14L22 46M58 30L42 46"/></g>
+      <use href="#face"/>
+    </symbol>
+    <symbol id="bun-wiener" viewBox="0 0 64 56">
+      <path d="M3 44C3 24 16 12 32 12s29 12 29 32c0 7-7 9-29 9S3 51 3 44z" fill="url(#g-wiener)" stroke="#7a431a" stroke-width="3"/>
+      <rect x="0" y="16" width="64" height="11" rx="5.5" fill="#d0503a" stroke="#8a2a1a" stroke-width="2"/>
+      <path d="M10 13l4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4" fill="none" stroke="#f2c230" stroke-width="2.4" stroke-linejoin="round"/>
+      <use href="#face"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-plain"/></svg><span>Round Bun's Big Adventure</span></a>
+    <nav aria-label="On this page">
+      <a class="link" href="#transform">Transform</a>
+      <a class="link" href="#world">Stages</a>
+      <a class="link" href="#howto">How to play</a>
+      <a class="lang" href="index.html" lang="ja" hreflang="ja">日本語</a>
+      <a class="btn play" href="../index.html?lang=en">Play</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="text">
+        <h1><span class="logo-1">Fresh Baked!</span><span class="logo-2"><span class="nb">Round Bun's</span> <span class="nb">Big Adventure</span></span></h1>
+        <p class="catch">Inhale enemies. Turn into a new bun!</p>
+        <p class="lead">You play as a little round bun. Become a Curry Bun, a Melon Bun and more, and adventure across the world of bread in this 2D action game.</p>
+        <div class="cta">
+          <a class="btn play" href="../index.html?lang=en"><span class="tri" aria-hidden="true"></span>Play in your browser</a>
+          <a class="btn ghost" href="#inhale">What's it like?</a>
+        </div>
+        <ul class="chips" aria-label="Features">
+          <li>Free</li>
+          <li>No install</li>
+          <li>PC &amp; phone</li>
+          <li>English / 日本語</li>
+        </ul>
+      </div>
+      <figure class="screen">
+        <img src="img/en/title.jpg" alt="Title screen: Round Bun, Curry Bun, Bean Bun, Melon Bun and Sausage Bun lined up in a wheat field" width="1280" height="720">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Inhale ===== -->
+  <section class="section" id="inhale">
+    <div class="wrap suck">
+      <figure class="screen">
+        <img src="img/inhale.jpg" alt="Round Bun opens its mouth wide and inhales a curry enemy" width="720" height="450" loading="lazy">
+      </figure>
+      <div>
+        <p class="eyebrow"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-plain"/></svg>Inhale</p>
+        <h2>Inhale it, eat it, <em>transform!</em></h2>
+        <ol class="steps">
+          <li><b>Hold <kbd>X</kbd> to inhale</b><span>Round Bun opens wide and sucks in the enemy in front.</span></li>
+          <li><b>Eat a filling to transform</b><span>Inhale a curry, bean paste, melon or sausage enemy to become that kind of bun.</span></li>
+          <li><b>Press <kbd>↓</kbd> to spit it out</b><span>The filling shoots forward and hits enemies, and you turn back into Round Bun.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Transform ===== -->
+  <section class="section stripe" id="transform">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Transform</p>
+        <h2>Four buns, <em>four ways to fight</em></h2>
+        <p>Pick the bun that fits the moment.</p>
+      </div>
+      <div class="forms">
+        <article class="form curry">
+          <figure><img src="img/curry.jpg" alt="Curry Bun breathes fire at enemies" width="720" height="450" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><svg class="bun" style="font-size:34px" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-curry"/></svg><h3>Curry Bun</h3><span class="tag">Fire Breath</span></div>
+            <p class="how">Hold <kbd>X</kbd></p>
+            <p>Breathe fire and toast every enemy in front of you.</p>
+          </div>
+        </article>
+        <article class="form anko">
+          <figure><img src="img/anko.jpg" alt="Bean Bun grows big and rolls, smashing rusk blocks" width="720" height="450" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><svg class="bun" style="font-size:34px" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-anko"/></svg><h3>Bean Bun</h3><span class="tag">Big Roll</span></div>
+            <p class="how"><kbd>X</kbd></p>
+            <p>Grow big and roll! Even hard rusk blocks crumble.</p>
+          </div>
+        </article>
+        <article class="form melon">
+          <figure><img src="img/melon.jpg" alt="Melon Bun throws a cookie boomerang" width="720" height="450" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><svg class="bun" style="font-size:34px" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-melon"/></svg><h3>Melon Bun</h3><span class="tag">Cookie Boomerang</span></div>
+            <p class="how"><kbd>X</kbd></p>
+            <p>Throw a cookie that spins back to you. Great for enemies far away.</p>
+          </div>
+        </article>
+        <article class="form wiener">
+          <figure><img src="img/wiener.jpg" alt="Sausage Bun swings a long sausage whip" width="720" height="450" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><svg class="bun" style="font-size:34px" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-wiener"/></svg><h3>Sausage Bun</h3><span class="tag">Sausage Whip</span></div>
+            <p class="how"><kbd>X</kbd></p>
+            <p>Crack a loooong sausage whip at faraway enemies and blocks!</p>
+          </div>
+        </article>
+      </div>
+      <p class="note"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-plain"/></svg><span>Your bun form carries over to the next stage in the same area. Keep going with your favorite!</span></p>
+    </div>
+  </section>
+
+  <!-- ===== Stages ===== -->
+  <section class="section" id="world">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Stages</p>
+        <h2>3 areas, <em>9 stages</em></h2>
+        <p>From Bread Land to the bottom of the sea, all the way up a mountain above the clouds.</p>
+      </div>
+      <div class="areas">
+        <article class="area a1">
+          <figure><img src="img/en/area1.jpg" alt="The Wheat Fields stage, with a windmill and baguette platforms" width="1280" height="720" loading="lazy"></figure>
+          <div class="body">
+            <span class="no">Area 1</span>
+            <h3>Bread Land</h3>
+            <p>From the bakery out to the wheat fields. Boing off soft dough pads to bounce up high!</p>
+            <ul class="stages">
+              <li><span class="n">1-1</span>Bakery Morning</li>
+              <li><span class="n">1-2</span>Wheat Fields</li>
+              <li><span class="n">1-3</span>Burnt Oven Castle <span class="boss-mark">Boss</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="area a2">
+          <figure><img src="img/en/area2.jpg" alt="The Bubbly Seafloor stage, with seaweed and bubbles in blue water" width="1280" height="720" loading="lazy"></figure>
+          <div class="body">
+            <span class="no">Area 2</span>
+            <h3>Ocean World</h3>
+            <p>Swim through the water! Run out of <b>air</b> and you get soggy, so grab bubbles to refill.</p>
+            <ul class="stages">
+              <li><span class="n">2-1</span>Bubbly Seafloor</li>
+              <li><span class="n">2-2</span>Swaying Coral Reef</li>
+              <li><span class="n">2-3</span>Pitch-Dark Deep Sea <span class="boss-mark">Boss</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="area a3">
+          <figure><img src="img/en/area3.jpg" alt="The Cliffs Above the Clouds stage, with a tall rock wall and baguette ledges" width="1280" height="720" loading="lazy"></figure>
+          <div class="body">
+            <span class="no">Area 3</span>
+            <h3>Rocky Mountain</h3>
+            <p>Tall stages where you climb up, up, up. Watch out for Thud Rocks and Stomper Rocks!</p>
+            <ul class="stages">
+              <li><span class="n">3-1</span>Rocky Slope</li>
+              <li><span class="n">3-2</span>Cliffs Above the Clouds</li>
+              <li><span class="n">3-3</span>Burnt King of the Peak <span class="boss-mark">Boss</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Boss ===== -->
+  <section class="section boss" id="boss">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Boss</p>
+        <h2>Beat the Burnt King <em>3 times!</em></h2>
+        <p>The Burnt King wants to burn the whole bread world. He's waiting in every area, and each fight is different.</p>
+      </div>
+      <div class="bosses">
+        <article class="bosscard">
+          <img src="img/en/boss1.jpg" alt="The Burnt King appears in the oven castle" width="1280" height="720" loading="lazy">
+          <div class="body">
+            <span class="where">1-3 Burnt Oven Castle</span>
+            <h3>The Burnt King appears!</h3>
+            <p>Use your bread powers to beat him.</p>
+          </div>
+        </article>
+        <article class="bosscard">
+          <img src="img/en/boss2.jpg" alt="The Burnt King wrapped in a bubble in the dark deep sea" width="1280" height="720" loading="lazy">
+          <div class="body">
+            <span class="where">2-3 Pitch-Dark Deep Sea</span>
+            <h3>The Burnt King in a bubble</h3>
+            <p>Pop his bubble shield to win!</p>
+          </div>
+        </article>
+        <article class="bosscard">
+          <img src="img/en/boss3.jpg" alt="The Burnt King waits at the mountain peak at sunset" width="1280" height="720" loading="lazy">
+          <div class="body">
+            <span class="where">3-3 The Peak</span>
+            <h3>Showdown at the peak</h3>
+            <p>Run so you don't get squashed, and fight back!</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Collect ===== -->
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Collect</p>
+        <h2>Help on your adventure</h2>
+      </div>
+      <div class="items">
+        <div class="item">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="9" ry="16" fill="#f2c048" stroke="#a8741c" stroke-width="3" transform="rotate(28 24 24)"/><path d="M19 13q5 11 10 22" stroke="#a8741c" stroke-width="2" fill="none" opacity=".6"/></svg>
+          <b>Wheat</b><span>Every 50 gives you +1 health</span>
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41S7 30 7 18c0-6 4-10 9-10 4 0 7 2 8 5 1-3 4-5 8-5 5 0 9 4 9 10 0 12-17 23-17 23z" fill="#ee4f6a" stroke="#a8243c" stroke-width="3" stroke-linejoin="round"/><ellipse cx="16" cy="17" rx="3" ry="2" fill="#fff" opacity=".6"/></svg>
+          <b>Strawberry Jam</b><span>Restores 2 health</span>
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="6" width="4" height="36" rx="2" fill="#8a5a2a"/><path d="M16 8h22l-6 8 6 8H16z" fill="#4aa564" stroke="#2c7a42" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="14" cy="42" rx="9" ry="3" fill="#d9b98a"/></svg>
+          <b>Checkpoint</b><span>If you get beaten, start again from here</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== How to play ===== -->
+  <section class="section" id="howto">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How to play</p>
+        <h2>Keyboard or touch</h2>
+      </div>
+      <div class="howto">
+        <div class="panel">
+          <h3><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="7" width="24" height="15" rx="3" fill="none" stroke="#c47530" stroke-width="2.5"/><path d="M6 11h2M10 11h2M14 11h2M18 11h2M9 17h10" stroke="#c47530" stroke-width="2.5" stroke-linecap="round"/></svg>PC (keyboard)</h3>
+          <table class="keys">
+            <tr><th><kbd>←</kbd><kbd>→</kbd></th><td>Move</td></tr>
+            <tr><th><kbd>Z</kbd> / <kbd>Space</kbd></th><td>Jump (hold to float). Swim in the water</td></tr>
+            <tr><th><kbd>X</kbd></th><td>Hold to inhale. Attack when transformed</td></tr>
+            <tr><th><kbd>↓</kbd> / <kbd>C</kbd></th><td>Spit out the filling and turn back</td></tr>
+            <tr><th><kbd>P</kbd></th><td>Pause</td></tr>
+            <tr><th><kbd>M</kbd></th><td>Sound on / off</td></tr>
+          </table>
+        </div>
+        <div class="panel">
+          <h3><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="7" y="2" width="14" height="24" rx="3" fill="none" stroke="#c47530" stroke-width="2.5"/><path d="M12 22h4" stroke="#c47530" stroke-width="2.5" stroke-linecap="round"/></svg>Phone &amp; tablet</h3>
+          <div class="pads">
+            <div class="pad"><i>◀ ▶</i>Move</div>
+            <div class="pad"><i>Jump</i>Jump</div>
+            <div class="pad"><i>Inhale</i>Inhale / attack</div>
+            <div class="pad"><i>Spit</i>Spit out</div>
+          </div>
+          <p class="small">Buttons appear on the screen. Landscape works best.<br>Press <kbd>L</kbd> on the title screen to switch to Japanese.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== For parents ===== -->
+  <section class="section alt">
+    <div class="wrap parents">
+      <div class="sec-head">
+        <p class="eyebrow">For parents</p>
+        <h2>Play right away in your browser</h2>
+      </div>
+      <ul>
+        <li>Free to play. No install and no sign-up.</li>
+        <li>Use the keyboard on a PC, or touch controls on phones and tablets.</li>
+        <li>Short, simple on-screen text that is easy for young children to read.</li>
+        <li>Switch between English and Japanese at any time on the title screen.</li>
+        <li>3 areas and 9 stages. If you get beaten, you restart from the last checkpoint in the stage.</li>
+        <li>The pause menu (<kbd>P</kbd>) lets you restart the stage or go back to the title at any time.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Final ===== -->
+  <section class="final">
+    <div class="wrap">
+      <div class="buns" aria-hidden="true">
+        <svg class="hop" viewBox="0 0 64 56"><use href="#bun-curry"/></svg>
+        <svg class="hop" viewBox="0 0 64 56"><use href="#bun-anko"/></svg>
+        <svg class="hop" viewBox="0 0 64 56"><use href="#bun-plain"/></svg>
+        <svg class="hop" viewBox="0 0 64 56"><use href="#bun-melon"/></svg>
+        <svg class="hop" viewBox="0 0 64 56"><use href="#bun-wiener"/></svg>
+      </div>
+      <h2>Your fresh-baked adventure awaits!</h2>
+      <p>Save the bread world, golden brown and delicious.</p>
+      <a class="btn play" href="../index.html?lang=en"><span class="tri" aria-hidden="true"></span>Play in your browser</a>
+      <small>Free · No install</small>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Fresh Baked! Round Bun's Big Adventure · © 2026 tomozo</span>
+    <a href="../index.html?lang=en">Open the game</a>
+  </div>
+</footer>
+
+</body>
+</html>
