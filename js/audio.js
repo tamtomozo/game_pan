@@ -65,6 +65,8 @@ const SFX={
   squash(){tone(320,0.22,'sawtooth',0.1,70);},
   melt(){tone(420+Math.random()*80,0.22,'sine',0.13,150);noise(0.2,0.05,600);},
   clink(){tone(1250,0.05,'square',0.05,1500);tone(1700,0.07,'triangle',0.06,null,0.04);},
+  grab(){tone(520,0.07,'square',0.06,980);noise(0.05,0.06,2600);},
+  fling(){tone(320,0.2,'triangle',0.11,900);noise(0.12,0.05,1800);},
   crumble(){noise(0.2,0.13,700);tone(150,0.1,'square',0.05,70);},
   fall(){tone(1500,0.8,'sine',0.07,250);},
   bigjump(){tone(140,0.3,'square',0.1,520);noise(0.15,0.08,900);},

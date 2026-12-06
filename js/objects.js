@@ -125,7 +125,7 @@ function updateObjs(){
   if(lv.dark&&lv.locked)lv.darkK+=(0.3-lv.darkK)*0.02;
 }
 function stageClear(){
-  const p=player;p.curX=0;G.state='clear';G.clearT=0;p.roll=0;p.whip=0;p.vx=0;
+  const p=player;p.curX=0;G.state='clear';G.clearT=0;p.roll=0;p.whip=0;p.swing=null;p.vx=0;
   stopBGM();sfx('fanfare');
   const bonus=1000+p.hp*200;G.score+=bonus;G.clearBonus=bonus;
   for(let i=0;i<70;i++)addP({type:'conf',x:cam.x+rand(0,W),y:cam.y-rand(0,120),vx:rand(-1,1),vy:rand(1,3),life:(rand(140,220))|0,size:rand(4,7),

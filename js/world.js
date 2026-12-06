@@ -27,7 +27,8 @@ function loadStage(i,cp){
   const S=STAGES[i];G.stage=i;G.theme=S.theme;
   const rows=buildRows(S.chunks,S.rows||ROWS);
   lv={w:rows[0].length,rows:rows.length,t:rows.map(r=>r.split('')),wob:{},arenaX:null,arenaCol:null,arenaRow:null,locked:false,water:!!S.water,ph:PHYS[S.water?'water':'land'],dark:!!S.dark,darkK:1,vents:[],
-    heat:{},heatT:{},melt:[],chocoBlockT:-99,chocoHintT:-999,chocoTextT:-99}; // チョコの かべ（js/gimmicks.js）
+    heat:{},heatT:{},melt:[],chocoBlockT:-99,chocoHintT:-999,chocoTextT:-99, // チョコの かべ（js/gimmicks.js）
+    hooks:[],hookHintT:-999}; // プレッツェルの フック（js/gimmicks.js）
   enemies=[];items=[];projs=[];parts=[];signs=[];checks=[];goal=null;boss=null;
   let start=null,si=0;
   for(let x=0;x<lv.w;x++)for(let y=0;y<lv.rows;y++){
@@ -37,6 +38,7 @@ function loadStage(i,cp){
     else if(c==='*')items.push({type:'grain',x:x*TS+8,y:y*TS+8,w:16,h:16,t:x*7});
     else if(c==='H')items.push({type:'heart',x:x*TS+5,y:y*TS+5,w:22,h:22,t:0});
     else if(c==='O')items.push({type:'air',x:x*TS+6,y:y*TS+6,w:20,h:20,t:x*5});
+    else if(c==='J')lv.hooks.push({x:x*TS+16,y:y*TS+16,wob:0});
     else if(c==='o')lv.vents.push({x:x*TS+16,y:(y+1)*TS,t:(x*37)%150});
     else if(c==='S')signs.push({x:x*TS+16,y:(y+1)*TS,text:S.signs[si++]||''});
     else if(c==='K')checks.push({x:x*TS+16,y:(y+1)*TS,on:false});

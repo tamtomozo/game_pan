@@ -39,6 +39,8 @@ function updatePlayer(){
   const f=p.form,move=(K.left?-1:0)+(K.right?1:0),wet=lv.water,ph=lv.ph;
   p.inhaling=f==='plain'&&actH&&p.hurtT<=0;
   const breathing=f==='curry'&&actH&&p.hurtT<=0;
+  // フックに ぶらさがっている あいだは ふりこの うごきだけ（js/gimmicks.js）
+  if(p.swing){updateSwing(p);springPlayer();p.walkT=0;return;}
 
   // はきだす
   if((P.down||P.spit)&&f!=='plain'&&p.hurtT<=0)spit();
@@ -46,7 +48,7 @@ function updatePlayer(){
   if(actP&&p.hurtT<=0){
     if(f==='anko'&&p.roll<=0&&p.rollCd<=0){p.roll=80;sfx('roll');p.s=0.7;p.sv=0;}
     else if(f==='melon'&&!projs.some(q=>q.type==='boomer')){projs.push({type:'boomer',x:p.x+p.w/2+p.face*16,y:p.y+p.h*0.45,vx:p.face*11,vy:0,r:28,ang:0,friendly:true,t:0});sfx('throw');p.s=0.85;}
-    else if(f==='wiener'&&p.whip<=0){p.whip=24;p.whipHit=new Set();sfx('whip');}
+    else if(f==='wiener'&&p.whip<=0){const h=hookInReach(p);if(h)grabHook(p,h);else{p.whip=24;p.whipHit=new Set();sfx('whip');}} // フックが とどけば つかまる（js/gimmicks.js）
   }
   // 横移動
   if(p.roll>0){
@@ -54,6 +56,10 @@ function updatePlayer(){
     if(p.onGround&&G.t%3===0)dust(p.x+p.w/2-p.face*14,p.y+p.h,1,-p.face);
     const rc=rollCircle();breakAt(rc.x+p.face*rc.r*0.7,rc.y,rc.r*0.75,'roll');
   }else if(p.hurtT>0){p.vx*=0.93;}
+  else if(p.flingT>0&&!p.onGround){ // フックから とびだした いきおいを しばらく のこす
+    p.flingT--;p.vx*=0.99;
+    if(move&&(Math.sign(move)!==Math.sign(p.vx)||Math.abs(p.vx)<ph.run))p.vx+=move*0.25; // むきを かえるのは できるが、はやくは ならない
+  }
   else{
     let mx=ph.run;if(p.inhaling)mx=0.9;else if(breathing)mx=1.3;else if(p.whip>0&&p.onGround)mx=1.6;
     if(move){
@@ -63,7 +69,7 @@ function updatePlayer(){
     }else{p.vx*=p.onGround?0.7:ph.airDrag;if(Math.abs(p.vx)<0.1)p.vx=0;}
   }
   // ジャンプ
-  if(p.onGround){p.coyote=6;p.jumps=2;}else if(p.coyote>0)p.coyote--;
+  if(p.onGround){p.coyote=6;p.jumps=2;p.flingT=0;}else if(p.coyote>0)p.coyote--;
   if(P.jump)p.jbuf=7;else if(p.jbuf>0)p.jbuf--;
   if(p.jbuf>0&&!p.inhaling&&p.hurtT<=0){
     if(K.down&&p.onGround&&p.onOneWay){p.dropT=14;p.jbuf=0;p.coyote=0;p.y+=2;}
@@ -86,7 +92,7 @@ function updatePlayer(){
   }
   // 重力
   let g=ph.grav,maxFall=ph.maxFall;p.floating=false;
-  if(p.vy<0&&!K.jump&&(wet||p.springT<=0))g=ph.riseGrav;
+  if(p.vy<0&&!K.jump&&(wet||p.springT<=0)&&!(p.flingT>0))g=ph.riseGrav;
   if(wet&&K.down&&!p.onGround){g=ph.sinkGrav;maxFall=ph.sinkFall;}
   else if(K.jump&&p.vy>0&&p.roll<=0&&p.hurtT<=0){g=ph.floatGrav;maxFall=ph.floatFall;p.floating=true;}
   p.vy=Math.min(p.vy+g,maxFall);
@@ -167,7 +173,7 @@ function swallow(e){
   else{addScore(100,p.x+p.w/2,p.y-10);p.s=0.7;p.sv=0;}
 }
 function transform(ab){
-  const p=player;p.form=ab;p.needRelease=true;G.freeze=28;G.flash=1;p.s=1.45;p.sv=0;p.roll=0;p.whip=0;
+  const p=player;p.form=ab;p.needRelease=true;G.freeze=28;G.flash=1;p.s=1.45;p.sv=0;p.roll=0;p.whip=0;p.swing=null;
   const cx=p.x+p.w/2,cy=p.y+p.h/2;ring(cx,cy,'#fff',52);ring(cx,cy,'#ffd36a',36);sparkle(cx,cy,12);
   sfx('transform');setBanner(T('transform',{name:L(FORMS[ab].name)}),L(FORMS[ab].desc),120,ab);
 }
@@ -198,7 +204,7 @@ function popBubble(){
 function hurtPlayer(srcX,crush){
   const p=player;if(p.dead||p.inv>0||p.roll>0||G.state!=='play')return;
   p.hp--;p.inv=100;p.hurtT=16;
-  const kx=(p.x+p.w/2<srcX)?-1:1;p.vx=kx*4.5;p.vy=lv.ph.hurtVy;p.s=0.6;p.sv=0;p.whip=0;
+  const kx=(p.x+p.w/2<srcX)?-1:1;p.vx=kx*4.5;p.vy=lv.ph.hurtVy;p.s=0.6;p.sv=0;p.whip=0;p.swing=null;p.flingT=0;
   G.shake=8;sfx('hurt');burst(p.x+p.w/2,p.y+p.h/2,['#fff','#ffd36a'],8,4);
   if(crush){p.s=0.45;p.vy=0;sfx('squash');if(p.hp>0)popText(p.x+p.w/2,p.y-14,T('squash'),'#fff');}
   if(p.form!=='plain'){
@@ -225,6 +231,7 @@ function drawPlayer(){
   if(p.onGround&&!p.dead){ctx.fillStyle='rgba(60,30,10,0.18)';ctx.beginPath();ctx.ellipse(cx,by+1,B.rx*p.big*(1-hop*0.03),3.2,0,0,7);ctx.fill();}
   // むち
   if(p.whip>0&&f==='wiener')drawWhip(p);
+  if(p.swing)drawRope(p);
   ctx.save();ctx.translate(cx,by-hop);
   if(p.dead){ctx.translate(0,-B.h/2);ctx.rotate(p.rot);ctx.translate(0,B.h/2);}
   if(p.dead&&lv.water){const k=1+0.3*Math.min(1,1-p.deathT/150);sx*=k*1.08;sy*=k*0.94;}
