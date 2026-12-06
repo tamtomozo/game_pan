@@ -7,7 +7,7 @@ const G={state:'title',stage:0,score:0,grains:0,t:0,freeze:0,shake:0,flash:0,ban
 let lv,player,enemies=[],items=[],projs=[],parts=[],boss=null,signs=[],checks=[],goal=null;
 const cam={x:0,y:ROWS*TS-H,minX:0,maxX:0,fy:0};
 
-function isSolid(t){return t==='#'||t==='B'||t==='~'||t==='L';}
+function isSolid(t){return t==='#'||t==='B'||t==='~'||t==='L'||t==='C';}
 function tileAt(tx,ty){if(tx<0||tx>=lv.w)return'#';if(ty<0||ty>=lv.rows)return'.';return lv.t[ty][tx];}
 function tileAtP(x,y){return tileAt(Math.floor(x/TS),Math.floor(y/TS));}
 
@@ -26,7 +26,8 @@ function setBanner(text,sub,t,form){G.banner={text,sub,t,max:t,form};}
 function loadStage(i,cp){
   const S=STAGES[i];G.stage=i;G.theme=S.theme;
   const rows=buildRows(S.chunks,S.rows||ROWS);
-  lv={w:rows[0].length,rows:rows.length,t:rows.map(r=>r.split('')),wob:{},arenaX:null,arenaCol:null,arenaRow:null,locked:false,water:!!S.water,ph:PHYS[S.water?'water':'land'],dark:!!S.dark,darkK:1,vents:[]};
+  lv={w:rows[0].length,rows:rows.length,t:rows.map(r=>r.split('')),wob:{},arenaX:null,arenaCol:null,arenaRow:null,locked:false,water:!!S.water,ph:PHYS[S.water?'water':'land'],dark:!!S.dark,darkK:1,vents:[],
+    heat:{},heatT:{},melt:[],chocoBlockT:-99,chocoHintT:-999,chocoTextT:-99}; // チョコの かべ（js/gimmicks.js）
   enemies=[];items=[];projs=[];parts=[];signs=[];checks=[];goal=null;boss=null;
   let start=null,si=0;
   for(let x=0;x<lv.w;x++)for(let y=0;y<lv.rows;y++){
@@ -100,7 +101,8 @@ function moveBody(b){
     for(let tx=x0;tx<=x1;tx++)if(isSolid(tileAt(tx,y0))){b.y=(y0+1)*TS;b.vy=0;break;}
   }
 }
-function breakAt(x,y,r){
+// kind：どの こうげきか（'fire' だけが チョコの かべ C を あたためる。ほかは C に カチン！と はねかえる）
+function breakAt(x,y,r,kind){
   let hit=false;
   const x0=Math.floor((x-r)/TS),x1=Math.floor((x+r)/TS),y0=Math.floor((y-r)/TS),y1=Math.floor((y+r)/TS);
   for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){
@@ -108,6 +110,8 @@ function breakAt(x,y,r){
     if(lv.t[ty][tx]==='B'){
       lv.t[ty][tx]='.';hit=true;
       burst(tx*TS+16,ty*TS+16,['#f0d29a','#c99a5a','#fff0c8'],10,4);sfx('brk');G.shake=Math.max(G.shake,3);
+    }else if(lv.t[ty][tx]==='C'){
+      if(kind==='fire')heatChoco(tx,ty);else chocoBlock(tx,ty);
     }
   }
   return hit;

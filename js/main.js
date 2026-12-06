@@ -62,7 +62,7 @@ function update(){
   if(G.state==='clear'){updateClear();updateParticles();updateCamera();return;}
   updatePlayer();
   if(G.state!=='play')return;
-  updateEnemies();updateBoss();updateProjs();updateItems();updateObjs();updateParticles();updateCamera();
+  updateEnemies();updateBoss();updateProjs();updateItems();updateObjs();updateGimmicks();updateParticles();updateCamera();
 }
 
 // ---------- draw ----------

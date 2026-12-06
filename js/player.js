@@ -52,7 +52,7 @@ function updatePlayer(){
   if(p.roll>0){
     p.roll--;p.vx=p.face*8.5;if(p.roll===0)p.rollCd=18;
     if(p.onGround&&G.t%3===0)dust(p.x+p.w/2-p.face*14,p.y+p.h,1,-p.face);
-    const rc=rollCircle();breakAt(rc.x+p.face*rc.r*0.7,rc.y,rc.r*0.75);
+    const rc=rollCircle();breakAt(rc.x+p.face*rc.r*0.7,rc.y,rc.r*0.75,'roll');
   }else if(p.hurtT>0){p.vx*=0.93;}
   else{
     let mx=ph.run;if(p.inhaling)mx=0.9;else if(breathing)mx=1.3;else if(p.whip>0&&p.onGround)mx=1.6;
@@ -132,7 +132,7 @@ function updatePlayer(){
     if(ph>=4&&ph<=15){
       const{pts}=whipPts(p);
       for(let i=2;i<pts.length;i++){
-        const pt=pts[i];breakAt(pt.x,pt.y,20);
+        const pt=pts[i];breakAt(pt.x,pt.y,20,'whip');
         for(const e of enemies){if(!e.dead&&e.active&&!p.whipHit.has(e)&&circleRect(pt.x,pt.y,26,e)){p.whipHit.add(e);damageEnemy(e,3,p.face,4);}}
         if(boss&&!p.whipHit.has(boss)&&bossVulnerable()&&circleRect(pt.x,pt.y,26,bossHB())){p.whipHit.add(boss);hitBoss(3,12);}
       }

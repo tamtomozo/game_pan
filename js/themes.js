@@ -65,7 +65,8 @@ function drawTiles(){
         for(let k=1;k<=6;k++)c.lineTo(bx+dx+Math.sin(G.t*0.04+k*0.8+ph+tx)*k*1.3,base-k*hh/6);
         c.stroke();
       }
-    }else if(t==='L'){
+    }else if(t==='C')drawChoco(c,x,y,tx,ty);
+    else if(t==='L'){
       const[base,bar,line]=th.lock;
       c.fillStyle=base;c.fillRect(x,y,TS,TS);c.fillStyle=bar;c.fillRect(x+6,y,5,TS);c.fillRect(x+20,y,5,TS);
       c.fillStyle=line;c.fillRect(x,y+TS-3,TS,1);
