@@ -2,6 +2,11 @@
 // おと：こうかおん と BGM
 // ---------- audio ----------
 let AC=null,master=null,muted=false,noiseBuf=null;
+// ブラウザは「ひとが クリックや キーを おすまで おとを だしては いけない」きまり（じどう さいせいの せいげん）。
+//  ・ページを ひらいたら すぐ AudioContext を つくる。ブラウザが ゆるしていれば そのまま タイトルの BGM が なる
+//  ・ゆるされていない ときは とまった（suspended）まま。ページの どこかを クリック・タップ・どの キーでも おすと うごきだす
+//  ・まだ なっていない ときは タイトルに あんないを だす（audioLocked。js/hud.js）
+function audioLocked(){return!AC||AC.state!=='running';}
 function audioInit(){
   if(AC){if(AC.state==='suspended')AC.resume();return;}
   try{
@@ -133,3 +138,5 @@ setInterval(()=>{
     bgm.step++;bgm.next+=s.tempo;
   }
 },25);
+audioInit();
+for(const ev of['pointerdown','keydown','touchend'])addEventListener(ev,()=>{if(audioLocked())audioInit();},true);

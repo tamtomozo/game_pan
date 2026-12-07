@@ -114,7 +114,14 @@ function drawTitle(){
   txt(T('titleHelp3'),W/2,464,17,'#6a3a10',null,undefined,undefined,640);
   if(Math.floor(G.t/30)%2===0)txt(T(hasSave()?'pressContinue':'pressStart'),W/2,518,24,'#fff','#c0501a');
   drawLangBtn();drawEraseBtn();
+  if(audioLocked()&&!muted)drawSoundHint();
   drawParticles();
+}
+// おとが まだ なっていない ときの あんない（タイトルの うえの まんなか。js/audio.js）
+function drawSoundHint(){
+  const w=300,h=32,x=W/2-w/2,y=18,k=0.75+0.25*Math.sin(G.t*0.08);
+  ctx.save();ctx.globalAlpha=k;rr(ctx,x,y,w,h,16);ctx.fillStyle='rgba(60,30,10,0.55)';ctx.fill();
+  txt(T('soundHint'),W/2,y+h/2+1,15,'#fff',null,undefined,undefined,w-20);ctx.restore();
 }
 // ことばの きりかえボタン（タイトルの みぎうえ）
 function drawLangBtn(){

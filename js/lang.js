@@ -22,7 +22,7 @@ const TEXT={
     titleHelp2:'X ながおし：ぐざいを すいこんで へんしん　X：こうげき',
     titleHelp3:'↓ / C：ぐざいを はきだして まるパンに もどる',
     pressStart:'スペース / エンター で スタート！',
-    langBtn:'English (L)',
+    langBtn:'English (L)',soundHint:'♪ クリックか キーで おとが なるよ',
     eraseBtn:'セーブを けす (R)',eraseAsk:'セーブを けしますか？',eraseLose:'クリアした ステージ {s}こ・たすけた なかま {f}にん・ハイスコア・ぼうしが きえちゃうよ',
     eraseNo:'やめる',eraseYes:'けす',eraseHelp:'←→ えらぶ　Z / エンター けってい　P / エスケープ やめる',
     // HUD
@@ -73,7 +73,7 @@ const TEXT={
     titleHelp2:'Hold X: inhale a filling to transform    X: attack',
     titleHelp3:'↓ / C: spit out the filling to turn back',
     pressStart:'Press Space / Enter to start!',
-    langBtn:'日本語 (L)',
+    langBtn:'日本語 (L)',soundHint:'♪ Click or press a key for sound',
     eraseBtn:'Erase save (R)',eraseAsk:'Erase your save?',eraseLose:'You will lose {s} cleared stage(s), {f} saved friend(s), best scores and hats.',
     eraseNo:'Keep it',eraseYes:'Erase',eraseHelp:'←→ Choose   Z / Enter OK   P / Esc Cancel',
     spitHint:'  ↓/C: spit out',score:'Score {n}',muted:'Sound off (M)',air:'Air',pause:'Pause',
