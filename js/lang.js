@@ -23,7 +23,7 @@ const TEXT={
     titleHelp3:'↓ / C：ぐざいを はきだして まるパンに もどる',
     pressStart:'スペース / エンター で スタート！',
     langBtn:'English (L)',
-    eraseBtn:'セーブを けす (R)',eraseAsk:'セーブを けしますか？',eraseLose:'クリアした ステージ {s}こ と、たすけた なかま {f}にんが きえちゃうよ',
+    eraseBtn:'セーブを けす (R)',eraseAsk:'セーブを けしますか？',eraseLose:'クリアした ステージ {s}こ・たすけた なかま {f}にん・ハイスコアが きえちゃうよ',
     eraseNo:'やめる',eraseYes:'けす',eraseHelp:'←→ えらぶ　Z / エンター けってい　P / エスケープ やめる',
     // HUD
     spitHint:'　↓/C:はきだす',score:'スコア {n}',muted:'おと なし（M）',air:'あわ',pause:'ポーズ',
@@ -37,7 +37,7 @@ const TEXT={
     // ステージ
     stageNo:'ステージ {n}',stageNoName:'ステージ {n}　{name}',areaNo:'エリア{n}　{name}',tryAgain:'もういっかい！',stillForm:'{name} の まま！',
     deadWater:'ふやけちゃった・・・',deadCrush:'つぶされちゃった・・・',deadBurn:'こげちゃった・・・',
-    stageClear:'ステージクリア！',bonus:'ボーナス +{n}',nextArea:'つぎは {name} へ！',pressNext:'スペース で つぎへ',pressToMap:'スペース で ちずへ',
+    stageClear:'ステージクリア！',bonus:'ボーナス +{n}',nextArea:'つぎは {name} へ！',pressNext:'スペース で つぎへ',stageScore:'ステージの スコア {n}',newRecord:'しんきろく！',bestN:'ベスト {n}',pressToMap:'スペース で ちずへ',
     // プレイヤー・アイテム
     transform:'{name} に へんしん！',grain50:'こむぎ50こ！ +1',airRefill:'あわ ほきゅう！',heal:'げんき +2',
     bubblePop:'あわが われちゃった！',chocoHard:'かたい チョコ！ {name}の ひで とけるかも？',chocoMelt:'とろ〜り！',hookHint:'プレッツェル！ {name}の むちなら つかまれそう…',
@@ -49,7 +49,7 @@ const TEXT={
     help:'たすけて〜',rescued:'{name}を たすけた！',rescuedSub:'ゴールで まってるね！',
     endFriends:'たすけた なかま  {n} / {m}',endStats:'スコア {s}　　こむぎ {g} こ',
     // ちず・セーブ
-    pressContinue:'スペース / エンター で つづきから！',mapTitle:'ぼうけんの ちず',mapFriends:'なかま {n} / {m}',mapFriendsAll:'★ なかま ぜんいん！',
+    pressContinue:'スペース / エンター で つづきから！',mapTitle:'ぼうけんの ちず',mapFriends:'なかま {n} / {m}',mapFriendsAll:'★ なかま ぜんいん！',mapBestTotal:'ハイスコア ごうけい {n}',
     mapSomeLeft:'まだ たすけていない なかまが {n}にん いるよ！',mapAllSaved:'なかまは ぜんいん たすけた！',mapLocked:'まだ いけないよ',
     mapHelp:'←→ えらぶ　Z / エンター スタート（タップでも OK）　P / エスケープ タイトルへ',saveErased:'セーブを けしました',squash:'ぺしゃんこ！',stomp:'ふみっ！',checkpoint:'チェックポイント！',goal:'ゴール',
     // ボス
@@ -70,7 +70,7 @@ const TEXT={
     titleHelp3:'↓ / C: spit out the filling to turn back',
     pressStart:'Press Space / Enter to start!',
     langBtn:'日本語 (L)',
-    eraseBtn:'Erase save (R)',eraseAsk:'Erase your save?',eraseLose:'You will lose {s} cleared stage(s) and {f} saved friend(s).',
+    eraseBtn:'Erase save (R)',eraseAsk:'Erase your save?',eraseLose:'You will lose {s} cleared stage(s), {f} saved friend(s) and your best scores.',
     eraseNo:'Keep it',eraseYes:'Erase',eraseHelp:'←→ Choose   Z / Enter OK   P / Esc Cancel',
     spitHint:'  ↓/C: spit out',score:'Score {n}',muted:'Sound off (M)',air:'Air',pause:'Pause',
     helpLand:'←→: Move   Z: Jump (hold: float)   X: Inhale/Attack   ↓/C: Spit   P: Pause   M: Sound',
@@ -80,7 +80,7 @@ const TEXT={
     debugTitle:'Debug: choose a stage',bossMark:'  ★Boss',debugHelp:'↑↓ Choose   Z / Enter Start   T / Esc Back   R Erase save',
     stageNo:'Stage {n}',stageNoName:'Stage {n}  {name}',areaNo:'Area {n}  {name}',tryAgain:'Try again!',stillForm:'Still a {name}!',
     deadWater:'Too soggy...',deadCrush:'Squashed...',deadBurn:'Burnt...',
-    stageClear:'Stage Clear!',bonus:'Bonus +{n}',nextArea:'Next: {name}!',pressNext:'Space: next',pressToMap:'Space: map',
+    stageClear:'Stage Clear!',bonus:'Bonus +{n}',nextArea:'Next: {name}!',pressNext:'Space: next',stageScore:'Stage score {n}',newRecord:'New record!',bestN:'Best {n}',pressToMap:'Space: map',
     transform:'You\'re a {name}!',grain50:'50 wheat! +1',airRefill:'Air refill!',heal:'Health +2',
     bubblePop:'Your bubble popped!',chocoHard:'Hard chocolate! Maybe the {name}\'s fire can melt it?',chocoMelt:'Melty!',hookHint:'A pretzel! The {name}\'s whip could grab it…',
     rockHard:'A rocky boulder! The {name}\'s roll could smash it…',rockBreak:'Crash!',
@@ -89,7 +89,7 @@ const TEXT={
     story:'The Burnt King took our bread friends! Let\'s go save them!',
     help:'Help!',rescued:'Saved the {name}!',rescuedSub:'See you at the goal!',
     endFriends:'Friends saved  {n} / {m}',endStats:'Score {s}    Wheat {g}',
-    pressContinue:'Press Space / Enter to continue!',mapTitle:'Adventure Map',mapFriends:'Friends {n} / {m}',mapFriendsAll:'★ All friends!',
+    pressContinue:'Press Space / Enter to continue!',mapTitle:'Adventure Map',mapFriends:'Friends {n} / {m}',mapFriendsAll:'★ All friends!',mapBestTotal:'Best total {n}',
     mapSomeLeft:'{n} friend(s) still need saving here!',mapAllSaved:'All friends here are saved!',mapLocked:'Not yet!',
     mapHelp:'←→ Choose   Z / Enter Start (or tap)   P / Esc Title',saveErased:'Save data erased',squash:'Squish!',stomp:'Stomp!',checkpoint:'Checkpoint!',goal:'GOAL',
     bossSleep:'Zzz…',bubbleBurst:'POP!',

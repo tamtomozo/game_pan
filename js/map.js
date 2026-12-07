@@ -72,6 +72,10 @@ function drawMap(){
   const all=allFriends(),got=all.filter(f=>G.rescued.has(f.id)).length,full=got===all.length;
   rr(c,W-196,22,180,40,14);c.fillStyle=full?'#ffe27a':'rgba(255,248,230,0.92)';c.fill();c.lineWidth=2.5;c.strokeStyle=full?'#d08a1a':'#c08a4a';c.stroke();
   txt(T(full?'mapFriendsAll':'mapFriends',{n:got,m:all.length}),W-106,43,17,'#7a3a10',null,undefined,undefined,160);
+  // ハイスコアの ごうけい（ひだりうえ）
+  const tot=bestTotal();
+  if(tot>0){rr(c,16,22,210,40,14);c.fillStyle='rgba(255,248,230,0.92)';c.fill();c.lineWidth=2.5;c.strokeStyle='#c08a4a';c.stroke();
+    txt(T('mapBestTotal',{n:tot}),121,43,16,'#7a3a10',null,undefined,undefined,190);}
   // エリアの ふだ
   areas.forEach((a,ai)=>{
     const x=40+ai*aw+6,[bg,line]=MAP_AREA_COL[a]||['#eee','#999'];
@@ -115,7 +119,10 @@ function drawMap(){
   const s=STAGES[G.msel],fr=s.friends||[],left=friendLeft(G.msel);
   rr(c,W/2-300,422,600,64,16);c.fillStyle='rgba(255,250,235,0.94)';c.fill();c.lineWidth=3;c.strokeStyle='#d0a060';c.stroke();
   txt(T('stageNoName',{n:stageLabel(G.msel),name:L(s.name)}),W/2,442,20,'#7a3a10',null,undefined,undefined,560);
-  if(fr.length)txt(left?T('mapSomeLeft',{n:left}):T('mapAllSaved'),W/2,468,15,left?'#c0501a':'#3a8a2a',null,undefined,undefined,560);
+  // 2ぎょうめ：なかまの ようす と この ステージの ベスト
+  const best=bestOf(G.msel),fx=best?W/2-80:W/2;
+  if(fr.length)txt(left?T('mapSomeLeft',{n:left}):T('mapAllSaved'),fx,468,15,left?'#c0501a':'#3a8a2a',null,undefined,undefined,best?400:560);
+  if(best)txt(T('bestN',{n:best}),fr.length?W/2+205:W/2,468,15,'#7a3a10',null,undefined,undefined,150);
   txt(T('mapHelp'),W/2,514,15,'#fff','#5a2a0c',undefined,undefined,W-40);
   drawParticles();
 }
@@ -155,4 +162,4 @@ function goAfterClear(){
   else if(nx==='map'){openMap(G.stage);playBGM('title');}
   else openEnding(isComplete());
 }
-function openEnding(all){G.state='ending';G.endT=0;G.endAll=all;playBGM('title');}
+function openEnding(all){G.state='ending';G.endT=0;G.endAll=all;recordRun();playBGM('title');}

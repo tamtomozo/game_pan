@@ -101,9 +101,10 @@ function draw(){
     ctx.save();ctx.translate(W/2,H/2-40);ctx.scale(easeOutBack(k),easeOutBack(k));
     txt(T('stageClear'),0,0,60,'#ffd36a','#7a3a10',undefined,10);ctx.restore();
     if(G.clearT>40)txt(T('bonus',{n:G.clearBonus}),W/2,H/2+30,26,'#fff','#7a3a10');
+    if(G.clearT>70)drawClearScore(H/2+66);
     const nx=STAGES[G.stage+1],go=clearNext();
-    if(G.clearT>90&&go==='next'&&(nx.area||1)!==(STAGES[G.stage].area||1))txt(T('nextArea',{name:L(AREA_NAMES[nx.area||1])}),W/2,H/2+118,26,'#bff0ff','#0a3a6a');
-    if(G.clearT>150&&Math.floor(G.t/25)%2===0)txt(T(go==='map'?'pressToMap':'pressNext'),W/2,H/2+75,20,'#fff','#c0501a');
+    if(G.clearT>90&&go==='next'&&(nx.area||1)!==(STAGES[G.stage].area||1))txt(T('nextArea',{name:L(AREA_NAMES[nx.area||1])}),W/2,H/2+146,26,'#bff0ff','#0a3a6a');
+    if(G.clearT>150&&Math.floor(G.t/25)%2===0)txt(T(go==='map'?'pressToMap':'pressNext'),W/2,H/2+106,20,'#fff','#c0501a');
   }
   if(G.state==='play')drawPauseBtn();
   if(G.paused)drawPauseMenu();

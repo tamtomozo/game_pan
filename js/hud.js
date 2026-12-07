@@ -45,6 +45,17 @@ function drawBanner(){
   if(b.sub)txt(b.sub,0,30,18,'#7a3a10',null);
   ctx.restore();
 }
+// クリアの がめん：この ステージの スコアと ベスト（しんきろくの ときは ぴょこっと でて キラキラ）
+function clearScoreFx(){if(G.clearT===71&&G.newBest&&G.prevBest>0){sfx('rescue');sparkle(cam.x+W/2,cam.y+H/2+66,14,'#ffe27a');}}
+function drawClearScore(y){
+  const s=T('stageScore',{n:G.clearScore});
+  if(G.newBest&&G.prevBest>0){ // しんきろく
+    const k=Math.min(1,(G.clearT-70)/16),b=1+Math.sin(G.t*0.2)*0.04;
+    ctx.save();ctx.translate(W/2,y);ctx.scale(easeOutBack(k)*b,easeOutBack(k)*b);
+    txt(T('newRecord')+'　'+s,0,0,22,'#ffe27a','#a0400a',undefined,6);ctx.restore();
+  }
+  else txt(G.prevBest>0?s+'　（'+T('bestN',{n:G.prevBest})+'）':s,W/2,y,20,'#fff','#7a3a10');
+}
 function drawPauseBtn(){
   const r=PAUSE_BTN,c=ctx;
   rr(c,r.x,r.y,r.w,r.h,12);c.fillStyle=G.paused?'rgba(255,211,106,0.95)':'rgba(255,248,230,0.88)';c.fill();c.lineWidth=2.5;c.strokeStyle='#c08a4a';c.stroke();
@@ -124,7 +135,10 @@ function drawEnding(){
   drawBreadRow(360,false);
   // した の はこ：なかまの かず・（1-1 から とおしで あそんだ ときだけ）スコア・まだの なかまの あんない
   const lines=[[T('endFriends',{n:got,m:all.length}),26,'#c0501a']];
-  if(G.runFrom===0&&G.stage===STAGES.length-1)lines.push([T('endStats',{s:G.score,g:G.grains}),17,'#7a3a10']);
+  if(isFullRun()){ // 1-1 から とおしの ときだけ。ベストと くらべる
+    const rec=G.newRun&&G.prevRun>0?'　'+T('newRecord'):G.prevRun>0&&!G.newRun?'　'+T('bestN',{n:G.prevRun}):'';
+    lines.push([T('endStats',{s:G.score,g:G.grains})+rec,17,G.newRun&&G.prevRun>0?'#d05a00':'#7a3a10']);
+  }
   lines.push(left?[T('endLeft',{n:left}),17,'#3a7ab0']:[T('endAllDone'),17,'#3a8a2a']);
   const bh=lines.length*28+18;
   rr(ctx,W/2-240,392,480,bh,16);ctx.fillStyle=G.endAll?'rgba(255,240,190,0.95)':'rgba(255,250,235,0.92)';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=G.endAll?'#e0a020':'#d0a060';ctx.stroke();

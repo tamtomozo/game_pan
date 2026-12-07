@@ -29,7 +29,7 @@ function rescueFriend(it){
   it.free=true;it.t=0;G.rescued.add(it.id);writeSave();
   const cx=it.x+it.w/2,cy=it.y+it.h/2;
   burst(cx,cy,['#3a2414','#6a4a2a','#ff8a3a'],14,5);ring(cx,cy,'#fff',40);sparkle(cx,cy,12,'#fff6b0');
-  sfx('rescue');addScore(500,cx,cy-30);
+  sfx('rescue');addScore(500,cx,cy-30);G.keepScore+=500;
   setBanner(T('rescued',{name:L(FRIENDS[it.kind].name)}),T('rescuedSub'),150);
 }
 // たすけた あと：その ばで よろこんでから、そらへ とんでいく

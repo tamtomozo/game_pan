@@ -76,9 +76,12 @@ function spawnEnemy(type,x,y){
   enemies.push(e);return e;
 }
 // あたらしい ステージに はいる（はいった ときの こむぎの かずを おぼえておく）
-function enterStage(i){G.cp=null;G.stageGrains=G.grains;G.doneAtEntry=isComplete();loadStage(i);} // doneAtEntry：はいる まえから ぜんぶ クリア
+// stageScore：はいった ときの スコア。keepScore：やられても のこす ぶん（なかまを たすけた 点。なかまは もう でてこないので）
+function enterStage(i){G.cp=null;G.stageGrains=G.grains;G.stageScore=G.score;G.keepScore=0;G.doneAtEntry=isComplete();loadStage(i);} // doneAtEntry：はいる まえから ぜんぶ クリア
+// やられた / やりなおす ときは、こむぎも スコアも はいった ときに もどす（ひろいなおし・たおしなおしで ふやせないように）
+function resetStageScore(){G.grains=G.stageGrains;G.score=G.stageScore+G.keepScore;}
 // ステージの さいしょから やりなおす（こむぎは はいった ときの かずに もどす）
-function restartStage(){G.cp=null;G.grains=G.stageGrains;loadStage(G.stage);}
+function restartStage(){G.cp=null;resetStageScore();loadStage(G.stage);}
 function startGame(i=0){G.score=0;G.grains=0;G.carryForm='plain';G.runFrom=i;enterStage(i);} // たすけた なかまは セーブに のこる（js/save.js）
 
 // ---------- 物理 ----------
