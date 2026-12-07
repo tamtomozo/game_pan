@@ -12,6 +12,12 @@ const FRIENDS={
   shokupan:{name:{ja:'しょくパン',en:'Loaf Bread'}},
   cream:{name:{ja:'クリームパン',en:'Cream Bun'}},
   donut:{name:{ja:'ドーナツ',en:'Donut'}},
+  roll:{name:{ja:'バターロール',en:'Butter Roll'}},
+  sandwich:{name:{ja:'サンドイッチ',en:'Sandwich'}},
+  muffin:{name:{ja:'マフィン',en:'Muffin'}},
+  bagel:{name:{ja:'ベーグル',en:'Bagel'}},
+  nikuman:{name:{ja:'にくまん',en:'Steamed Bun'}},
+  pancake:{name:{ja:'ホットケーキ',en:'Pancake'}},
 };
 function friendId(stage,n){return stageLabel(stage)+':'+n;} // '1-2:0' のように（セーブに つかう。js/save.js）
 // ぜんぶの ステージの なかま（エンディング・HUD で つかう）
@@ -66,6 +72,45 @@ function drawFriend(c,kind,o={}){
     c.strokeStyle='rgba(106,58,16,0.55)';c.lineWidth=1.4;for(const[x,y]of bumps.slice(0,3)){c.beginPath();c.moveTo(x+4.9,y+0.5);c.lineTo(x+4.6,y+4);c.stroke();}
     ell(c,-9,-16,3,1.6,'rgba(255,255,255,0.45)',null,0,-0.4);
     c.save();c.translate(0,0);drawFace(c,16,28,o);c.restore();
+  }else if(kind==='roll'){ // よこながの うずまき
+    c.beginPath();c.ellipse(0,-12,21,12,0,0,7);c.fillStyle=grad(-24,0,'#b8641a','#f0c070');c.fill();c.lineWidth=2;c.strokeStyle='#6a3a10';c.stroke();
+    c.save();c.beginPath();c.ellipse(0,-12,21,12,0,0,7);c.clip();c.strokeStyle='rgba(106,58,16,0.5)';c.lineWidth=1.6;
+    for(const x of[-13,-4,5,14]){c.beginPath();c.moveTo(x-3,-25);c.quadraticCurveTo(x+4,-12,x-3,1);c.stroke();}
+    c.restore();
+    ell(c,-8,-19,6,2.5,'rgba(255,255,255,0.45)',null,0,-0.2);
+    c.save();c.translate(0,1);drawFace(c,12,22,o);c.restore();
+  }else if(kind==='sandwich'){ // さんかくの サンドイッチ（したから ぐが のぞく）
+    c.beginPath();c.moveTo(-19,-2);c.quadraticCurveTo(0,4,19,-2);c.lineTo(19,-6);c.lineTo(-19,-6);c.closePath();c.fillStyle='#8ad04a';c.fill(); // レタス
+    ell(c,-6,-3,6,2.5,'#ff6a5a');ell(c,9,-3,5,2.5,'#ffd84a');
+    c.beginPath();c.moveTo(-20,-5);c.lineTo(0,-36);c.lineTo(20,-5);c.closePath();
+    c.fillStyle='#fff6e0';c.fill();c.lineWidth=5;c.strokeStyle='#d8a050';c.stroke();c.lineWidth=1.8;c.strokeStyle='#7a4a1e';c.stroke();
+    c.save();c.translate(0,-3);drawFace(c,11,20,o);c.restore();
+  }else if(kind==='muffin'){ // かみの カップ と チョコチップの あたま
+    c.beginPath();c.moveTo(-15,0);c.lineTo(-18,-17);c.lineTo(18,-17);c.lineTo(15,0);c.closePath();c.fillStyle='#ffb0c8';c.fill();c.lineWidth=2;c.strokeStyle='#a04a64';c.stroke();
+    c.strokeStyle='rgba(160,74,100,0.5)';c.lineWidth=1.3;for(let x=-12;x<=12;x+=6){c.beginPath();c.moveTo(x*1.12,-17);c.lineTo(x,0);c.stroke();}
+    c.beginPath();c.moveTo(-21,-16);c.bezierCurveTo(-22,-38,22,-38,21,-16);c.closePath();c.fillStyle=grad(-36,-16,'#9a5a22','#d8964a');c.fill();c.lineWidth=2;c.strokeStyle='#5a2a0c';c.stroke();
+    for(const[x,y]of[[-10,-25],[2,-30],[11,-22],[-3,-20],[14,-28]])ell(c,x,y,2,1.6,'#3a1a08');
+    c.save();c.translate(0,4);drawFace(c,12,20,o);c.restore();
+  }else if(kind==='bagel'){ // ひらたい わ と ごま
+    c.beginPath();c.ellipse(0,-12,21,12,0,0,7);c.fillStyle=grad(-24,0,'#a85a1e','#e0a050');c.fill();c.lineWidth=2;c.strokeStyle='#5a2a0c';c.stroke();
+    ell(c,0,-17,6,2.6,'#6a3a10');ell(c,0,-17.3,4.6,1.6,'#3a1a08');
+    ell(c,-10,-18,6,2.5,'rgba(255,255,255,0.35)',null,0,-0.3);
+    for(const[x,y,r]of[[-14,-14,0.4],[13,-15,-0.4],[8,-21,0.2],[-7,-22,-0.2],[16,-9,0.6],[-16,-8,-0.6]]){c.save();c.translate(x,y);c.rotate(r);ell(c,0,0,1.6,0.9,'#fff6d8');c.restore();}
+    c.save();c.translate(0,2);drawFace(c,12,17,o);c.restore();
+  }else if(kind==='nikuman'){ // しろい まんじゅう と ひだ
+    c.beginPath();c.moveTo(-19,-1);c.bezierCurveTo(-23,-24,-6,-31,0,-32);c.bezierCurveTo(6,-31,23,-24,19,-1);c.quadraticCurveTo(0,2,-19,-1);c.closePath();
+    c.fillStyle=grad(-32,0,'#ffffff','#f0e8dc');c.fill();c.lineWidth=2;c.strokeStyle='#a89880';c.stroke();
+    c.strokeStyle='rgba(168,152,128,0.7)';c.lineWidth=1.4;for(const a of[-0.9,-0.45,0,0.45,0.9]){c.beginPath();c.moveTo(0,-31);c.quadraticCurveTo(Math.sin(a)*10,-27,Math.sin(a)*15,-22+Math.abs(a)*4);c.stroke();}
+    ell(c,0,-32,2.6,2,'#f4ece0','#a89880',1.4);
+    c.save();c.translate(0,0);drawFace(c,15,24,o);c.restore();
+  }else if(kind==='pancake'){ // 2まい かさねて バター と シロップ
+    for(const[y,k]of[[-6,1],[-16,0.96]]){
+      c.beginPath();c.ellipse(0,y,21*k,6,0,0,7);c.fillStyle='#f4d08a';c.fill();c.lineWidth=2;c.strokeStyle='#8a5a1e';c.stroke();
+      c.beginPath();c.ellipse(0,y-2.5,20*k,4.5,0,0,7);c.fillStyle='#b86a22';c.fill();
+    }
+    c.beginPath();c.moveTo(-14,-19);c.quadraticCurveTo(-15,-12,-12,-10);c.quadraticCurveTo(-10,-12,-10,-19);c.fillStyle='#c0701a';c.fill(); // シロップ
+    rr(c,-5,-24,10,6,1.5);c.fillStyle='#fff0a0';c.fill();c.lineWidth=1.3;c.strokeStyle='#c8a030';c.stroke();
+    c.save();c.translate(0,2);drawFace(c,13,16,o);c.restore();
   }else{ // donut
     c.beginPath();c.ellipse(0,-14,18,14,0,0,7);c.fillStyle=grad(-28,0,'#c87830','#e8a860');c.fill();c.lineWidth=2;c.strokeStyle='#6a3a10';c.stroke();
     c.save();c.beginPath();c.ellipse(0,-14,18,14,0,0,7);c.clip();

@@ -72,6 +72,10 @@ function updateGimmicks(){
     const tx=Math.floor((p.hitWall>0?p.x+p.w+2:p.x-2)/TS),ty=Math.floor((p.y+p.h/2)/TS);
     tileHint(tx,ty);
   }
+  if(p.onGround&&!p.dead){ // ゆかの とびらの うえに のった
+    const tx=Math.floor((p.x+p.w/2)/TS),ty=Math.floor((p.y+p.h+2)/TS);
+    if(tileAt(tx,ty)==='D')tileHint(tx,ty);
+  }
   hookHint();switchHint();
 }
 // ---------- えがく ----------
