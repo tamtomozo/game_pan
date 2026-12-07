@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fresh Baked! Round Bun's Big Adventure</title>
-<meta name="description" content="Inhale enemies and transform! Become a Curry Bun, Bean Bun, Melon Bun or Sausage Bun and adventure through Bread Land, the ocean and a rocky mountain in this 2D action game. Free to play in your browser.">
+<meta name="description" content="Inhale enemies and transform! Become a Curry Bun, Bean Bun, Melon Bun or Sausage Bun and rescue your bread friends from the Burnt King in this 2D action game. Free to play in your browser.">
 <meta name="theme-color" content="#f6b85a">
 <meta property="og:title" content="Fresh Baked! Round Bun's Big Adventure">
-<meta property="og:description" content="Inhale enemies and transform into different buns! A 2D action adventure you can play free in your browser.">
+<meta property="og:description" content="Inhale enemies, transform, and rescue your bread friends! A 2D action adventure you can play free in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/en/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -78,6 +78,7 @@
     <a class="brand" href="#top"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-plain"/></svg><span>Round Bun's Big Adventure</span></a>
     <nav aria-label="On this page">
       <a class="link" href="#transform">Transform</a>
+      <a class="link" href="#friends">Friends</a>
       <a class="link" href="#world">Stages</a>
       <a class="link" href="#howto">How to play</a>
       <a class="lang" href="index.html" lang="ja" hreflang="ja">日本語</a>
@@ -94,7 +95,7 @@
       <div class="text">
         <h1><span class="logo-1">Fresh Baked!</span><span class="logo-2"><span class="nb">Round Bun's</span> <span class="nb">Big Adventure</span></span></h1>
         <p class="catch">Inhale enemies. Turn into a new bun!</p>
-        <p class="lead">You play as a little round bun. Become a Curry Bun, a Melon Bun and more, and adventure across the world of bread in this 2D action game.</p>
+        <p class="lead">You play as a little round bun. Become a Curry Bun, a Melon Bun and more, and rescue your bread friends from the Burnt King in this 2D action game.</p>
         <div class="cta">
           <a class="btn play" href="../index.html?lang=en"><span class="tri" aria-hidden="true"></span>Play in your browser</a>
           <a class="btn ghost" href="#inhale">What's it like?</a>
@@ -190,6 +191,109 @@
           <p class="bubble">
             <b class="k">Reworking transform</b>
             <span class="tx">All four buns were there from the very first version. What came later was keeping your form when you move on to the next stage in the same area. If you start a stage still holding X, your bun waits until you let go once, so it never attacks by accident.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Bun-only paths ===== -->
+  <section class="section" id="paths">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Bun-only paths</p>
+        <h2>Paths only <em>the right bun</em> can open</h2>
+        <p>All over the stages are places only a transformed bun can get through. Maybe a captured friend is waiting inside?</p>
+      </div>
+      <div class="forms">
+        <article class="form curry">
+          <figure><img src="img/choco.jpg" alt="Curry Bun breathes fire and melts a chocolate wall. A friend is caged inside the room" width="720" height="450" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><svg class="bun" style="font-size:34px" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-curry"/></svg><h3>Chocolate walls</h3><span class="tag">Curry Bun</span></div>
+            <p>Hard chocolate melts right down when you breathe fire on it.</p>
+          </div>
+        </article>
+        <article class="form anko">
+          <figure><img src="img/rock.jpg" alt="Bean Bun rolls into a wall of rocky boulders and smashes it" width="720" height="450" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><svg class="bun" style="font-size:34px" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-anko"/></svg><h3>Rocky boulders</h3><span class="tag">Bean Bun</span></div>
+            <p>Roll into them and they crash apart. The heavy Bean Bun can even sink through currents that push everyone else back up.</p>
+          </div>
+        </article>
+        <article class="form melon">
+          <figure><img src="img/switch.jpg" alt="Melon Bun's cookie boomerang flies through a pillar and presses the switch inside. The gate on the right opens" width="720" height="450" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><svg class="bun" style="font-size:34px" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-melon"/></svg><h3>Switches and gates</h3><span class="tag">Melon Bun</span></div>
+            <p>The cookie boomerang flies through walls. Hit the switch on the other side to open the gate.</p>
+          </div>
+        </article>
+        <article class="form wiener">
+          <figure><img src="img/hook.jpg" alt="Sausage Bun grabs a pretzel hook with its whip and swings in the sky" width="720" height="450" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><svg class="bun" style="font-size:34px" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-wiener"/></svg><h3>Pretzel hooks</h3><span class="tag">Sausage Bun</span></div>
+            <p>Grab a hook with your whip and swing. Let go to fling yourself higher than any jump.</p>
+          </div>
+        </article>
+      </div>
+      <p class="note"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-plain"/></svg><span>Come close as the wrong bun and you'll get a hint about which bun can do it.</span></p>
+      <!-- Dev notes (1f12c47, 8c09666, e4c062d, 27efbd9) -->
+      <div class="devtalk">
+        <div class="talk">
+          <span class="who" aria-hidden="true">tomozo</span>
+          <p class="bubble">
+            <b class="k">Bun-only paths</b>
+            <span class="tx">Until then, transforming only changed your attack. So I built around one idea, "the filling you inhale opens a path nobody else can take," and added a trick for each bun. Every one of the 9 stages has at least one. Come close as the wrong bun and a hint tells you which bun to use.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Friends & continue ===== -->
+  <section class="section alt" id="friends">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Friends</p>
+        <h2>Rescue your <em>bread friends!</em></h2>
+        <p>The Burnt King locked our bread friends in burnt cages. There are 11 of them. Can you save them all?</p>
+      </div>
+      <figure class="screen wide">
+        <img src="img/friends.jpg" alt="All 11 friends (Butter Roll, Croissant, Choco Cornet, Sandwich, Donut, Cream Bun, Muffin, Bagel, Loaf Bread, Steamed Bun and Pancake) hopping with the buns in a wheat field" width="1280" height="440" loading="lazy">
+      </figure>
+      <div class="suck">
+        <figure class="screen">
+          <img src="img/en/help.jpg" alt="Inside a chocolate room, a caged Croissant calls out &quot;Help!&quot;" width="720" height="450" loading="lazy">
+        </figure>
+        <div>
+          <h3 class="row-title">Find the cages and set them free</h3>
+          <ol class="steps">
+            <li><b>Take the bun-only path</b><span>Friends are hidden where only a transformed bun can reach.</span></li>
+            <li><b>Touch the cage</b><span>A friend you save stays saved, even if you get beaten. They'll cheer with you at the goal.</span></li>
+            <li><b>Save all 11 and…?</b><span>Your friends line up in the ending. Bring everyone home and something nice might happen!</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="suck rev">
+        <figure class="screen">
+          <img src="img/en/map.jpg" alt="The Adventure Map. Cleared stages have flags, saved friends are shown in color and missing ones as &quot;?&quot; shadows. Best total score in the top left" width="1280" height="720" loading="lazy">
+        </figure>
+        <div>
+          <p class="eyebrow"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-plain"/></svg>Continue</p>
+          <h3 class="row-title">Come back anytime with the Adventure Map</h3>
+          <ol class="steps mark">
+            <li><b>Saves automatically</b><span>Your browser remembers cleared stages, saved friends and best scores.</span></li>
+            <li><b>Pick any stage from the map</b><span>Missing friends show up as "?" shadows. Go back and find them!</span></li>
+            <li><b>Go for a "New record!"</b><span>Your best score is kept for every stage. Beat it to see "New record!"</span></li>
+          </ol>
+        </div>
+      </div>
+      <!-- Dev notes (17ed339, d47f150, 5d8633c, e691629) -->
+      <div class="devtalk">
+        <div class="talk">
+          <span class="who" aria-hidden="true">tomozo</span>
+          <p class="bubble">
+            <b class="k">Friends and the map</b>
+            <span class="tx">Behind the bun-only paths, I hid the captured friends. So you can go back for anyone you missed, the browser saves your cleared stages and saved friends, and the map lets you pick any stage. If you clear a stage you've cleared before, you go back to the map instead of on to the next stage.</span>
           </p>
         </div>
       </div>
@@ -332,7 +436,7 @@
           <span class="who" aria-hidden="true">tomozo</span>
           <p class="bubble">
             <b class="k">Reworking wheat</b>
-            <span class="tx">When you get beaten or restart a stage, your wheat now goes back to what you had when you entered it. Before, you could pick up the same wheat over and over just by retrying.</span>
+            <span class="tx">When you get beaten or restart a stage, your wheat now goes back to what you had when you entered it. Before, you could pick up the same wheat over and over just by retrying. When I added best scores, the score started working the same way.</span>
           </p>
         </div>
       </div>
@@ -395,7 +499,9 @@
         <li>Short, simple on-screen text that is easy for young children to read.</li>
         <li>Switch between English and Japanese at any time on the title screen.</li>
         <li>3 areas and 9 stages. If you get beaten, you restart from the last checkpoint in the stage.</li>
-        <li>The pause menu (<kbd>P</kbd>) lets you restart the stage or go back to the title at any time.</li>
+        <li>The pause menu (<kbd>P</kbd>) lets you restart the stage or go back to the map or the title at any time.</li>
+        <li>Progress (cleared stages, saved friends and best scores) is saved automatically in this browser. Nothing is sent anywhere.</li>
+        <li>You can erase the save at any time with "Erase save" on the title screen.</li>
       </ul>
     </div>
   </section>
@@ -411,7 +517,7 @@
         <svg class="hop" viewBox="0 0 64 56"><use href="#bun-wiener"/></svg>
       </div>
       <h2>Your fresh-baked adventure awaits!</h2>
-      <p>Save the bread world, golden brown and delicious.</p>
+      <p>Rescue your friends and save the bread world!</p>
       <a class="btn play" href="../index.html?lang=en"><span class="tri" aria-hidden="true"></span>Play in your browser</a>
       <small>Free · No install</small>
     </div>

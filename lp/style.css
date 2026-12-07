@@ -188,9 +188,24 @@ h3 { margin: 0; font-size: 21px; line-height: 1.4; font-weight: 800; color: var(
 }
 .steps b { display: block; font-size: 17px; color: var(--crust-d); }
 .steps span { font-size: 14px; color: var(--muted); }
+/* ばんごうの かわりに まるパンの しるし */
+.steps.mark li::before { content: ""; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Cpath d='M4 46C4 20 17 4 32 4s28 16 28 42c0 6-6 7-28 7S4 52 4 46z' fill='%23e8a85a' stroke='%237a431a' stroke-width='4'/%3E%3Cellipse cx='24' cy='31' rx='3.4' ry='5' fill='%233a1c08'/%3E%3Cellipse cx='40' cy='31' rx='3.4' ry='5' fill='%233a1c08'/%3E%3C/svg%3E") center / 24px auto no-repeat; border: 2px solid var(--line); box-shadow: none; }
 @media (max-width: 860px) {
   .suck { grid-template-columns: 1fr; gap: 32px; }
   .suck .screen { transform: none; }
+}
+
+/* ---------- なかま・ちず ---------- */
+.screen.wide { max-width: 980px; margin: 0 auto 48px; }
+.suck + .suck { margin-top: 64px; }
+.suck.rev { grid-template-columns: 5fr 6fr; }
+.suck.rev > figure { order: 2; }
+.suck.rev .screen { transform: rotate(1deg); }
+.row-title { font-size: clamp(22px, 2.8vw, 28px); }
+@media (max-width: 860px) {
+  .suck.rev { grid-template-columns: 1fr; }
+  .suck.rev > figure { order: 0; }
+  .suck.rev .screen { transform: none; }
 }
 
 /* ---------- キー ---------- */

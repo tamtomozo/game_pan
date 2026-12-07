@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>やきたて！まるパン だいぼうけん</title>
-<meta name="description" content="てきを すいこんで へんしん！ まるパンが カレーパン・アンパン・メロンパン・ウインナーパンに なって、パンの くに・うみ・いわやまを ぼうけんする 2D アクションゲーム。ブラウザで むりょうで あそべます。">
+<meta name="description" content="てきを すいこんで へんしん！ まるパンが カレーパン・アンパン・メロンパン・ウインナーパンに なって、こげこげ大王に さらわれた パンの なかまを たすけに いく 2D アクションゲーム。ブラウザで むりょうで あそべます。">
 <meta name="theme-color" content="#f6b85a">
 <meta property="og:title" content="やきたて！まるパン だいぼうけん">
-<meta property="og:description" content="てきを すいこんで へんしん！ パンの せかいを ぼうけんする 2D アクション。ブラウザで むりょうで あそべます。">
+<meta property="og:description" content="てきを すいこんで へんしん！ さらわれた パンの なかまを たすけだす 2D アクション。ブラウザで むりょうで あそべます。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -71,6 +71,7 @@
     <a class="brand" href="#top"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-plain"/></svg><span>やきたて！まるパン だいぼうけん</span></a>
     <nav aria-label="ページの なか">
       <a class="link" href="#henshin">へんしん</a>
+      <a class="link" href="#nakama">なかま</a>
       <a class="link" href="#world">ステージ</a>
       <a class="link" href="#howto">あそびかた</a>
       <a class="lang" href="en.html" lang="en" hreflang="en">English</a>
@@ -87,7 +88,7 @@
       <div class="text">
         <h1><span class="logo-1">やきたて！</span><span class="logo-2"><span class="nb">まるパン</span> <span class="nb">だいぼうけん</span></span></h1>
         <p class="catch"><span class="nb">てきを すいこんで、</span><span class="nb">パンに へんしん！</span></p>
-        <p class="lead"><span class="nb">まんまるの パンが しゅじんこう。</span><span class="nb">カレーパンや メロンパンに なって、</span><span class="nb">パンの せかいを ぼうけんする</span> <span class="nb">2D アクションゲームです。</span></p>
+        <p class="lead"><span class="nb">まんまるの パンが しゅじんこう。</span><span class="nb">カレーパンや メロンパンに なって、</span><span class="nb">こげこげ大王に さらわれた</span> <span class="nb">パンの なかまを たすけに いく</span> <span class="nb">2D アクションゲームです。</span></p>
         <div class="cta">
           <a class="btn play" href="../index.html?lang=ja"><span class="tri" aria-hidden="true"></span>ブラウザで あそぶ</a>
           <a class="btn ghost" href="#henshin">どんな ゲーム？</a>
@@ -183,6 +184,109 @@
           <p class="bubble">
             <b class="k">へんしん</b>
             <span class="tx">4つのパンは最初の版からそろっていました。あとから足したのは、変身したまま同じエリアの次のステージへ進める仕組み。X を押したまま始まっても暴発しないよう、いったん離すまで攻撃しないようにしています。</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== パンだけの みち ===== -->
+  <section class="section" id="michi">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">パンだけの みち</p>
+        <h2><span class="nb">その パンで しか</span><span class="nb"><em>とおれない みち</em></span></h2>
+        <p><span class="nb">ステージの あちこちに、</span><span class="nb">へんしんした パンで しか ひらけない ばしょが あるよ。</span><span class="nb">おくには、さらわれた なかまが まっているかも？</span></p>
+      </div>
+      <div class="forms">
+        <article class="form curry">
+          <figure><img src="img/choco.jpg" alt="カレーパンが ひを ふいて、チョコの かべを とかしている。へやの おくの おりには なかまが いる" width="720" height="450" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><svg class="bun" style="font-size:34px" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-curry"/></svg><h3>チョコの かべ</h3><span class="tag">カレーパン</span></div>
+            <p>かたい チョコの かべも、ひを ふきかけると とろ〜り とける。</p>
+          </div>
+        </article>
+        <article class="form anko">
+          <figure><img src="img/rock.jpg" alt="アンパンが ごろごろ ころがって、ゴツゴツいわの かべを くだいている" width="720" height="450" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><svg class="bun" style="font-size:34px" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-anko"/></svg><h3>ゴツゴツいわ</h3><span class="tag">アンパン</span></div>
+            <p>ごろごろアタックで ガラガラッと くだく。おもい アンパンは、ふきあげる みずの ながれにも まけずに しずめる。</p>
+          </div>
+        </article>
+        <article class="form melon">
+          <figure><img src="img/switch.jpg" alt="メロンパンの クッキーブーメランが はしらを とおりぬけて、なかの スイッチを おした。みぎの とびらが ひらく" width="720" height="450" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><svg class="bun" style="font-size:34px" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-melon"/></svg><h3>スイッチと とびら</h3><span class="tag">メロンパン</span></div>
+            <p>クッキーブーメランは かべを とおりぬける。むこうの スイッチを おして、とびらを ひらこう。</p>
+          </div>
+        </article>
+        <article class="form wiener">
+          <figure><img src="img/hook.jpg" alt="ウインナーパンが むちで プレッツェルの フックに つかまって、そらで ぶらさがっている" width="720" height="450" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><svg class="bun" style="font-size:34px" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-wiener"/></svg><h3>プレッツェルの フック</h3><span class="tag">ウインナーパン</span></div>
+            <p>むちで フックに つかまって、ぶらーん。いきおいよく とびだして、ジャンプで とどかない たかさへ。</p>
+          </div>
+        </article>
+      </div>
+      <p class="note"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-plain"/></svg><span>ちがう パンで ちかづくと、どの パンなら いけるか ヒントが でるよ。</span></p>
+      <!-- 開発こぼれ話（1f12c47・8c09666・e4c062d・27efbd9） -->
+      <div class="devtalk">
+        <div class="talk">
+          <span class="who" aria-hidden="true">tomozo</span>
+          <p class="bubble">
+            <b class="k">パンだけのみち</b>
+            <span class="tx">それまでは、変身しても攻撃が変わるだけでした。そこで「吸いこんだ具材で、そこでしか通れない道をひらく」を芯にして、パンごとの仕掛けを足しました。9つのステージに1つ以上ずつ。違うパンで近づくと、どのパンならいけるかヒントが出ます。</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== なかま・つづきから ===== -->
+  <section class="section alt" id="nakama">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">なかま</p>
+        <h2><span class="nb">さらわれた なかまを</span><span class="nb"><em>たすけだせ！</em></span></h2>
+        <p><span class="nb">こげこげ大王が、パンの なかまを</span><span class="nb">こげこげの おりに とじこめちゃった。</span><span class="nb">ぜんぶで 11にん。</span><span class="nb">みんな たすけられるかな？</span></p>
+      </div>
+      <figure class="screen wide">
+        <img src="img/friends.jpg" alt="たすけた なかま 11にん（バターロール・クロワッサン・チョココロネ・サンドイッチ・ドーナツ・クリームパン・マフィン・ベーグル・しょくパン・にくまん・ホットケーキ）と、まるパンたちが こむぎばたけで はねている" width="1280" height="440" loading="lazy">
+      </figure>
+      <div class="suck">
+        <figure class="screen">
+          <img src="img/help.jpg" alt="チョコの へやの おくで、おりに とじこめられた クロワッサンが「たすけて〜」と よんでいる" width="720" height="450" loading="lazy">
+        </figure>
+        <div>
+          <h3 class="row-title">おりを みつけて、たすけよう</h3>
+          <ol class="steps">
+            <li><b>パンだけの みちの おくへ</b><span>なかまは、へんしんした パンで しか いけない ところに いるよ。</span></li>
+            <li><b>おりに さわって たすける</b><span>たすけた なかまは、やられても いなくならない。ゴールで いっしょに よろこぶよ。</span></li>
+            <li><b>11にん ぜんいん そろうと…？</b><span>エンディングに なかまが ならぶ。みんな そろったら、いいことが あるかも！</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="suck rev">
+        <figure class="screen">
+          <img src="img/map.jpg" alt="ぼうけんの ちず。クリアした ステージには はた、たすけた なかまは いろつきで、まだの こは「？」の かげ。ひだりうえに ハイスコアの ごうけい" width="1280" height="720" loading="lazy">
+        </figure>
+        <div>
+          <p class="eyebrow"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-plain"/></svg>つづきから</p>
+          <h3 class="row-title">ぼうけんの ちずで、なんどでも</h3>
+          <ol class="steps mark">
+            <li><b>じどうで セーブ</b><span>クリアした ステージ・たすけた なかま・ハイスコアは、ブラウザが おぼえているよ。</span></li>
+            <li><b>ちずから すきな ステージへ</b><span>みのがした なかまは「？」の かげで わかる。もどって さがしに いこう。</span></li>
+            <li><b>めざせ「しんきろく！」</b><span>ステージごとに いちばん いい スコアが のこる。こえると「しんきろく！」。</span></li>
+          </ol>
+        </div>
+      </div>
+      <!-- 開発こぼれ話（17ed339・d47f150・5d8633c・e691629） -->
+      <div class="devtalk">
+        <div class="talk">
+          <span class="who" aria-hidden="true">tomozo</span>
+          <p class="bubble">
+            <b class="k">なかまとちず</b>
+            <span class="tx">変身の仕掛けの奥に、さらわれたなかまを1人ずつ隠しました。見のがした子を探しに戻れるよう、クリアしたステージと助けたなかまをブラウザに保存して、地図から好きなステージを選べるようにしています。クリアしたことのあるステージをもう一度クリアすると、次のステージではなく地図に戻ります。</span>
           </p>
         </div>
       </div>
@@ -325,7 +429,7 @@
           <span class="who" aria-hidden="true">tomozo</span>
           <p class="bubble">
             <b class="k">こむぎ</b>
-            <span class="tx">やられたり、ステージを最初からやり直したりしたときは、こむぎの数をステージに入ったときの数に戻すようにしました。前は、やり直すたびに同じこむぎを何度でも拾えてしまっていたので。</span>
+            <span class="tx">やられたり、ステージを最初からやり直したりしたときは、こむぎの数をステージに入ったときの数に戻すようにしました。前は、やり直すたびに同じこむぎを何度でも拾えてしまっていたので。ハイスコアを残すようにしたときに、スコアも同じように戻すことにしました。</span>
           </p>
         </div>
       </div>
@@ -388,7 +492,9 @@
         <li>ゲーム内の文字はひらがな・カタカナ中心で、小さなお子さんにも読みやすくしています。</li>
         <li>日本語と英語を切り替えられます。</li>
         <li>全3エリア・9ステージ。やられても、ステージの途中のチェックポイントからやり直せます。</li>
-        <li>ポーズメニュー（<kbd>P</kbd>）から、ステージの最初やタイトルにいつでも戻れます。</li>
+        <li>ポーズメニュー（<kbd>P</kbd>）から、ステージの最初や、地図・タイトルにいつでも戻れます。</li>
+        <li>進み具合（クリアしたステージ・助けたなかま・ハイスコア）は、このブラウザの中に自動で保存されます。外に送られることはありません。</li>
+        <li>保存した内容は、タイトル画面の「セーブを けす」でいつでも消せます。</li>
       </ul>
     </div>
   </section>
@@ -404,7 +510,7 @@
         <svg class="hop" viewBox="0 0 64 56"><use href="#bun-wiener"/></svg>
       </div>
       <h2><span class="nb">さあ、</span><span class="nb">やきたての ぼうけんへ！</span></h2>
-      <p>こんがり おいしく、パンの せかいを まもろう。</p>
+      <p>さらわれた なかまを たすけて、パンの せかいを まもろう。</p>
       <a class="btn play" href="../index.html?lang=ja"><span class="tri" aria-hidden="true"></span>ブラウザで あそぶ</a>
       <small>むりょう・インストール なし</small>
     </div>
