@@ -119,11 +119,12 @@ function drawShop(){
   txt(T('shopTitle'),W/2,44,34,'#ffd36a','#7a3a10',undefined,7);
   const r=SHOP_BACK;rr(c,r.x,r.y,r.w,r.h,12);c.fillStyle='rgba(255,248,230,0.92)';c.fill();c.lineWidth=2.5;c.strokeStyle='#c08a4a';c.stroke();
   txt(T('shopBack'),r.x+r.w/2,r.y+r.h/2+1,16,'#7a3a10',null,undefined,undefined,r.w-16);
-  // ひだり：まるパン（えらんでいる ぼうしを ためしに かぶる）
+  // ひだり：まるパン（いま かぶっている ぼうし。はずしているときは なにも かぶらない）
+  //   ジャンプは しない。かぶっているときは ニコニコ、かぶっていないときは ふつうの かお
   rr(c,36,96,340,316,22);c.fillStyle='rgba(255,250,235,0.95)';c.fill();c.lineWidth=3;c.strokeStyle='#d0a060';c.stroke();
-  const sel=HATS[G.hsel],got=SAVE.wheat>=sel.need,show=got?sel.id:wornHat(),b=Math.abs(Math.sin(G.t*0.07));
-  c.fillStyle='rgba(60,30,10,0.16)';c.beginPath();c.ellipse(206,300,62*(1-b*0.2),9,0,0,7);c.fill();
-  c.save();c.translate(206,300-b*16);c.scale(3.4,3.4*(b<0.12?0.9:1));drawBread(c,'plain',{face:1,happy:b>0.4,hat:show});c.restore();
+  const sel=HATS[G.hsel],got=SAVE.wheat>=sel.need,show=wornHat();
+  c.fillStyle='rgba(60,30,10,0.16)';c.beginPath();c.ellipse(206,300,62,9,0,0,7);c.fill();
+  c.save();c.translate(206,300);c.scale(3.4,3.4);drawBread(c,'plain',{face:1,happy:!!show,hat:show});c.restore();
   txt(show?L(HATS.find(h=>h.id===show).name):T('shopNoHat'),206,338,22,'#7a3a10',null,undefined,undefined,300);
   // こむぎ と つぎの ぼうしまで
   drawGrain(76,372,1.2);txt(T('shopWheat',{n:SAVE.wheat}),92,372,18,'#7a3a10',null,'left',undefined,270);
