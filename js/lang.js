@@ -31,7 +31,7 @@ const TEXT={
     paused:'ポーズちゅう',pauseResume:'つづける',pauseRestart:'ステージの さいしょから',pauseTitle:'タイトルへ もどる',
     pauseHelp:'↑↓ えらぶ　Z / エンター けってい　P / エスケープ もどる',
     // デバッグ
-    debugTitle:'デバッグ：ステージを えらぶ',bossMark:'　★ボス',debugHelp:'↑↓ えらぶ　Z / エンター スタート　T / エスケープ もどる',
+    debugTitle:'デバッグ：ステージを えらぶ',bossMark:'　★ボス',debugHelp:'↑↓ えらぶ　Z / エンター スタート　T / エスケープ もどる　R セーブを けす',
     // ステージ
     stageNo:'ステージ {n}',stageNoName:'ステージ {n}　{name}',areaNo:'エリア{n}　{name}',tryAgain:'もういっかい！',stillForm:'{name} の まま！',
     deadWater:'ふやけちゃった・・・',deadCrush:'つぶされちゃった・・・',deadBurn:'こげちゃった・・・',
@@ -45,7 +45,11 @@ const TEXT={
     // なかま
     story:'こげこげ大王が パンの なかまを さらっちゃった！ たすけに いこう！',
     help:'たすけて〜',rescued:'{name}を たすけた！',rescuedSub:'ゴールで まってるね！',
-    endFriends:'たすけた なかま  {n} / {m}',endStats:'スコア {s}　　こむぎ {g} こ',squash:'ぺしゃんこ！',stomp:'ふみっ！',checkpoint:'チェックポイント！',goal:'ゴール',
+    endFriends:'たすけた なかま  {n} / {m}',endStats:'スコア {s}　　こむぎ {g} こ',
+    // ちず・セーブ
+    pressContinue:'スペース / エンター で つづきから！',mapTitle:'ぼうけんの ちず',mapFriends:'なかま {n} / {m}',
+    mapSomeLeft:'まだ たすけていない なかまが {n}にん いるよ！',mapAllSaved:'なかまは ぜんいん たすけた！',mapLocked:'まだ いけないよ',
+    mapHelp:'←→ えらぶ　Z / エンター スタート（タップでも OK）　P / エスケープ タイトルへ',debugErased:'セーブを けしました',squash:'ぺしゃんこ！',stomp:'ふみっ！',checkpoint:'チェックポイント！',goal:'ゴール',
     // ボス
     bossSleep:'ぐうぐう…',bubbleBurst:'パチーン！',
     // エンディング
@@ -67,7 +71,7 @@ const TEXT={
     helpWater:'Z: Swim (tap to go up, hold to go slow)   ↓: Sink fast   Touch or inhale bubbles for air',
     paused:'Paused',pauseResume:'Continue',pauseRestart:'Restart stage',pauseTitle:'Back to title',
     pauseHelp:'↑↓ Choose   Z / Enter OK   P / Esc Back',
-    debugTitle:'Debug: choose a stage',bossMark:'  ★Boss',debugHelp:'↑↓ Choose   Z / Enter Start   T / Esc Back',
+    debugTitle:'Debug: choose a stage',bossMark:'  ★Boss',debugHelp:'↑↓ Choose   Z / Enter Start   T / Esc Back   R Erase save',
     stageNo:'Stage {n}',stageNoName:'Stage {n}  {name}',areaNo:'Area {n}  {name}',tryAgain:'Try again!',stillForm:'Still a {name}!',
     deadWater:'Too soggy...',deadCrush:'Squashed...',deadBurn:'Burnt...',
     stageClear:'Stage Clear!',bonus:'Bonus +{n}',nextArea:'Next: {name}!',pressNext:'Space: next',
@@ -78,7 +82,10 @@ const TEXT={
     ankoSink:'So heavy, it sinks!',
     story:'The Burnt King took our bread friends! Let\'s go save them!',
     help:'Help!',rescued:'Saved the {name}!',rescuedSub:'See you at the goal!',
-    endFriends:'Friends saved  {n} / {m}',endStats:'Score {s}    Wheat {g}',squash:'Squish!',stomp:'Stomp!',checkpoint:'Checkpoint!',goal:'GOAL',
+    endFriends:'Friends saved  {n} / {m}',endStats:'Score {s}    Wheat {g}',
+    pressContinue:'Press Space / Enter to continue!',mapTitle:'Adventure Map',mapFriends:'Friends {n} / {m}',
+    mapSomeLeft:'{n} friend(s) still need saving here!',mapAllSaved:'All friends here are saved!',mapLocked:'Not yet!',
+    mapHelp:'←→ Choose   Z / Enter Start (or tap)   P / Esc Title',debugErased:'Save data erased',squash:'Squish!',stomp:'Stomp!',checkpoint:'Checkpoint!',goal:'GOAL',
     bossSleep:'Zzz…',bubbleBurst:'POP!',
     endTitle:'Everything is baked just right!',endText:'You beat the Burnt King 3 times. Peace is back in the bread world!',
     endScore:'Score  {n}',endGrains:'Wheat collected  {n}',pressTitle:'Press Space / Enter for the title',

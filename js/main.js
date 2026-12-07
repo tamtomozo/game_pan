@@ -33,6 +33,7 @@ function updateDebugMenu(){
   if(PK.ok)choose=G.dsel;
   if(G.click)for(let i=0;i<n;i++)if(inRect(G.click,debugRect(i)))choose=i;
   if(P.debug||P.pause){G.state='title';sfx('pause');return;}
+  if(P.erase){eraseSave();sfx('crumble');G.erasedT=G.t;return;} // R：セーブを けす
   if(choose>=0){G.dsel=choose;audioInit();startGame(choose);}
 }
 function update(){
@@ -42,10 +43,11 @@ function update(){
     if(G.t%2===0)updateParticles();
     if(P.debug){openDebugMenu();return;}
     if(P.lang||(G.click&&inRect(G.click,LANG_BTN))){toggleLang();sfx('sel');return;}
-    if(P.start||P.jump){audioInit();startGame();}
+    if(P.start||P.jump){audioInit();if(hasSave())openMap();else startGame();} // セーブが あれば ちずへ（js/map.js）
     return;
   }
   if(G.state==='debug'){updateDebugMenu();return;}
+  if(G.state==='map'){updateMap();updateParticles();return;}
   if(G.state==='ending'){G.endT++;updateParticles();
     if(G.endT%30===0)sparkle(rand(100,W-100),rand(80,300),6,['#ffe27a','#ffb0c0','#b0e0ff'][G.endT/30%3|0]);
     if(G.endT>90&&(P.start||P.jump)){G.state='title';playBGM('title');}return;}
@@ -71,6 +73,7 @@ function draw(){
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
   if(G.state==='title'){drawTitle();return;}
   if(G.state==='debug'){drawDebugMenu();return;}
+  if(G.state==='map'){drawMap();return;}
   if(G.state==='ending'){drawEnding();return;}
   const shx=G.shake?rand(-G.shake,G.shake):0,shy=G.shake?rand(-G.shake,G.shake):0;
   drawBG(G.theme,cam.x,cam.y);

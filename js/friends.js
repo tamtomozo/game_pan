@@ -3,7 +3,7 @@
 // =====================================================================
 //  ・ステージに F と かいて、friends:['croissant',...] に だれが いるかを じゅんばんに かく（signs と おなじ）
 //  ・こげこげの おりに とじこめられている。さわると たすけられて「ゴールで まってるね！」と とんでいく
-//  ・やられても たすけた なかまは そのまま（G.rescued に 'ステージばんごう:なんばんめ' で おぼえる）
+//  ・やられても たすけた なかまは そのまま（G.rescued に '1-2:0' のように おぼえ、ブラウザにも セーブする）
 //  ・クリアのとき とびだしてきて いっしょに よろこぶ。エンディングに ぜんいん ならぶ
 // =====================================================================
 const FRIENDS={
@@ -13,14 +13,14 @@ const FRIENDS={
   cream:{name:{ja:'クリームパン',en:'Cream Bun'}},
   donut:{name:{ja:'ドーナツ',en:'Donut'}},
 };
-function friendId(stage,n){return stage+':'+n;}
+function friendId(stage,n){return stageLabel(stage)+':'+n;} // '1-2:0' のように（セーブに つかう。js/save.js）
 // ぜんぶの ステージの なかま（エンディング・HUD で つかう）
 function allFriends(){const a=[];STAGES.forEach((s,i)=>(s.friends||[]).forEach((k,n)=>a.push({kind:k,id:friendId(i,n)})));return a;}
 
 // ---------- たすける ----------
 function rescueFriend(it){
   if(it.free)return;
-  it.free=true;it.t=0;G.rescued.add(it.id);
+  it.free=true;it.t=0;G.rescued.add(it.id);writeSave();
   const cx=it.x+it.w/2,cy=it.y+it.h/2;
   burst(cx,cy,['#3a2414','#6a4a2a','#ff8a3a'],14,5);ring(cx,cy,'#fff',40);sparkle(cx,cy,12,'#fff6b0');
   sfx('rescue');addScore(500,cx,cy-30);

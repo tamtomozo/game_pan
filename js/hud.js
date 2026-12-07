@@ -82,13 +82,13 @@ function drawTitle(){
   const bob=Math.sin(G.t*0.05)*4;
   txt(T('title1'),W/2,92+bob,40,'#fff8e0','#a0521c',undefined,8);
   txt(T('title2'),W/2,152+bob,64,'#ffd36a','#7a3a10',undefined,11,W-60);
-  txt(T('story'),W/2,200,17,'#fff','#7a3a10',undefined,undefined,W-80);
   drawBreadRow(345,true);
+  txt(T('story'),W/2,200,17,'#fff','#7a3a10',undefined,undefined,W-80); // はねる パンより てまえに
   rr(ctx,W/2-330,385,660,108,16);ctx.fillStyle='rgba(255,250,235,0.9)';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#d0a060';ctx.stroke();
   txt(T('titleHelp1'),W/2,408,17,'#6a3a10',null,undefined,undefined,640);
   txt(T('titleHelp2'),W/2,436,17,'#6a3a10',null,undefined,undefined,640);
   txt(T('titleHelp3'),W/2,464,17,'#6a3a10',null,undefined,undefined,640);
-  if(Math.floor(G.t/30)%2===0)txt(T('pressStart'),W/2,518,24,'#fff','#c0501a');
+  if(Math.floor(G.t/30)%2===0)txt(T(hasSave()?'pressContinue':'pressStart'),W/2,518,24,'#fff','#c0501a');
   drawLangBtn();
   drawParticles();
 }
@@ -113,6 +113,7 @@ function drawDebugMenu(){
     txt(L(s.name)+(s.boss?T('bossMark'):''),r.x+86,r.y+r.h/2+1,18,on?'#7a2a08':'#8a5a30',null,'left',undefined,r.w-96);
   });
   txt(T('debugHelp'),W/2,H-24,15,'#fff','#5a2a0c');
+  if(G.erasedT!=null&&G.t-G.erasedT<120)txt(T('debugErased'),W/2,H-54,18,'#ffd36a','#5a2a0c');
 }
 function drawEnding(){
   drawBG('field',G.endT*2);

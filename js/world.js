@@ -79,7 +79,7 @@ function spawnEnemy(type,x,y){
 function enterStage(i){G.cp=null;G.stageGrains=G.grains;loadStage(i);}
 // ステージの さいしょから やりなおす（こむぎは はいった ときの かずに もどす）
 function restartStage(){G.cp=null;G.grains=G.stageGrains;loadStage(G.stage);}
-function startGame(i=0){G.score=0;G.grains=0;G.carryForm='plain';G.rescued=new Set();enterStage(i);}
+function startGame(i=0){G.score=0;G.grains=0;G.carryForm='plain';enterStage(i);} // たすけた なかまは セーブに のこる（js/save.js）
 
 // ---------- 物理 ----------
 function moveBody(b){
