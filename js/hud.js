@@ -5,7 +5,7 @@ function drawHUD(){
   const p=player,c=ctx;
   rr(c,10,10,286,78,14);c.fillStyle='rgba(255,248,230,0.88)';c.fill();c.lineWidth=2.5;c.strokeStyle='#c08a4a';c.stroke();
   for(let i=0;i<G.maxHp;i++)drawHeart(30+i*26,30,9.5,i<p.hp);
-  c.save();c.translate(36,80);c.scale(0.72,0.72);const bb=Math.sin(G.t*0.12)*0.05;c.scale(1-bb,1+bb);drawBread(c,p.form,{face:1});c.restore();
+  c.save();c.translate(36,80);c.scale(0.72,0.72);const bb=Math.sin(G.t*0.12)*0.05;c.scale(1-bb,1+bb);drawBread(c,p.form,{face:1,hat:wornHat()});c.restore();
   txt(L(FORMS[p.form].name),62,57,18,'#7a3a10',null,'left',undefined,226);
   txt(L(FORMS[p.form].desc)+(p.form!=='plain'?T('spitHint'):''),62,76,12,'#a0603a',null,'left',undefined,226);
   rr(c,W-200,10,190,58,14);c.fillStyle='rgba(255,248,230,0.88)';c.fill();c.stroke();
@@ -71,7 +71,7 @@ function drawPauseMenu(){
     const r=menuRect(i),on=i===G.psel;
     rr(c,r.x,r.y,r.w,r.h,14);c.fillStyle=on?'#ffd36a':'#fff';c.fill();c.lineWidth=on?3:2;c.strokeStyle=on?'#c0501a':'#d8b890';c.stroke();
     txt(T(s),W/2+10,r.y+r.h/2+1,20,on?'#7a2a08':'#8a5a30',null,undefined,undefined,250);
-    if(on){const b=Math.abs(Math.sin(G.t*0.15));c.save();c.translate(r.x+30,r.y+r.h-8-b*6);c.scale(0.8*(1+(b<0.2?0.12:0)),0.8*(1-(b<0.2?0.12:0)));drawBread(c,player.form,{face:1,happy:true});c.restore();}
+    if(on){const b=Math.abs(Math.sin(G.t*0.15));c.save();c.translate(r.x+30,r.y+r.h-8-b*6);c.scale(0.8*(1+(b<0.2?0.12:0)),0.8*(1-(b<0.2?0.12:0)));drawBread(c,player.form,{face:1,happy:true,hat:wornHat()});c.restore();}
   });
   txt(T('pauseHelp'),W/2,H/2+152,14,'#a0603a',null,undefined,undefined,420);
 }
@@ -85,7 +85,7 @@ function drawBreadRow(y0,big){
     const x=W/2+(i-2)*(big?120:100),y=y0-s*(big?70:50);
     let sy=s<0.25?0.72+s*1.1:1+(s-0.25)*0.12,sx=1/Math.pow(sy,0.85);
     ctx.fillStyle='rgba(60,30,10,0.18)';ctx.beginPath();ctx.ellipse(x,y0+2,22*(1-s*0.4),4,0,0,7);ctx.fill();
-    ctx.save();ctx.translate(x,y);const sc=big&&f==='plain'?2.3:1.8;ctx.scale(sc*sx,sc*sy);drawBread(ctx,f,{face:i<2?1:i>2?-1:1,happy:s>0.6,mouth:s>0.8?'open':'smile'});ctx.restore();
+    ctx.save();ctx.translate(x,y);const sc=big&&f==='plain'?2.3:1.8;ctx.scale(sc*sx,sc*sy);drawBread(ctx,f,{face:i<2?1:i>2?-1:1,happy:s>0.6,mouth:s>0.8?'open':'smile',hat:f==='plain'?wornHat():null});ctx.restore();
   });
 }
 function drawTitle(){

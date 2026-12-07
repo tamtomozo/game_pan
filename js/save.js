@@ -5,26 +5,27 @@
 //  ・ステージは '1-2' のような ラベル、なかまは '1-2:0'（ステージの なんばんめ）で おぼえる
 //    （ステージを あいだに ふやしても ずれにくいように ばんごう ではなく ラベルで）
 //  ・ステージは じゅんばんに ひらく：1-1 と、クリアした ステージの つぎ まで あそべる
+//  ・ためた こむぎ（wheat）・かぶっている ぼうし（hat）・こうぼうで みた ぼうしの かず（hatSeen）：js/bakery.js
 //  ・ハイスコア：ステージごとの いちばん いい てん（best）と、1-1 から とおしで あそんだ ときの いちばん いい てん（bestRun）
 //  ・デバッグメニュー（タイトルで T）で R を おすと けせる
 // =====================================================================
 const SAVE_KEY='pan2-save';
-const SAVE={cleared:new Set(),best:{},bestRun:0};
+const SAVE={cleared:new Set(),best:{},bestRun:0,wheat:0,hat:null,hatSeen:0}; // wheat・hat・hatSeen：js/bakery.js
 function loadSave(){
   try{
     const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');
     if(d&&d.v===1){
       (d.cleared||[]).forEach(l=>SAVE.cleared.add(l));(d.rescued||[]).forEach(id=>G.rescued.add(id));
       if(d.best&&typeof d.best==='object')for(const l in d.best)if(d.best[l]>0)SAVE.best[l]=d.best[l]|0;
-      SAVE.bestRun=d.bestRun|0;
+      SAVE.bestRun=d.bestRun|0;SAVE.wheat=d.wheat|0;SAVE.hat=typeof d.hat==='string'?d.hat:null;SAVE.hatSeen=d.hatSeen|0;
     }
   }catch(_){}
 }
 function writeSave(){
-  try{localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,cleared:[...SAVE.cleared],rescued:[...G.rescued],best:SAVE.best,bestRun:SAVE.bestRun}));}catch(_){}
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,cleared:[...SAVE.cleared],rescued:[...G.rescued],best:SAVE.best,bestRun:SAVE.bestRun,wheat:SAVE.wheat,hat:SAVE.hat,hatSeen:SAVE.hatSeen}));}catch(_){}
 }
 function eraseSave(){
-  SAVE.cleared.clear();G.rescued.clear();SAVE.best={};SAVE.bestRun=0;markMapSeen();
+  SAVE.cleared.clear();G.rescued.clear();SAVE.best={};SAVE.bestRun=0;SAVE.wheat=0;SAVE.hat=null;SAVE.hatSeen=0;markMapSeen();
   try{localStorage.removeItem(SAVE_KEY);}catch(_){}
 }
 function hasSave(){return SAVE.cleared.size>0||G.rescued.size>0;}

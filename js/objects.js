@@ -129,7 +129,7 @@ function updateObjs(){
 function stageClear(){
   const p=player;p.curX=0;G.state='clear';G.clearT=0;p.roll=0;p.whip=0;p.swing=null;p.vx=0;
   stopBGM();sfx('fanfare');G.replay=isCleared(G.stage);markCleared(G.stage); // セーブ（js/save.js）。replay：まえにも クリアした
-  const bonus=1000+p.hp*200;G.score+=bonus;G.clearBonus=bonus;recordScore(G.stage); // ステージの ハイスコア（js/save.js）
+  const bonus=1000+p.hp*200;G.score+=bonus;G.clearBonus=bonus;recordScore(G.stage);bankWheat(); // ステージの ハイスコア（js/save.js）・こむぎを ためる（js/bakery.js）
   for(let i=0;i<70;i++)addP({type:'conf',x:cam.x+rand(0,W),y:cam.y-rand(0,120),vx:rand(-1,1),vy:rand(1,3),life:(rand(140,220))|0,size:rand(4,7),
     color:['#ff6a6a','#ffd36a','#7ad0ff','#9ad46e','#ffa8d8'][i%5],g:0.02,drag:0.995,rot:rand(0,6),vr:rand(-0.2,0.2)});
 }
@@ -138,7 +138,7 @@ function updateClear(){
   const ph=lv.ph;
   p.vx*=0.8;p.vy=Math.min(p.vy+ph.clearGrav,ph.clearFall);moveBody(p);
   if(p.onGround&&G.clearT>30&&G.clearT%45===0){p.vy=ph.clearHop;p.s=1.3;p.sv=0;sfx('jump');}
-  springPlayer();p.face=1;p.walkT=0;updateClearFriends();clearScoreFx();
+  springPlayer();p.face=1;p.walkT=0;updateClearFriends();clearScoreFx();clearWheatFx();
   if((G.clearT>150&&(P.start||P.jump||P.act))||G.clearT>360)goAfterClear(); // js/map.js
 }
 function updateParticles(){

@@ -78,6 +78,7 @@ function drawBread(c,form,o={}){
   }
   if(form==='curry'&&o.fire){c.fillStyle='rgba(255,140,40,0.5)';}
   drawFace(c,rx,h,o);
+  if(o.hat)drawHat(c,o.hat,rx,h,o.face||1); // ぼうし（js/bakery.js）
 }
 // ---------- 具材アイコン ----------
 function drawIngredient(c,ab,x,y,s=1){

@@ -242,7 +242,7 @@ function drawPlayer(){
   ctx.scale(sx,sy);
   const breathing=f==='curry'&&K.act&&!p.needRelease&&G.state==='play';
   let mouth='smile';if(p.inhaling)mouth='big';else if(breathing||p.whip>0||(f==='plain'&&!p.onGround&&p.floating))mouth='open';
-  drawBread(ctx,f,{face:p.face,mouth,blink:p.blinkT<0,hurt:p.hurtT>0,dead:p.dead,burnt:p.dead&&!lv.water&&!p.crushed,soggy:p.dead&&lv.water,happy:G.state==='clear'});
+  drawBread(ctx,f,{face:p.face,mouth,blink:p.blinkT<0,hurt:p.hurtT>0,dead:p.dead,burnt:p.dead&&!lv.water&&!p.crushed,soggy:p.dead&&lv.water,happy:G.state==='clear',hat:wornHat()});
   ctx.restore();
   if(lv.water&&!p.dead)drawPlayerBubble(p,cx,by-hop,sx,sy);
   ctx.globalAlpha=1;

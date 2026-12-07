@@ -48,8 +48,10 @@ function updateMapPops(){
     sparkle(p.x,p.y,e.type==='flag'?6:10,e.type==='flag'?'#ffd36a':'#fff8c0');sfx(e.type==='flag'?'switch':'pop');
   }
 }
+const SHOP_BTN={x:16,y:22,w:210,h:40}; // パンこうぼう（js/bakery.js）
 function updateMap(){
   updateMapPops();
+  if(P.spit||(G.click&&inRect(G.click,SHOP_BTN))){openShop();return;}
   const n=STAGES.length;
   const go=d=>{const nx=G.msel+d;if(nx>=0&&nx<n&&isOpen(nx)){G.msel=nx;sfx('sel');}else sfx('hit');};
   if(P.left||PK.up)go(-1);
@@ -72,10 +74,15 @@ function drawMap(){
   const all=allFriends(),got=all.filter(f=>G.rescued.has(f.id)).length,full=got===all.length;
   rr(c,W-196,22,180,40,14);c.fillStyle=full?'#ffe27a':'rgba(255,248,230,0.92)';c.fill();c.lineWidth=2.5;c.strokeStyle=full?'#d08a1a':'#c08a4a';c.stroke();
   txt(T(full?'mapFriendsAll':'mapFriends',{n:got,m:all.length}),W-106,43,17,'#7a3a10',null,undefined,undefined,160);
-  // ハイスコアの ごうけい（ひだりうえ）
+  // パンこうぼう（ひだりうえ）と ためた こむぎ。ハイスコアの ごうけいは なかまの した
+  const sb=SHOP_BTN,nw=hasNewHat();
+  rr(c,sb.x,sb.y,sb.w,sb.h,14);c.fillStyle=nw?'#ffe9a8':'rgba(255,248,230,0.92)';c.fill();c.lineWidth=2.5;c.strokeStyle=nw?'#e0a020':'#c08a4a';c.stroke();
+  c.save();c.translate(sb.x+24,sb.y+33);c.scale(0.62,0.62);drawBread(c,'plain',{face:1,happy:true,hat:wornHat()||'chef'});c.restore();
+  txt(T('shopBtn'),sb.x+sb.w/2+14,sb.y+21,16,'#7a3a10',null,undefined,undefined,sb.w-56);
+  if(nw){const s=1+Math.sin(G.t*0.15)*0.08;c.save();c.translate(sb.x+sb.w-6,sb.y+2);c.scale(s,s);rr(c,-22,-10,44,20,10);c.fillStyle='#ff6a5a';c.fill();txt(T('shopNew'),0,1,12,'#fff',null);c.restore();}
+  if(SAVE.wheat>0){drawGrain(sb.x+16,sb.y+sb.h+14,0.8);txt(T('mapWheat',{n:SAVE.wheat}),sb.x+28,sb.y+sb.h+14,14,'#fff','#5a2a0c','left',undefined,180);}
   const tot=bestTotal();
-  if(tot>0){rr(c,16,22,210,40,14);c.fillStyle='rgba(255,248,230,0.92)';c.fill();c.lineWidth=2.5;c.strokeStyle='#c08a4a';c.stroke();
-    txt(T('mapBestTotal',{n:tot}),121,43,16,'#7a3a10',null,undefined,undefined,190);}
+  if(tot>0)txt(T('mapBestTotal',{n:tot}),W-106,76,14,'#fff','#5a2a0c',undefined,undefined,180);
   // エリアの ふだ
   areas.forEach((a,ai)=>{
     const x=40+ai*aw+6,[bg,line]=MAP_AREA_COL[a]||['#eee','#999'];
@@ -114,7 +121,7 @@ function drawMap(){
   });
   // えらんでいる ステージの うえで まるパンが はねる
   const m=mapNode(G.msel),b=Math.abs(Math.sin(G.t*0.12));
-  c.save();c.translate(m.x,m.y-m.r-4-b*14);c.scale(0.95,0.95*(b<0.15?0.85:1));drawBread(c,'plain',{face:1,happy:b>0.5});c.restore();
+  c.save();c.translate(m.x,m.y-m.r-4-b*14);c.scale(0.95,0.95*(b<0.15?0.85:1));drawBread(c,'plain',{face:1,happy:b>0.5,hat:wornHat()});c.restore();
   // せつめい
   const s=STAGES[G.msel],fr=s.friends||[],left=friendLeft(G.msel);
   rr(c,W/2-300,422,600,64,16);c.fillStyle='rgba(255,250,235,0.94)';c.fill();c.lineWidth=3;c.strokeStyle='#d0a060';c.stroke();

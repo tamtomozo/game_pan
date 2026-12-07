@@ -50,6 +50,7 @@ function update(){
   if(G.state==='erase'){updateErase();return;}
   if(G.state==='debug'){updateDebugMenu();return;}
   if(G.state==='map'){updateMap();updateParticles();return;}
+  if(G.state==='shop'){updateShop();updateParticles();return;} // パンこうぼう（js/bakery.js）
   if(G.state==='ending'){G.endT++;updateParticles();
     const every=G.endAll?10:30; // ぜんいん たすけた ときは きらきら おおめ
     if(G.endT%every===0)sparkle(rand(100,W-100),rand(80,300),6,['#ffe27a','#ffb0c0','#b0e0ff'][G.endT/every%3|0]);
@@ -78,6 +79,7 @@ function draw(){
   if(G.state==='erase'){drawTitle();drawErase();return;}
   if(G.state==='debug'){drawDebugMenu();return;}
   if(G.state==='map'){drawMap();return;}
+  if(G.state==='shop'){drawShop();return;}
   if(G.state==='ending'){drawEnding();return;}
   const shx=G.shake?rand(-G.shake,G.shake):0,shy=G.shake?rand(-G.shake,G.shake):0;
   drawBG(G.theme,cam.x,cam.y);
@@ -102,9 +104,10 @@ function draw(){
     txt(T('stageClear'),0,0,60,'#ffd36a','#7a3a10',undefined,10);ctx.restore();
     if(G.clearT>40)txt(T('bonus',{n:G.clearBonus}),W/2,H/2+30,26,'#fff','#7a3a10');
     if(G.clearT>70)drawClearScore(H/2+66);
+    if(G.clearT>85)drawClearWheat(H/2+98);
     const nx=STAGES[G.stage+1],go=clearNext();
-    if(G.clearT>90&&go==='next'&&(nx.area||1)!==(STAGES[G.stage].area||1))txt(T('nextArea',{name:L(AREA_NAMES[nx.area||1])}),W/2,H/2+146,26,'#bff0ff','#0a3a6a');
-    if(G.clearT>150&&Math.floor(G.t/25)%2===0)txt(T(go==='map'?'pressToMap':'pressNext'),W/2,H/2+106,20,'#fff','#c0501a');
+    if(G.clearT>90&&go==='next'&&(nx.area||1)!==(STAGES[G.stage].area||1))txt(T('nextArea',{name:L(AREA_NAMES[nx.area||1])}),W/2,H/2+192,26,'#bff0ff','#0a3a6a');
+    if(G.clearT>150&&Math.floor(G.t/25)%2===0)txt(T(go==='map'?'pressToMap':'pressNext'),W/2,H/2+156,20,'#fff','#c0501a');
   }
   if(G.state==='play')drawPauseBtn();
   if(G.paused)drawPauseMenu();
