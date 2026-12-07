@@ -5,7 +5,7 @@
 // =====================================================================
 // ---------- 一時停止 ----------
 const PAUSE_BTN={x:W/2-56,y:10,w:112,h:36};
-function pauseItems(){return['pauseResume','pauseRestart',hasSave()?'pauseMap':'pauseTitle'];} // T() の キー。セーブが あれば ちずへ もどる
+function pauseItems(){return['pauseResume','pauseRestart','pauseMap'];} // T() の キー。いつも ちずへ もどる
 const LANG_BTN={x:W-170,y:14,w:156,h:38}; // タイトルの ことば きりかえ
 function inRect(pt,r){return pt.x>=r.x&&pt.x<=r.x+r.w&&pt.y>=r.y&&pt.y<=r.y+r.h;}
 function menuRect(i){return{x:W/2-170,y:H/2-46+i*62,w:340,h:50};}
@@ -18,7 +18,7 @@ function updatePauseMenu(){
   if(choose<0)return;
   G.paused=false;sfx('pause');
   if(choose===1)restartStage();
-  else if(choose===2){if(hasSave())openMap(G.stage);else G.state='title';playBGM('title');}
+  else if(choose===2){openMap(G.stage);playBGM('title');}
 }
 // ---------- デバッグメニュー（タイトルで T キー。がめんには ださない）：すきな ステージから はじめる ----------
 function debugRect(i){const per=9,col=Math.floor(i/per),cols=Math.ceil(STAGES.length/per);return{x:W/2-cols*215+col*430+10,y:96+(i%per)*42,w:410,h:36};}
@@ -44,7 +44,7 @@ function update(){
     if(P.debug){openDebugMenu();return;}
     if(P.lang||(G.click&&inRect(G.click,LANG_BTN))){toggleLang();sfx('sel');return;}
     if(hasSave()&&(P.erase||(G.click&&inRect(G.click,ERASE_BTN)))){openErase();return;} // セーブを けす（js/save.js）
-    if(P.start||P.jump){audioInit();if(hasSave())openMap();else startGame();} // セーブが あれば ちずへ（js/map.js）
+    if(P.start||P.jump){audioInit();openMap();} // タイトルの つぎは ちず（js/map.js）
     return;
   }
   if(G.state==='erase'){updateErase();return;}
