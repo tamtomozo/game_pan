@@ -43,9 +43,11 @@ function update(){
     if(G.t%2===0)updateParticles();
     if(P.debug){openDebugMenu();return;}
     if(P.lang||(G.click&&inRect(G.click,LANG_BTN))){toggleLang();sfx('sel');return;}
+    if(hasSave()&&(P.erase||(G.click&&inRect(G.click,ERASE_BTN)))){openErase();return;} // セーブを けす（js/save.js）
     if(P.start||P.jump){audioInit();if(hasSave())openMap();else startGame();} // セーブが あれば ちずへ（js/map.js）
     return;
   }
+  if(G.state==='erase'){updateErase();return;}
   if(G.state==='debug'){updateDebugMenu();return;}
   if(G.state==='map'){updateMap();updateParticles();return;}
   if(G.state==='ending'){G.endT++;updateParticles();
@@ -72,6 +74,7 @@ function draw(){
   ctx.setTransform(SK,0,0,SK,0,0);
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
   if(G.state==='title'){drawTitle();return;}
+  if(G.state==='erase'){drawTitle();drawErase();return;}
   if(G.state==='debug'){drawDebugMenu();return;}
   if(G.state==='map'){drawMap();return;}
   if(G.state==='ending'){drawEnding();return;}

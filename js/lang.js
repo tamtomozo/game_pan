@@ -23,6 +23,8 @@ const TEXT={
     titleHelp3:'↓ / C：ぐざいを はきだして まるパンに もどる',
     pressStart:'スペース / エンター で スタート！',
     langBtn:'English (L)',
+    eraseBtn:'セーブを けす (R)',eraseAsk:'セーブを けしますか？',eraseLose:'クリアした ステージ {s}こ と、たすけた なかま {f}にんが きえちゃうよ',
+    eraseNo:'やめる',eraseYes:'けす',eraseHelp:'←→ えらぶ　Z / エンター けってい　P / エスケープ やめる',
     // HUD
     spitHint:'　↓/C:はきだす',score:'スコア {n}',muted:'おと なし（M）',air:'あわ',pause:'ポーズ',
     helpLand:'←→:いどう　Z:ジャンプ(ながおし:ふんわり)　X:すいこみ/こうげき　↓/C:はきだす　P:ポーズ　M:おと',
@@ -49,7 +51,7 @@ const TEXT={
     // ちず・セーブ
     pressContinue:'スペース / エンター で つづきから！',mapTitle:'ぼうけんの ちず',mapFriends:'なかま {n} / {m}',
     mapSomeLeft:'まだ たすけていない なかまが {n}にん いるよ！',mapAllSaved:'なかまは ぜんいん たすけた！',mapLocked:'まだ いけないよ',
-    mapHelp:'←→ えらぶ　Z / エンター スタート（タップでも OK）　P / エスケープ タイトルへ',debugErased:'セーブを けしました',squash:'ぺしゃんこ！',stomp:'ふみっ！',checkpoint:'チェックポイント！',goal:'ゴール',
+    mapHelp:'←→ えらぶ　Z / エンター スタート（タップでも OK）　P / エスケープ タイトルへ',saveErased:'セーブを けしました',squash:'ぺしゃんこ！',stomp:'ふみっ！',checkpoint:'チェックポイント！',goal:'ゴール',
     // ボス
     bossSleep:'ぐうぐう…',bubbleBurst:'パチーン！',
     // エンディング
@@ -66,6 +68,8 @@ const TEXT={
     titleHelp3:'↓ / C: spit out the filling to turn back',
     pressStart:'Press Space / Enter to start!',
     langBtn:'日本語 (L)',
+    eraseBtn:'Erase save (R)',eraseAsk:'Erase your save?',eraseLose:'You will lose {s} cleared stage(s) and {f} saved friend(s).',
+    eraseNo:'Keep it',eraseYes:'Erase',eraseHelp:'←→ Choose   Z / Enter OK   P / Esc Cancel',
     spitHint:'  ↓/C: spit out',score:'Score {n}',muted:'Sound off (M)',air:'Air',pause:'Pause',
     helpLand:'←→: Move   Z: Jump (hold: float)   X: Inhale/Attack   ↓/C: Spit   P: Pause   M: Sound',
     helpWater:'Z: Swim (tap to go up, hold to go slow)   ↓: Sink fast   Touch or inhale bubbles for air',
@@ -85,7 +89,7 @@ const TEXT={
     endFriends:'Friends saved  {n} / {m}',endStats:'Score {s}    Wheat {g}',
     pressContinue:'Press Space / Enter to continue!',mapTitle:'Adventure Map',mapFriends:'Friends {n} / {m}',
     mapSomeLeft:'{n} friend(s) still need saving here!',mapAllSaved:'All friends here are saved!',mapLocked:'Not yet!',
-    mapHelp:'←→ Choose   Z / Enter Start (or tap)   P / Esc Title',debugErased:'Save data erased',squash:'Squish!',stomp:'Stomp!',checkpoint:'Checkpoint!',goal:'GOAL',
+    mapHelp:'←→ Choose   Z / Enter Start (or tap)   P / Esc Title',saveErased:'Save data erased',squash:'Squish!',stomp:'Stomp!',checkpoint:'Checkpoint!',goal:'GOAL',
     bossSleep:'Zzz…',bubbleBurst:'POP!',
     endTitle:'Everything is baked just right!',endText:'You beat the Burnt King 3 times. Peace is back in the bread world!',
     endScore:'Score  {n}',endGrains:'Wheat collected  {n}',pressTitle:'Press Space / Enter for the title',

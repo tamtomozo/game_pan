@@ -89,7 +89,7 @@ function drawTitle(){
   txt(T('titleHelp2'),W/2,436,17,'#6a3a10',null,undefined,undefined,640);
   txt(T('titleHelp3'),W/2,464,17,'#6a3a10',null,undefined,undefined,640);
   if(Math.floor(G.t/30)%2===0)txt(T(hasSave()?'pressContinue':'pressStart'),W/2,518,24,'#fff','#c0501a');
-  drawLangBtn();
+  drawLangBtn();drawEraseBtn();
   drawParticles();
 }
 // ことばの きりかえボタン（タイトルの みぎうえ）
@@ -113,7 +113,7 @@ function drawDebugMenu(){
     txt(L(s.name)+(s.boss?T('bossMark'):''),r.x+86,r.y+r.h/2+1,18,on?'#7a2a08':'#8a5a30',null,'left',undefined,r.w-96);
   });
   txt(T('debugHelp'),W/2,H-24,15,'#fff','#5a2a0c');
-  if(G.erasedT!=null&&G.t-G.erasedT<120)txt(T('debugErased'),W/2,H-54,18,'#ffd36a','#5a2a0c');
+  if(G.erasedT!=null&&G.t-G.erasedT<120)txt(T('saveErased'),W/2,H-54,18,'#ffd36a','#5a2a0c');
 }
 function drawEnding(){
   drawBG('field',G.endT*2);

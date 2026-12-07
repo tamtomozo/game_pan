@@ -27,3 +27,50 @@ function isCleared(i){return SAVE.cleared.has(stageLabel(i));}
 function isOpen(i){return i===0||isCleared(i)||isCleared(i-1);}
 function markCleared(i){SAVE.cleared.add(stageLabel(i));writeSave();}
 loadSave();
+
+// ---------- プレイヤーが セーブを けす（タイトルの ひだりうえの ボタン か R キー） ----------
+//  ・セーブが あるときだけ ボタンを だす
+//  ・おすと「ほんとうに けす？」の かくにん。さいしょは「やめる」を えらんでおく（まちがえて けさないように）
+//  ・けえる もの（クリアした ステージの かず・たすけた なかま）を みせる
+const ERASE_BTN={x:14,y:14,w:156,h:38};
+function eraseRect(i){return{x:W/2-210+i*230,y:300,w:190,h:50};} // 0:やめる 1:けす
+function openErase(){G.state='erase';G.esel=0;sfx('pause');}
+function updateErase(){
+  let choose=-1;
+  if(P.left||P.right||PK.up||PK.down){G.esel=1-G.esel;sfx('sel');}
+  if(PK.ok)choose=G.esel;
+  if(P.pause)choose=0;
+  if(G.click)for(let i=0;i<2;i++)if(inRect(G.click,eraseRect(i)))choose=i;
+  if(choose<0)return;
+  G.state='title';
+  if(choose===1){eraseSave();sfx('crumble');G.erasedT=G.t;}
+  else sfx('pause');
+}
+function drawEraseBtn(){
+  const r=ERASE_BTN;
+  if(!hasSave()){ // けした すぐあとは おなじ ばしょに「けしました」
+    const k=G.erasedT==null?0:Math.min(1,(150-(G.t-G.erasedT))/30);
+    if(G.state!=='title'||k<=0)return;
+    ctx.save();ctx.globalAlpha=k;rr(ctx,r.x,r.y,r.w+30,r.h,12);ctx.fillStyle='rgba(255,236,180,0.95)';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#d08a3a';ctx.stroke();
+    txt(T('saveErased'),r.x+(r.w+30)/2,r.y+r.h/2+1,16,'#7a3a10',null,undefined,undefined,r.w+14);ctx.restore();
+    return;
+  }
+  rr(ctx,r.x,r.y,r.w,r.h,12);ctx.fillStyle='rgba(255,248,230,0.9)';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#c08a4a';ctx.stroke();
+  txt(T('eraseBtn'),r.x+r.w/2,r.y+r.h/2+1,16,'#7a3a10',null,undefined,undefined,r.w-16);
+}
+function drawErase(){
+  const c=ctx;
+  c.fillStyle='rgba(30,15,5,0.55)';c.fillRect(0,0,W,H);
+  rr(c,W/2-280,110,560,300,24);c.fillStyle='#fff8e4';c.fill();c.lineWidth=4;c.strokeStyle='#d0883a';c.stroke();
+  txt(T('eraseAsk'),W/2,152,30,'#ff8a2a','#6a2a08',undefined,6,520);
+  txt(T('eraseLose',{s:SAVE.cleared.size,f:G.rescued.size}),W/2,194,17,'#8a4a20',null,undefined,undefined,520);
+  // きえちゃう なかま（しょんぼり）
+  const fr=allFriends().filter(f=>G.rescued.has(f.id)),gap=Math.min(62,500/Math.max(1,fr.length)),sc=Math.min(1,gap/56);
+  fr.forEach((f,i)=>{c.save();c.translate(W/2+(i-(fr.length-1)/2)*gap,258);c.scale(sc,sc);drawFriend(c,f.kind,{face:1,happy:false});c.restore();});
+  ['eraseNo','eraseYes'].forEach((s,i)=>{
+    const r=eraseRect(i),on=i===G.esel,col=i?'#ff9a8a':'#ffd36a';
+    rr(c,r.x,r.y,r.w,r.h,14);c.fillStyle=on?col:'#fff';c.fill();c.lineWidth=on?3:2;c.strokeStyle=on?(i?'#b03020':'#c0501a'):'#d8b890';c.stroke();
+    txt(T(s),r.x+r.w/2,r.y+r.h/2+1,20,on?'#7a2a08':'#8a5a30',null,undefined,undefined,r.w-20);
+  });
+  txt(T('eraseHelp'),W/2,384,14,'#a0603a',null,undefined,undefined,520);
+}
