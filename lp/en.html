@@ -275,13 +275,13 @@
       </div>
       <div class="suck rev">
         <figure class="screen">
-          <img src="img/en/map.jpg" alt="The Adventure Map. Cleared stages have flags, saved friends are shown in color and missing ones as &quot;?&quot; shadows. Best total score in the top left" width="1280" height="720" loading="lazy">
+          <img src="img/en/map.jpg" alt="The Adventure Map. Cleared stages have flags, saved friends are shown in color and missing ones as &quot;?&quot; shadows. The Bakery button and saved wheat in the top left, best total score in the top right" width="1280" height="720" loading="lazy">
         </figure>
         <div>
           <p class="eyebrow"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-plain"/></svg>Continue</p>
           <h3 class="row-title">Come back anytime with the Adventure Map</h3>
           <ol class="steps mark">
-            <li><b>Saves automatically</b><span>Your browser remembers cleared stages, saved friends and best scores.</span></li>
+            <li><b>Saves automatically</b><span>Your browser remembers cleared stages, saved friends, best scores and saved wheat.</span></li>
             <li><b>Pick any stage from the map</b><span>Missing friends show up as "?" shadows. Go back and find them!</span></li>
             <li><b>Go for a "New record!"</b><span>Your best score is kept for every stage. Beat it to see "New record!"</span></li>
           </ol>
@@ -368,7 +368,7 @@
       <div class="sec-head">
         <p class="eyebrow">Boss</p>
         <h2>Beat the Burnt King <em>3 times!</em></h2>
-        <p>The Burnt King wants to burn the whole bread world. He's waiting in every area, and each fight is different.</p>
+        <p>The Burnt King wants to burn the whole bread world. He's waiting in every area, and each fight is different. Each one has a <em>bun he hates</em>.</p>
       </div>
       <div class="bosses">
         <article class="bosscard">
@@ -377,6 +377,7 @@
             <span class="where">1-3 Burnt Oven Castle</span>
             <h3>The Burnt King appears!</h3>
             <p>Use your bread powers to beat him.</p>
+            <p class="weak"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-wiener"/></svg>Weakness: <b>Sausage Bun</b></p>
           </div>
         </article>
         <article class="bosscard">
@@ -385,6 +386,7 @@
             <span class="where">2-3 Pitch-Dark Deep Sea</span>
             <h3>The Burnt King in a bubble</h3>
             <p>Pop his bubble shield to win!</p>
+            <p class="weak"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-melon"/></svg>Weakness: <b>Melon Bun</b></p>
           </div>
         </article>
         <article class="bosscard">
@@ -393,16 +395,17 @@
             <span class="where">3-3 The Peak</span>
             <h3>Showdown at the peak</h3>
             <p>Run so you don't get squashed, and fight back!</p>
+            <p class="weak"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-anko"/></svg>Weakness: <b>Bean Bun</b></p>
           </div>
         </article>
       </div>
-      <!-- Dev notes (cca03bc, 747fc4d, 87eb7ca, f67da6c) -->
+      <!-- Dev notes (cca03bc, 747fc4d, 87eb7ca, f67da6c, e0ce108) -->
       <div class="devtalk">
         <div class="talk">
           <span class="who" aria-hidden="true">tomozo</span>
           <p class="bubble">
             <b class="k">Reworking the boss</b>
-            <span class="tx">The Burnt King, too, appeared only once at first, in 1-3. Under the sea he hides in a bubble (same body as the first fight; the bubble's strength is his health). At the peak, he comes crashing down wherever his shadow falls.</span>
+            <span class="tx">The Burnt King, too, appeared only once at first, in 1-3. Under the sea he hides in a bubble (same body as the first fight; the bubble's strength is his health). At the peak, he comes crashing down wherever his shadow falls. Later I gave each fight one bun he hates. Attacks from that bun do double damage (triple against the bubble). The first minion he calls is always an enemy that turns you into that bun.</span>
           </p>
         </div>
       </div>
@@ -419,7 +422,7 @@
       <div class="items">
         <div class="item">
           <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="9" ry="16" fill="#f2c048" stroke="#a8741c" stroke-width="3" transform="rotate(28 24 24)"/><path d="M19 13q5 11 10 22" stroke="#a8741c" stroke-width="2" fill="none" opacity=".6"/></svg>
-          <b>Wheat</b><span>Every 50 gives you +1 health</span>
+          <b>Wheat</b><span>Every 50 gives you +1 health. Save it up to get hats</span>
         </div>
         <div class="item">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41S7 30 7 18c0-6 4-10 9-10 4 0 7 2 8 5 1-3 4-5 8-5 5 0 9 4 9 10 0 12-17 23-17 23z" fill="#ee4f6a" stroke="#a8243c" stroke-width="3" stroke-linejoin="round"/><ellipse cx="16" cy="17" rx="3" ry="2" fill="#fff" opacity=".6"/></svg>
@@ -430,13 +433,27 @@
           <b>Checkpoint</b><span>If you get beaten, start again from here</span>
         </div>
       </div>
-      <!-- Dev notes (7656098) -->
+      <div class="suck">
+        <figure class="screen">
+          <img src="img/en/shop.jpg" alt="The Bakery screen. Round Bun wears a straw hat, next to 8 hats such as the Chef Hat, Beret, Ribbon, Top Hat and Flower Crown. Locked hats show a shadow and how much wheat you need" width="1280" height="720" loading="lazy">
+        </figure>
+        <div>
+          <p class="eyebrow"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-plain"/></svg>Bakery</p>
+          <h3 class="row-title">Save up wheat and get hats</h3>
+          <ol class="steps mark">
+            <li><b>Clear a stage to save wheat</b><span>The wheat you pick up goes into the Bakery when you reach the goal.</span></li>
+            <li><b>8 hats in all</b><span>Get a new hat at 50, 100, 200 wheat and more. Your wheat never goes down.</span></li>
+            <li><b>Wear it on your adventure</b><span>Pick one at the Bakery on the map. You keep it on whichever bun you turn into.</span></li>
+          </ol>
+        </div>
+      </div>
+      <!-- Dev notes (7656098, d508b74) -->
       <div class="devtalk">
         <div class="talk">
           <span class="who" aria-hidden="true">tomozo</span>
           <p class="bubble">
             <b class="k">Reworking wheat</b>
-            <span class="tx">When you get beaten or restart a stage, your wheat now goes back to what you had when you entered it. Before, you could pick up the same wheat over and over just by retrying. When I added best scores, the score started working the same way.</span>
+            <span class="tx">When you get beaten or restart a stage, your wheat now goes back to what you had when you entered it. Before, you could pick up the same wheat over and over just by retrying. When I added best scores, the score started working the same way. Wheat from cleared stages is saved at the Bakery, and the total you save unlocks hats. Hats don't cost anything, so the wheat you collect is never lost.</span>
           </p>
         </div>
       </div>
@@ -500,7 +517,7 @@
         <li>Switch between English and Japanese at any time on the title screen.</li>
         <li>3 areas and 9 stages. If you get beaten, you restart from the last checkpoint in the stage.</li>
         <li>The pause menu (<kbd>P</kbd>) lets you restart the stage or go back to the map or the title at any time.</li>
-        <li>Progress (cleared stages, saved friends and best scores) is saved automatically in this browser. Nothing is sent anywhere.</li>
+        <li>Progress (cleared stages, saved friends, best scores, saved wheat and hats) is saved automatically in this browser. Nothing is sent anywhere.</li>
         <li>You can erase the save at any time with "Erase save" on the title screen.</li>
       </ul>
     </div>

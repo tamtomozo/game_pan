@@ -268,13 +268,13 @@
       </div>
       <div class="suck rev">
         <figure class="screen">
-          <img src="img/map.jpg" alt="ぼうけんの ちず。クリアした ステージには はた、たすけた なかまは いろつきで、まだの こは「？」の かげ。ひだりうえに ハイスコアの ごうけい" width="1280" height="720" loading="lazy">
+          <img src="img/map.jpg" alt="ぼうけんの ちず。クリアした ステージには はた、たすけた なかまは いろつきで、まだの こは「？」の かげ。ひだりうえに パンこうぼうの ボタンと ためた こむぎ、みぎうえに ハイスコアの ごうけい" width="1280" height="720" loading="lazy">
         </figure>
         <div>
           <p class="eyebrow"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-plain"/></svg>つづきから</p>
           <h3 class="row-title">ぼうけんの ちずで、なんどでも</h3>
           <ol class="steps mark">
-            <li><b>じどうで セーブ</b><span>クリアした ステージ・たすけた なかま・ハイスコアは、ブラウザが おぼえているよ。</span></li>
+            <li><b>じどうで セーブ</b><span>クリアした ステージ・たすけた なかま・ハイスコア・ためた こむぎは、ブラウザが おぼえているよ。</span></li>
             <li><b>ちずから すきな ステージへ</b><span>みのがした なかまは「？」の かげで わかる。もどって さがしに いこう。</span></li>
             <li><b>めざせ「しんきろく！」</b><span>ステージごとに いちばん いい スコアが のこる。こえると「しんきろく！」。</span></li>
           </ol>
@@ -361,7 +361,7 @@
       <div class="sec-head">
         <p class="eyebrow">ボス</p>
         <h2><span class="nb">こげこげ大王を</span><span class="nb"><em>3かい</em> やっつけろ！</span></h2>
-        <p><span class="nb">パンの せかいを こがそうとする こげこげ大王。</span><span class="nb">エリアごとに ちがう たたかいかたで まちうけている。</span></p>
+        <p><span class="nb">パンの せかいを こがそうとする こげこげ大王。</span><span class="nb">エリアごとに ちがう たたかいかたで まちうけている。</span><span class="nb">ボスには それぞれ <em>にがてな パン</em>が あるよ。</span></p>
       </div>
       <div class="bosses">
         <article class="bosscard">
@@ -370,6 +370,7 @@
             <span class="where">1-3 こげこげオーブン城</span>
             <h3>こげこげ大王 あらわる！</h3>
             <p>へんしんパワーで まっこうしょうぶ。</p>
+            <p class="weak"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-wiener"/></svg>にがて：<b>ウインナーパン</b></p>
           </div>
         </article>
         <article class="bosscard">
@@ -378,6 +379,7 @@
             <span class="where">2-3 まっくら しんかい</span>
             <h3>あわに つつまれた 大王</h3>
             <p>まもりの あわを こわせば かちだ！</p>
+            <p class="weak"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-melon"/></svg>にがて：<b>メロンパン</b></p>
           </div>
         </article>
         <article class="bosscard">
@@ -386,16 +388,17 @@
             <span class="where">3-3 いただき</span>
             <h3>いただきの けっせん</h3>
             <p>つぶされないように にげまわりながら たたかおう。</p>
+            <p class="weak"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-anko"/></svg>にがて：<b>アンパン</b></p>
           </div>
         </article>
       </div>
-      <!-- 開発こぼれ話（cca03bc・747fc4d・87eb7ca・f67da6c） -->
+      <!-- 開発こぼれ話（cca03bc・747fc4d・87eb7ca・f67da6c・e0ce108） -->
       <div class="devtalk">
         <div class="talk">
           <span class="who" aria-hidden="true">tomozo</span>
           <p class="bubble">
             <b class="k">ボス</b>
-            <span class="tx">こげこげ大王も、最初は 1-3 の1回だけでした。うみでは あわに包まれた姿に（からだは1回目のものを使い回し、あわの耐久度がライフ）。いただきでは、影が落ちたところへドスーンと降ってきます。</span>
+            <span class="tx">こげこげ大王も、最初は 1-3 の1回だけでした。うみでは あわに包まれた姿に（からだは1回目のものを使い回し、あわの耐久度がライフ）。いただきでは、影が落ちたところへドスーンと降ってきます。あとから、ボスごとに苦手なパンを1つずつ決めました。苦手なパンでこうげきすると2倍のダメージ（あわの大王は3倍）。最初によぶこぶんは、かならず苦手なパンになれる敵にしています。</span>
           </p>
         </div>
       </div>
@@ -412,7 +415,7 @@
       <div class="items">
         <div class="item">
           <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="9" ry="16" fill="#f2c048" stroke="#a8741c" stroke-width="3" transform="rotate(28 24 24)"/><path d="M19 13q5 11 10 22" stroke="#a8741c" stroke-width="2" fill="none" opacity=".6"/></svg>
-          <b>こむぎ</b><span>50こ あつめるごとに げんき +1</span>
+          <b>こむぎ</b><span>50こ あつめるごとに げんき +1。ためると ぼうしが もらえる</span>
         </div>
         <div class="item">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41S7 30 7 18c0-6 4-10 9-10 4 0 7 2 8 5 1-3 4-5 8-5 5 0 9 4 9 10 0 12-17 23-17 23z" fill="#ee4f6a" stroke="#a8243c" stroke-width="3" stroke-linejoin="round"/><ellipse cx="16" cy="17" rx="3" ry="2" fill="#fff" opacity=".6"/></svg>
@@ -423,13 +426,27 @@
           <b>チェックポイント</b><span>やられても ここから やりなおせる</span>
         </div>
       </div>
-      <!-- 開発こぼれ話（7656098） -->
+      <div class="suck">
+        <figure class="screen">
+          <img src="img/shop.jpg" alt="パンこうぼうの がめん。むぎわらぼうしを かぶった まるパンと、コックぼうし・ベレーぼう・リボン・シルクハット・はなかんむりなど 8この ぼうし。まだの ぼうしは かげと ひつような こむぎの かず" width="1280" height="720" loading="lazy">
+        </figure>
+        <div>
+          <p class="eyebrow"><svg class="bun" viewBox="0 0 64 56" aria-hidden="true"><use href="#bun-plain"/></svg>パンこうぼう</p>
+          <h3 class="row-title"><span class="nb">こむぎを ためて、</span><span class="nb">ぼうしを もらおう</span></h3>
+          <ol class="steps mark">
+            <li><b>クリアすると こむぎが たまる</b><span>ステージで ひろった こむぎは、ゴールすると パンこうぼうに ためられるよ。</span></li>
+            <li><b>ぼうしは ぜんぶで 8こ</b><span>50こ・100こ・200こ…と たまるごとに あたらしい ぼうしが もらえる。つかっても こむぎは へらないよ。</span></li>
+            <li><b>かぶって ぼうけん</b><span>ちずの「パンこうぼう」で えらぼう。どの パンに へんしんしても かぶったままだよ。</span></li>
+          </ol>
+        </div>
+      </div>
+      <!-- 開発こぼれ話（7656098・d508b74） -->
       <div class="devtalk">
         <div class="talk">
           <span class="who" aria-hidden="true">tomozo</span>
           <p class="bubble">
             <b class="k">こむぎ</b>
-            <span class="tx">やられたり、ステージを最初からやり直したりしたときは、こむぎの数をステージに入ったときの数に戻すようにしました。前は、やり直すたびに同じこむぎを何度でも拾えてしまっていたので。ハイスコアを残すようにしたときに、スコアも同じように戻すことにしました。</span>
+            <span class="tx">やられたり、ステージを最初からやり直したりしたときは、こむぎの数をステージに入ったときの数に戻すようにしました。前は、やり直すたびに同じこむぎを何度でも拾えてしまっていたので。ハイスコアを残すようにしたときに、スコアも同じように戻すことにしました。クリアしたステージのこむぎはパンこうぼうに貯まって、貯めた数でぼうしがもらえます。使っても減らないので、集めた分はなくなりません。</span>
           </p>
         </div>
       </div>
@@ -493,7 +510,7 @@
         <li>日本語と英語を切り替えられます。</li>
         <li>全3エリア・9ステージ。やられても、ステージの途中のチェックポイントからやり直せます。</li>
         <li>ポーズメニュー（<kbd>P</kbd>）から、ステージの最初や、地図・タイトルにいつでも戻れます。</li>
-        <li>進み具合（クリアしたステージ・助けたなかま・ハイスコア）は、このブラウザの中に自動で保存されます。外に送られることはありません。</li>
+        <li>進み具合（クリアしたステージ・助けたなかま・ハイスコア・ためたこむぎ・ぼうし）は、このブラウザの中に自動で保存されます。外に送られることはありません。</li>
         <li>保存した内容は、タイトル画面の「セーブを けす」でいつでも消せます。</li>
       </ul>
     </div>

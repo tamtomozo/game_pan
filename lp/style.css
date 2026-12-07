@@ -308,12 +308,20 @@ kbd {
   border: 2px solid rgba(255,170,90,.28);
   border-radius: var(--radius);
   overflow: hidden;
+  display: flex; flex-direction: column;
 }
 .bosscard img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
-.bosscard .body { padding: 16px 18px 20px; }
+.bosscard .body { padding: 16px 18px 20px; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
 .bosscard .where { font-size: 13px; font-weight: 800; color: #ff9a4a; }
 .bosscard h3 { color: #fff3dc; font-size: 19px; margin-top: 2px; }
 .bosscard p { margin: 6px 0 0; font-size: 14px; color: #d8b896; }
+.section.boss .sec-head p em { font-style: normal; font-weight: 800; color: #ffc07a; }
+.bosscard p.weak { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding: 4px 12px 4px 6px;
+  border-radius: 999px; background: rgba(255,170,90,.14); border: 1.5px solid rgba(255,170,90,.4); font-size: 13px; font-weight: 700; color: #ffb877; }
+.bosscard .body > p:not(.weak) { margin-bottom: 12px; }
+.bosscard p.weak b { color: #fff3dc; }
+.bosscard p.weak .bun { width: 26px; height: 23px; flex: none; }
+.items + .suck { margin-top: 64px; }
 @media (max-width: 860px) { .bosses { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; } }
 
 /* ---------- あつめよう ---------- */
