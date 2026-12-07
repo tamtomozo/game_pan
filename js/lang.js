@@ -41,7 +41,11 @@ const TEXT={
     bubblePop:'あわが われちゃった！',chocoHard:'かたい チョコ！ {name}の ひで とけるかも？',chocoMelt:'とろ〜り！',hookHint:'プレッツェル！ {name}の むちなら つかまれそう…',
     rockHard:'ゴツゴツいわ！ {name}の ごろごろなら くだけそう…',rockBreak:'ガラガラッ！',
     gateHint:'とびらが しまってる… どこかに スイッチが あるかも？',switchHint:'スイッチ！ {name}の ブーメランなら とどきそう…',switchOn:'カチッ！',
-    ankoSink:'おもくて しずむ！',squash:'ぺしゃんこ！',stomp:'ふみっ！',checkpoint:'チェックポイント！',goal:'ゴール',
+    ankoSink:'おもくて しずむ！',
+    // なかま
+    story:'こげこげ大王が パンの なかまを さらっちゃった！ たすけに いこう！',
+    help:'たすけて〜',rescued:'{name}を たすけた！',rescuedSub:'ゴールで まってるね！',
+    endFriends:'たすけた なかま  {n} / {m}',endStats:'スコア {s}　　こむぎ {g} こ',squash:'ぺしゃんこ！',stomp:'ふみっ！',checkpoint:'チェックポイント！',goal:'ゴール',
     // ボス
     bossSleep:'ぐうぐう…',bubbleBurst:'パチーン！',
     // エンディング
@@ -71,7 +75,10 @@ const TEXT={
     bubblePop:'Your bubble popped!',chocoHard:'Hard chocolate! Maybe the {name}\'s fire can melt it?',chocoMelt:'Melty!',hookHint:'A pretzel! The {name}\'s whip could grab it…',
     rockHard:'A rocky boulder! The {name}\'s roll could smash it…',rockBreak:'Crash!',
     gateHint:'The gate is shut… Maybe there\'s a switch somewhere?',switchHint:'A switch! The {name}\'s boomerang could reach it…',switchOn:'Click!',
-    ankoSink:'So heavy, it sinks!',squash:'Squish!',stomp:'Stomp!',checkpoint:'Checkpoint!',goal:'GOAL',
+    ankoSink:'So heavy, it sinks!',
+    story:'The Burnt King took our bread friends! Let\'s go save them!',
+    help:'Help!',rescued:'Saved the {name}!',rescuedSub:'See you at the goal!',
+    endFriends:'Friends saved  {n} / {m}',endStats:'Score {s}    Wheat {g}',squash:'Squish!',stomp:'Stomp!',checkpoint:'Checkpoint!',goal:'GOAL',
     bossSleep:'Zzz…',bubbleBurst:'POP!',
     endTitle:'Everything is baked just right!',endText:'You beat the Burnt King 3 times. Peace is back in the bread world!',
     endScore:'Score  {n}',endGrains:'Wheat collected  {n}',pressTitle:'Press Space / Enter for the title',

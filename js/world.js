@@ -3,7 +3,7 @@
 // =====================================================================
 //  ゲーム状態
 // =====================================================================
-const G={state:'title',stage:0,score:0,grains:0,t:0,freeze:0,shake:0,flash:0,banner:null,cp:null,stageGrains:0,carryForm:'plain',maxHp:5,paused:false,psel:0,click:null,clearT:0,endT:0,theme:'kitchen'};
+const G={state:'title',stage:0,score:0,grains:0,t:0,freeze:0,shake:0,flash:0,banner:null,cp:null,stageGrains:0,carryForm:'plain',maxHp:5,paused:false,psel:0,click:null,clearT:0,endT:0,theme:'kitchen',rescued:new Set()}; // rescued：たすけた なかま（js/friends.js）
 let lv,player,enemies=[],items=[],projs=[],parts=[],boss=null,signs=[],checks=[],goal=null;
 const cam={x:0,y:ROWS*TS-H,minX:0,maxX:0,fy:0};
 
@@ -30,7 +30,7 @@ function loadStage(i,cp){
     // しかけ（js/gimmicks.js）：チョコの あつさ・じゅんばんに とける／ひらく マス・フック・スイッチ・ヒントの まち
     heat:{},heatT:{},melt:[],hooks:[],switches:[],blockT:-99,hintT:-999,textT:-99};
   enemies=[];items=[];projs=[];parts=[];signs=[];checks=[];goal=null;boss=null;
-  let start=null,si=0;
+  let start=null,si=0,fi=0;
   for(let x=0;x<lv.w;x++)for(let y=0;y<lv.rows;y++){
     const c=lv.t[y][x];let clear=true;
     if(c==='P')start={x,y};
@@ -38,6 +38,7 @@ function loadStage(i,cp){
     else if(c==='*')items.push({type:'grain',x:x*TS+8,y:y*TS+8,w:16,h:16,t:x*7});
     else if(c==='H')items.push({type:'heart',x:x*TS+5,y:y*TS+5,w:22,h:22,t:0});
     else if(c==='O')items.push({type:'air',x:x*TS+6,y:y*TS+6,w:20,h:20,t:x*5});
+    else if(c==='F'){const id=friendId(i,fi),kind=(S.friends||[])[fi++]||'croissant';if(!G.rescued.has(id))items.push({type:'friend',kind,id,x:x*TS-4,y:(y+1)*TS-40,w:40,h:40,t:0});}
     else if(c==='J')lv.hooks.push({x:x*TS+16,y:y*TS+16,wob:0});
     else if(c==='T')lv.switches.push({x:x*TS+16,y:y*TS+16,on:false,t:0});
     else if(c==='o')lv.vents.push({x:x*TS+16,y:(y+1)*TS,t:(x*37)%150});
@@ -78,7 +79,7 @@ function spawnEnemy(type,x,y){
 function enterStage(i){G.cp=null;G.stageGrains=G.grains;loadStage(i);}
 // ステージの さいしょから やりなおす（こむぎは はいった ときの かずに もどす）
 function restartStage(){G.cp=null;G.grains=G.stageGrains;loadStage(G.stage);}
-function startGame(i=0){G.score=0;G.grains=0;G.carryForm='plain';enterStage(i);}
+function startGame(i=0){G.score=0;G.grains=0;G.carryForm='plain';G.rescued=new Set();enterStage(i);}
 
 // ---------- 物理 ----------
 function moveBody(b){
@@ -122,6 +123,12 @@ function breakAt(x,y,r,kind){
     }
   }
   return hit;
+}
+// (x0,y0) から (x1,y1) まで かべが ない？（すいこみが かべごしに とどかないように）
+function lineClear(x0,y0,x1,y1){
+  const n=Math.ceil(Math.hypot(x1-x0,y1-y0)/10);
+  for(let i=1;i<n;i++){const t=i/n;if(isSolid(tileAtP(lerp(x0,x1,t),lerp(y0,y1,t))))return false;}
+  return true;
 }
 function groundAhead(e,dist){
   const fx=e.dir>0?e.x+e.w+dist:e.x-dist;const t=tileAt(Math.floor(fx/TS),Math.floor((e.y+e.h+2)/TS));

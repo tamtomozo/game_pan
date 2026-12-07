@@ -11,7 +11,8 @@ function drawHUD(){
   rr(c,W-200,10,190,58,14);c.fillStyle='rgba(255,248,230,0.88)';c.fill();c.stroke();
   drawGrain(W-178,30,1.1);txt('× '+G.grains,W-160,30,18,'#7a3a10',null,'left');
   txt(T('score',{n:G.score}),W-20,53,16,'#7a3a10',null,'right',undefined,170);
-  if(muted)txt(T('muted'),W-105,82,12,'#fff','#5a2a0c');
+  drawFriendSlots();
+  if(muted)txt(T('muted'),W-105,STAGES[G.stage].friends?132:82,12,'#fff','#5a2a0c');
   if(lv.water){
     const a=clamp(p.air/AIR_MAX,0,1),low=a<0.25,fl=low&&Math.floor(G.t/8)%2===0;
     rr(c,10,94,226,30,12);c.fillStyle='rgba(235,250,255,0.88)';c.fill();c.lineWidth=2.5;c.strokeStyle=fl?'#e04a4a':'#5aa8d8';c.stroke();
@@ -81,6 +82,7 @@ function drawTitle(){
   const bob=Math.sin(G.t*0.05)*4;
   txt(T('title1'),W/2,92+bob,40,'#fff8e0','#a0521c',undefined,8);
   txt(T('title2'),W/2,152+bob,64,'#ffd36a','#7a3a10',undefined,11,W-60);
+  txt(T('story'),W/2,200,17,'#fff','#7a3a10',undefined,undefined,W-80);
   drawBreadRow(345,true);
   rr(ctx,W/2-330,385,660,108,16);ctx.fillStyle='rgba(255,250,235,0.9)';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#d0a060';ctx.stroke();
   txt(T('titleHelp1'),W/2,408,17,'#6a3a10',null,undefined,undefined,640);
@@ -116,10 +118,11 @@ function drawEnding(){
   drawBG('field',G.endT*2);
   txt(T('endTitle'),W/2,110,46,'#ffd36a','#7a3a10',undefined,9,W-40);
   txt(T('endText'),W/2,170,20,'#fff','#7a3a10',undefined,undefined,W-40);
+  drawEndingFriends(248);
   drawBreadRow(360,false);
-  rr(ctx,W/2-200,400,400,80,16);ctx.fillStyle='rgba(255,250,235,0.92)';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#d0a060';ctx.stroke();
-  txt(T('endScore',{n:G.score}),W/2,425,26,'#c0501a',null);
-  txt(T('endGrains',{n:G.grains}),W/2,458,18,'#7a3a10',null);
+  rr(ctx,W/2-220,400,440,80,16);ctx.fillStyle='rgba(255,250,235,0.92)';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#d0a060';ctx.stroke();
+  txt(T('endFriends',{n:allFriends().filter(f=>G.rescued.has(f.id)).length,m:allFriends().length}),W/2,425,26,'#c0501a',null,undefined,undefined,420);
+  txt(T('endStats',{s:G.score,g:G.grains}),W/2,458,17,'#7a3a10',null,undefined,undefined,420);
   if(G.endT>90&&Math.floor(G.t/30)%2===0)txt(T('pressTitle'),W/2,512,20,'#fff','#c0501a');
   drawParticles();
 }

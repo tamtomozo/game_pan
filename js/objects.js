@@ -82,6 +82,7 @@ function updateItems(){
     if(it.dead)continue;
     it.t++;
     if(it.carry){carryItem(it);continue;} // ブーメランに くっついた こむぎ（js/gimmicks.js）
+    if(it.free){updateFreeFriend(it);continue;} // たすけた なかま（js/friends.js）
     if(it.suckT>0)it.suckT--;
     else if(it.type==='air'&&it.rise){
       it.y-=it.rise;it.x+=Math.sin(it.t*0.05)*0.4;
@@ -137,7 +138,7 @@ function updateClear(){
   const ph=lv.ph;
   p.vx*=0.8;p.vy=Math.min(p.vy+ph.clearGrav,ph.clearFall);moveBody(p);
   if(p.onGround&&G.clearT>30&&G.clearT%45===0){p.vy=ph.clearHop;p.s=1.3;p.sv=0;sfx('jump');}
-  springPlayer();p.face=1;p.walkT=0;
+  springPlayer();p.face=1;p.walkT=0;updateClearFriends();
   if((G.clearT>150&&(P.start||P.jump||P.act))||G.clearT>360){
     if(G.stage<STAGES.length-1){
       const nx=G.stage+1;
@@ -205,7 +206,8 @@ function drawItems(){
     }else if(it.type==='air'){
       const r=it.w/2+Math.sin((G.t+it.t)*0.12)*0.8,yy=cy+(it.rise?0:Math.sin((G.t+it.t)*0.06)*3);
       drawBubble(ctx,cx,yy,r,r,{plain:true});
-    }else if(it.type==='ability'){
+    }else if(it.type==='friend')drawFriendItem(it);
+    else if(it.type==='ability'){
       if(it.life<120&&it.life%8<4)continue;
       const yy=cy;
       ctx.beginPath();ctx.arc(cx,yy,14,0,7);ctx.fillStyle='rgba(255,255,255,0.35)';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,0.9)';ctx.stroke();

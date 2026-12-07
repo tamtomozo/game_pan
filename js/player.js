@@ -159,8 +159,8 @@ function doInhale(){
     if(d<18){swallow(e);return;}
   }
   for(const it of items){
-    if(it.dead)continue;
-    const cx=it.x+it.w/2,cy=it.y+it.h/2;if(!inCone(cx,cy))continue;
+    if(it.dead||it.type==='friend'||it.carry)continue; // なかまは すいこまない
+    const cx=it.x+it.w/2,cy=it.y+it.h/2;if(!inCone(cx,cy)||!lineClear(mx,my,cx,cy))continue; // かべごしには すいこめない
     const dx=mx-cx,dy=my-cy,d=Math.hypot(dx,dy)||1,sp=Math.min(d,3+(R-d)*0.08);
     it.x+=dx/d*sp;it.y+=dy/d*sp;it.suckT=3;
     if(d<18){if(it.type==='ability'){it.dead=true;sfx('gulp');transform(it.ab);return;}collect(it);}
@@ -185,12 +185,13 @@ function spit(){
   sfx('spit');ring(p.x+p.w/2+p.face*16,p.y+p.h/2,'#fff',16);
 }
 function collect(it){
-  const p=player;it.dead=true;const cx=it.x+it.w/2,cy=it.y+it.h/2;
+  const p=player;if(it.type!=='friend')it.dead=true;const cx=it.x+it.w/2,cy=it.y+it.h/2;
   if(it.type==='grain'){
     G.grains++;G.score+=10;sfx('coin');sparkle(cx,cy,4,'#ffe27a');
     if(G.grains%50===0&&p.hp<G.maxHp){p.hp++;sfx('heal');popText(cx,cy-16,T('grain50'),'#ffb0c0');}
   }else if(it.type==='air'){
     p.air=Math.min(AIR_MAX,p.air+35);sfx('air');ring(cx,cy,'rgba(220,245,255,0.95)',22);bubbles(cx,cy,5);popText(cx,cy-12,T('airRefill'),'#c8f0ff');
+  }else if(it.type==='friend'){rescueFriend(it);return;
   }else if(it.type==='heart'){
     p.hp=Math.min(G.maxHp,p.hp+2);sfx('heal');sparkle(cx,cy,10,'#ffb0c0');popText(cx,cy-10,T('heal'),'#ffb0c0');
   }

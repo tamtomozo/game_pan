@@ -68,6 +68,7 @@ const SFX={
   grab(){tone(520,0.07,'square',0.06,980);noise(0.05,0.06,2600);},
   fling(){tone(320,0.2,'triangle',0.11,900);noise(0.12,0.05,1800);},
   switch(){tone(700,0.06,'square',0.07);tone(1050,0.12,'square',0.07,null,0.06);},
+  rescue(){[659,784,988,1319,1568].forEach((f,i)=>tone(f,0.14,'triangle',0.12,null,i*0.07));tone(1976,0.3,'sine',0.06,null,0.35);},
   crumble(){noise(0.2,0.13,700);tone(150,0.1,'square',0.05,70);},
   fall(){tone(1500,0.8,'sine',0.07,250);},
   bigjump(){tone(140,0.3,'square',0.1,520);noise(0.15,0.08,900);},

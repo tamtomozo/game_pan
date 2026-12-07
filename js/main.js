@@ -79,7 +79,7 @@ function draw(){
   const under=player.dead&&player.crushed; // つぶされた パンは いわの したに
   if(under)drawPlayer();
   for(const e of enemies)drawEnemy(e);
-  drawBoss();drawProjs();if(!under)drawPlayer();drawParticles();
+  drawBoss();drawProjs();if(!under)drawPlayer();if(G.state==='clear')drawClearFriends();drawParticles();
   ctx.restore();
   if(lv.dark)drawDarkness(shx,shy);
   if(G.flash>0){ctx.fillStyle=`rgba(255,250,220,${G.flash*0.6})`;ctx.fillRect(0,0,W,H);}
