@@ -255,6 +255,8 @@ kbd {
   padding: 14px 18px; font-size: 15px; color: var(--muted);
 }
 .note .bun { font-size: 28px; flex: none; margin-top: 2px; }
+.note + .note { margin-top: 12px; }
+.note b { color: var(--crust-d); }
 @media (max-width: 720px) { .forms { grid-template-columns: 1fr; } }
 
 /* ---------- エリア ---------- */
