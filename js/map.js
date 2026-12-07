@@ -5,6 +5,7 @@
 //  ・クリアした ステージには はた、まだ いけない ステージには かぎ
 //  ・ステージの したに なかま（たすけた こは いろつき、まだの こは「？」の かげ）
 //  ・←→（↑↓）で えらぶ、Z / エンター で スタート、タップで すぐ スタート、P / エスケープ で タイトルへ
+//  ・まえに ちずを みてから ふえた はた・なかまは、ちずを ひらくと じゅんばんに ぴょこっと でてくる
 // =====================================================================
 const MAP_AREA_COL={1:['#ffeab8','#d8a040'],2:['#d4ecff','#5aa8d8'],3:['#eadfce','#9a8a76']}; // ふだの いろ・ふち
 const MAP_TOP=96,MAP_BOT=404;
@@ -17,13 +18,38 @@ function mapNode(i){
   const x=40+ai*aw+aw*(j+0.5)/list.length,y=[300,214,300,214][j%4];
   return{x,y,r:30};
 }
-function openMap(){
+function friendLeft(i){return(STAGES[i].friends||[]).filter((k,n)=>!G.rescued.has(friendId(i,n))).length;}
+function mapFriendPos(i,n){const m=mapNode(i),len=(STAGES[i].friends||[]).length;return{x:m.x+(n-(len-1)/2)*34,y:m.y+m.r+34};}
+// sel：さいしょに えらんでおく ステージ（なければ まだ クリアしていない ステージ → なかまが のこっている ステージ）
+function openMap(sel){
   G.state='map';sfx('pause');
-  let s=STAGES.findIndex((_,i)=>isOpen(i)&&!isCleared(i)); // まだ クリアしていない さいしょの ステージ
+  let s=sel!=null?sel:STAGES.findIndex((_,i)=>isOpen(i)&&!isCleared(i));
+  if(s<0)s=STAGES.findIndex((_,i)=>friendLeft(i)>0);
   if(s<0)s=STAGES.length-1;
   G.msel=s;
+  // あたらしく ふえた もの
+  G.mapNew=[];G.mapT=0;
+  STAGES.forEach((st,i)=>{
+    if(isCleared(i)&&!MAP_SEEN.cleared.has(stageLabel(i)))G.mapNew.push({type:'flag',i});
+    (st.friends||[]).forEach((k,n)=>{const id=friendId(i,n);if(G.rescued.has(id)&&!MAP_SEEN.rescued.has(id))G.mapNew.push({type:'friend',i,n});});
+  });
+  G.mapNew.forEach((e,j)=>e.at=24+j*16);
+  markMapSeen();
+}
+// ふえた ものの でかた（0：まだ でていない → 1：でた。ふえていない ものは 1）
+function mapPop(type,i,n){
+  const e=(G.mapNew||[]).find(e=>e.type===type&&e.i===i&&(n==null||e.n===n));
+  return e?Math.max(0,Math.min(1,(G.mapT-e.at)/14)):1;
+}
+function updateMapPops(){
+  G.mapT++;
+  for(const e of G.mapNew||[])if(G.mapT===e.at){
+    const m=mapNode(e.i),p=e.type==='flag'?{x:m.x+30,y:m.y-40}:mapFriendPos(e.i,e.n);
+    sparkle(p.x,p.y,e.type==='flag'?6:10,e.type==='flag'?'#ffd36a':'#fff8c0');sfx(e.type==='flag'?'switch':'pop');
+  }
 }
 function updateMap(){
+  updateMapPops();
   const n=STAGES.length;
   const go=d=>{const nx=G.msel+d;if(nx>=0&&nx<n&&isOpen(nx)){G.msel=nx;sfx('sel');}else sfx('hit');};
   if(P.left||PK.up)go(-1);
@@ -43,9 +69,9 @@ function drawMap(){
   drawBG('field',G.t*0.5);
   c.fillStyle='rgba(60,30,10,0.25)';c.fillRect(0,0,W,H);
   txt(T('mapTitle'),W/2,44,34,'#ffd36a','#7a3a10',undefined,7);
-  const all=allFriends(),got=all.filter(f=>G.rescued.has(f.id)).length;
-  rr(c,W-196,22,180,40,14);c.fillStyle='rgba(255,248,230,0.92)';c.fill();c.lineWidth=2.5;c.strokeStyle='#c08a4a';c.stroke();
-  txt(T('mapFriends',{n:got,m:all.length}),W-106,43,17,'#7a3a10',null,undefined,undefined,160);
+  const all=allFriends(),got=all.filter(f=>G.rescued.has(f.id)).length,full=got===all.length;
+  rr(c,W-196,22,180,40,14);c.fillStyle=full?'#ffe27a':'rgba(255,248,230,0.92)';c.fill();c.lineWidth=2.5;c.strokeStyle=full?'#d08a1a':'#c08a4a';c.stroke();
+  txt(T(full?'mapFriendsAll':'mapFriends',{n:got,m:all.length}),W-106,43,17,'#7a3a10',null,undefined,undefined,160);
   // エリアの ふだ
   areas.forEach((a,ai)=>{
     const x=40+ai*aw+6,[bg,line]=MAP_AREA_COL[a]||['#eee','#999'];
@@ -56,28 +82,29 @@ function drawMap(){
   // みち
   c.lineCap='round';
   for(let i=0;i<STAGES.length-1;i++){
-    const a=mapNode(i),b=mapNode(i+1),done=isCleared(i);
+    const a=mapNode(i),b=mapNode(i+1),done=isCleared(i)&&mapPop('flag',i)>0;
     c.setLineDash(done?[]:[2,10]);c.strokeStyle=done?'#c0501a':'rgba(120,80,40,0.55)';c.lineWidth=done?6:5;
     c.beginPath();c.moveTo(a.x,a.y);c.quadraticCurveTo((a.x+b.x)/2,Math.min(a.y,b.y)-30,b.x,b.y);c.stroke();
   }
   c.setLineDash([]);
   // ステージ
   STAGES.forEach((s,i)=>{
-    const m=mapNode(i),open=isOpen(i),done=isCleared(i),on=i===G.msel,a=s.area||1,[bg,line]=MAP_AREA_COL[a]||['#eee','#999'];
+    const fk=mapPop('flag',i),m=mapNode(i),open=isOpen(i),done=isCleared(i)&&fk>0,on=i===G.msel,a=s.area||1,[bg,line]=MAP_AREA_COL[a]||['#eee','#999'];
     if(on){const k=Math.sin(G.t*0.15)*3;ell(c,m.x,m.y,m.r+9+k,m.r+9+k,'rgba(255,255,255,0.45)','#fff',3);}
     ell(c,m.x,m.y,m.r,m.r,open?'#fffaf0':'#c8c0b8',done?'#e0a020':open?line:'#8a8078',done?5:3);
     if(open)txt(stageLabel(i),m.x,m.y+(s.boss?4:1),18,'#5a2a0c',null);
     else drawLock(c,m.x,m.y);
     if(s.boss&&open)txt('★',m.x,m.y-13,13,'#ff6a5a',null);
-    if(done){ // はた
-      c.fillStyle='#8a5a2a';c.fillRect(m.x+20,m.y-46,3,26);
-      c.beginPath();c.moveTo(m.x+23,m.y-46);c.lineTo(m.x+40,m.y-40);c.lineTo(m.x+23,m.y-34);c.closePath();c.fillStyle='#ff6a5a';c.fill();
+    if(done){ // はた（あたらしい はたは ぴょこっと）
+      const k=easeOutBack(fk);c.save();c.translate(m.x+21,m.y-20);c.scale(k,k);
+      c.fillStyle='#8a5a2a';c.fillRect(-1,-26,3,26);
+      c.beginPath();c.moveTo(2,-26);c.lineTo(19,-20);c.lineTo(2,-14);c.closePath();c.fillStyle='#ff6a5a';c.fill();c.restore();
     }
     // なかま
     const fr=s.friends||[];
     fr.forEach((k,n)=>{
-      const fx=m.x+(n-(fr.length-1)/2)*34,fy=m.y+m.r+34;
-      if(G.rescued.has(friendId(i,n))){c.save();c.translate(fx,fy);c.scale(0.62,0.62);drawFriend(c,k,{face:1,happy:true});c.restore();}
+      const{x:fx,y:fy}=mapFriendPos(i,n),pk=mapPop('friend',i,n);
+      if(G.rescued.has(friendId(i,n))&&pk>0){const sc=0.62*easeOutBack(pk),hop=Math.sin(pk*Math.PI)*14;c.save();c.translate(fx,fy-hop);c.scale(sc,sc);drawFriend(c,k,{face:1,happy:true});c.restore();}
       else{drawFriendSil(c,k,fx,fy,0.62);txt('?',fx,fy-12,15,'#fff','#5a2a0c');}
     });
   });
@@ -85,7 +112,7 @@ function drawMap(){
   const m=mapNode(G.msel),b=Math.abs(Math.sin(G.t*0.12));
   c.save();c.translate(m.x,m.y-m.r-4-b*14);c.scale(0.95,0.95*(b<0.15?0.85:1));drawBread(c,'plain',{face:1,happy:b>0.5});c.restore();
   // せつめい
-  const s=STAGES[G.msel],fr=s.friends||[],left=fr.filter((k,n)=>!G.rescued.has(friendId(G.msel,n))).length;
+  const s=STAGES[G.msel],fr=s.friends||[],left=friendLeft(G.msel);
   rr(c,W/2-300,422,600,64,16);c.fillStyle='rgba(255,250,235,0.94)';c.fill();c.lineWidth=3;c.strokeStyle='#d0a060';c.stroke();
   txt(T('stageNoName',{n:stageLabel(G.msel),name:L(s.name)}),W/2,442,20,'#7a3a10',null,undefined,undefined,560);
   if(fr.length)txt(left?T('mapSomeLeft',{n:left}):T('mapAllSaved'),W/2,468,15,left?'#c0501a':'#3a8a2a',null,undefined,undefined,560);
@@ -105,3 +132,27 @@ function drawMapMotif(c,a,x,y){
   else{c.fillStyle='#9a8a76';c.beginPath();c.moveTo(x-34,y+8);c.lineTo(x-10,y-16);c.lineTo(x+2,y-4);c.lineTo(x+14,y-14);c.lineTo(x+34,y+8);c.closePath();c.fill();}
   c.restore();
 }
+
+// =====================================================================
+//  クリアした あとの ながれ
+//  ・はじめて クリアした ステージ → つぎの ステージへ（いままでどおり）
+//  ・まえに クリアした ステージを もういちど → ちずへ もどる（みのがした なかまを さがしに きたとき）
+//  ・さいごの ステージを はじめて クリア → エンディング → ちずへ（まだの なかまが いれば ちずで さがせる）
+//  ・さいごの ひとりを たすけて「ぜんぶ クリア・なかま ぜんいん」に なった → とくべつな エンディング
+// =====================================================================
+function clearNext(){
+  if(!G.doneAtEntry&&isComplete())return'ending';
+  if(G.replay)return'map';
+  return G.stage<STAGES.length-1?'next':'ending';
+}
+function goAfterClear(){
+  const nx=clearNext();
+  if(nx==='next'){
+    const i=G.stage+1;
+    G.carryForm=(STAGES[i].area||1)===(STAGES[G.stage].area||1)?player.form:'plain'; // おなじ エリアなら パンの かたちを もちこす
+    enterStage(i);
+  }
+  else if(nx==='map'){openMap(G.stage);playBGM('title');}
+  else openEnding(isComplete());
+}
+function openEnding(all){G.state='ending';G.endT=0;G.endAll=all;playBGM('title');}

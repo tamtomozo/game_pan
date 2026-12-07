@@ -5,12 +5,12 @@
 // =====================================================================
 // ---------- 一時停止 ----------
 const PAUSE_BTN={x:W/2-56,y:10,w:112,h:36};
-const PAUSE_ITEMS=['pauseResume','pauseRestart','pauseTitle']; // T() の キー
+function pauseItems(){return['pauseResume','pauseRestart',hasSave()?'pauseMap':'pauseTitle'];} // T() の キー。セーブが あれば ちずへ もどる
 const LANG_BTN={x:W-170,y:14,w:156,h:38}; // タイトルの ことば きりかえ
 function inRect(pt,r){return pt.x>=r.x&&pt.x<=r.x+r.w&&pt.y>=r.y&&pt.y<=r.y+r.h;}
 function menuRect(i){return{x:W/2-170,y:H/2-46+i*62,w:340,h:50};}
 function updatePauseMenu(){
-  const n=PAUSE_ITEMS.length;let choose=-1;
+  const n=pauseItems().length;let choose=-1;
   if(PK.up){G.psel=(G.psel+n-1)%n;sfx('sel');}
   if(PK.down){G.psel=(G.psel+1)%n;sfx('sel');}
   if(PK.ok)choose=G.psel;
@@ -18,7 +18,7 @@ function updatePauseMenu(){
   if(choose<0)return;
   G.paused=false;sfx('pause');
   if(choose===1)restartStage();
-  else if(choose===2){G.state='title';playBGM('title');}
+  else if(choose===2){if(hasSave())openMap(G.stage);else G.state='title';playBGM('title');}
 }
 // ---------- デバッグメニュー（タイトルで T キー。がめんには ださない）：すきな ステージから はじめる ----------
 function debugRect(i){const per=9,col=Math.floor(i/per),cols=Math.ceil(STAGES.length/per);return{x:W/2-cols*215+col*430+10,y:96+(i%per)*42,w:410,h:36};}
@@ -51,8 +51,9 @@ function update(){
   if(G.state==='debug'){updateDebugMenu();return;}
   if(G.state==='map'){updateMap();updateParticles();return;}
   if(G.state==='ending'){G.endT++;updateParticles();
-    if(G.endT%30===0)sparkle(rand(100,W-100),rand(80,300),6,['#ffe27a','#ffb0c0','#b0e0ff'][G.endT/30%3|0]);
-    if(G.endT>90&&(P.start||P.jump)){G.state='title';playBGM('title');}return;}
+    const every=G.endAll?10:30; // ぜんいん たすけた ときは きらきら おおめ
+    if(G.endT%every===0)sparkle(rand(100,W-100),rand(80,300),6,['#ffe27a','#ffb0c0','#b0e0ff'][G.endT/every%3|0]);
+    if(G.endT>90&&(P.start||P.jump))openMap();return;} // エンディングの あとは ちずへ（まだの なかまを さがせる）
   if(G.state==='play'){
     const btn=G.click&&inRect(G.click,PAUSE_BTN);
     if(P.pause||btn){G.paused=!G.paused;G.psel=0;sfx('pause');if(btn)G.click=null;}
@@ -100,9 +101,9 @@ function draw(){
     ctx.save();ctx.translate(W/2,H/2-40);ctx.scale(easeOutBack(k),easeOutBack(k));
     txt(T('stageClear'),0,0,60,'#ffd36a','#7a3a10',undefined,10);ctx.restore();
     if(G.clearT>40)txt(T('bonus',{n:G.clearBonus}),W/2,H/2+30,26,'#fff','#7a3a10');
-    const nx=STAGES[G.stage+1];
-    if(G.clearT>90&&nx&&(nx.area||1)!==(STAGES[G.stage].area||1))txt(T('nextArea',{name:L(AREA_NAMES[nx.area||1])}),W/2,H/2+118,26,'#bff0ff','#0a3a6a');
-    if(G.clearT>150&&Math.floor(G.t/25)%2===0)txt(T('pressNext'),W/2,H/2+75,20,'#fff','#c0501a');
+    const nx=STAGES[G.stage+1],go=clearNext();
+    if(G.clearT>90&&go==='next'&&(nx.area||1)!==(STAGES[G.stage].area||1))txt(T('nextArea',{name:L(AREA_NAMES[nx.area||1])}),W/2,H/2+118,26,'#bff0ff','#0a3a6a');
+    if(G.clearT>150&&Math.floor(G.t/25)%2===0)txt(T(go==='map'?'pressToMap':'pressNext'),W/2,H/2+75,20,'#fff','#c0501a');
   }
   if(G.state==='play')drawPauseBtn();
   if(G.paused)drawPauseMenu();

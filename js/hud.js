@@ -56,7 +56,7 @@ function drawPauseMenu(){
   c.fillStyle='rgba(30,15,5,0.55)';c.fillRect(0,0,W,H);
   rr(c,W/2-220,H/2-150,440,330,24);c.fillStyle='rgba(255,248,228,0.97)';c.fill();c.lineWidth=4;c.strokeStyle='#d0883a';c.stroke();
   txt(T('paused'),W/2,H/2-108,36,'#ff8a2a','#6a2a08',undefined,6);
-  PAUSE_ITEMS.forEach((s,i)=>{
+  pauseItems().forEach((s,i)=>{
     const r=menuRect(i),on=i===G.psel;
     rr(c,r.x,r.y,r.w,r.h,14);c.fillStyle=on?'#ffd36a':'#fff';c.fill();c.lineWidth=on?3:2;c.strokeStyle=on?'#c0501a':'#d8b890';c.stroke();
     txt(T(s),W/2+10,r.y+r.h/2+1,20,on?'#7a2a08':'#8a5a30',null,undefined,undefined,250);
@@ -117,13 +117,18 @@ function drawDebugMenu(){
 }
 function drawEnding(){
   drawBG('field',G.endT*2);
-  txt(T('endTitle'),W/2,110,46,'#ffd36a','#7a3a10',undefined,9,W-40);
-  txt(T('endText'),W/2,170,20,'#fff','#7a3a10',undefined,undefined,W-40);
+  const all=allFriends(),got=all.filter(f=>G.rescued.has(f.id)).length,left=all.length-got;
+  txt(T(G.endAll?'endAllTitle':'endTitle'),W/2,110,46,'#ffd36a','#7a3a10',undefined,9,W-40);
+  txt(T(G.endAll?'endAllText':'endText'),W/2,170,20,'#fff','#7a3a10',undefined,undefined,W-40);
   drawEndingFriends(248);
   drawBreadRow(360,false);
-  rr(ctx,W/2-220,400,440,80,16);ctx.fillStyle='rgba(255,250,235,0.92)';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#d0a060';ctx.stroke();
-  txt(T('endFriends',{n:allFriends().filter(f=>G.rescued.has(f.id)).length,m:allFriends().length}),W/2,425,26,'#c0501a',null,undefined,undefined,420);
-  txt(T('endStats',{s:G.score,g:G.grains}),W/2,458,17,'#7a3a10',null,undefined,undefined,420);
-  if(G.endT>90&&Math.floor(G.t/30)%2===0)txt(T('pressTitle'),W/2,512,20,'#fff','#c0501a');
+  // した の はこ：なかまの かず・（1-1 から とおしで あそんだ ときだけ）スコア・まだの なかまの あんない
+  const lines=[[T('endFriends',{n:got,m:all.length}),26,'#c0501a']];
+  if(G.runFrom===0&&G.stage===STAGES.length-1)lines.push([T('endStats',{s:G.score,g:G.grains}),17,'#7a3a10']);
+  lines.push(left?[T('endLeft',{n:left}),17,'#3a7ab0']:[T('endAllDone'),17,'#3a8a2a']);
+  const bh=lines.length*28+18;
+  rr(ctx,W/2-240,392,480,bh,16);ctx.fillStyle=G.endAll?'rgba(255,240,190,0.95)':'rgba(255,250,235,0.92)';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=G.endAll?'#e0a020':'#d0a060';ctx.stroke();
+  lines.forEach(([s,size,col],j)=>txt(s,W/2,392+23+j*28+(j?2:0),size,col,null,undefined,undefined,460));
+  if(G.endT>90&&Math.floor(G.t/30)%2===0)txt(T('pressMap'),W/2,516,20,'#fff','#c0501a');
   drawParticles();
 }

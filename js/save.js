@@ -19,14 +19,19 @@ function writeSave(){
   try{localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,cleared:[...SAVE.cleared],rescued:[...G.rescued]}));}catch(_){}
 }
 function eraseSave(){
-  SAVE.cleared.clear();G.rescued.clear();
+  SAVE.cleared.clear();G.rescued.clear();markMapSeen();
   try{localStorage.removeItem(SAVE_KEY);}catch(_){}
 }
 function hasSave(){return SAVE.cleared.size>0||G.rescued.size>0;}
 function isCleared(i){return SAVE.cleared.has(stageLabel(i));}
 function isOpen(i){return i===0||isCleared(i)||isCleared(i-1);}
 function markCleared(i){SAVE.cleared.add(stageLabel(i));writeSave();}
-loadSave();
+function allRescued(){return allFriends().every(f=>G.rescued.has(f.id));}
+function isComplete(){return STAGES.every((_,i)=>isCleared(i))&&allRescued();} // ぜんぶ クリアして なかまも ぜんいん
+// ちずで さいごに みせた もの（つぎに ちずを ひらいたとき、あたらしく ふえた はた・なかまを ぴょこっと だす。js/map.js）
+const MAP_SEEN={cleared:new Set(),rescued:new Set()};
+function markMapSeen(){MAP_SEEN.cleared=new Set(SAVE.cleared);MAP_SEEN.rescued=new Set(G.rescued);}
+loadSave();markMapSeen();
 
 // ---------- プレイヤーが セーブを けす（タイトルの ひだりうえの ボタン か R キー） ----------
 //  ・セーブが あるときだけ ボタンを だす
