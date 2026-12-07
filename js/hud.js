@@ -28,11 +28,24 @@ function drawHUD(){
     txt(L(boss.def.hudName),W/2,by-10,13,hc[0],null);
     rr(c,bx,by,bw,12,6);c.fillStyle='#3a1a10';c.fill();
     rr(c,bx,by,Math.max(0.001,bw*boss.hp/boss.max),12,6);const hg=c.createLinearGradient(bx,0,bx+bw,0);hg.addColorStop(0,hc[1]);hg.addColorStop(1,hc[2]);c.fillStyle=hg;c.fill();
+    if(boss.def.weak)drawBossWeak(bx+bw+14,by-22);
   }else if(G.stage===0&&!G.paused){
     txt(T('helpLand'),W/2,H-14,13,'#fff','rgba(70,35,10,0.75)',undefined,undefined,W-20);
   }else if(STAGES[G.stage].waterHint&&!G.paused){
     txt(T('helpWater'),W/2,H-14,13,'#fff','rgba(10,40,80,0.75)',undefined,undefined,W-20);
   }
+}
+// ボスの バーの よこ：にがてな パン。いま その パンなら きいろく ひかる。たたかいの はじめは ぴょこぴょこ
+function drawBossWeak(x,y){
+  const c=ctx,wk=boss.def.weak,on=player.form===wk,early=boss.state==='intro'||(G.weakSeenT!=null&&G.t-G.weakSeenT<180);
+  if(boss.state==='intro')G.weakSeenT=G.t;
+  const k=early?1+Math.abs(Math.sin(G.t*0.15))*0.12:1;
+  c.save();c.translate(x+52,y+22);c.scale(k,k);
+  rr(c,-52,-22,104,44,12);c.fillStyle='rgba(30,10,5,0.75)';c.fill();
+  if(on){c.lineWidth=3;c.strokeStyle=`rgba(255,226,122,${0.6+Math.sin(G.t*0.2)*0.4})`;c.stroke();}
+  c.save();c.translate(-30,14);c.scale(0.66,0.66);drawBread(c,wk,{face:1,happy:on});c.restore();
+  txt(T('bossWeakLabel'),18,1,14,on?'#ffe27a':'#ffd8b0',null,undefined,undefined,56);
+  c.restore();
 }
 function drawBanner(){
   const b=G.banner;if(!b)return;

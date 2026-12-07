@@ -59,7 +59,7 @@ function updateProjs(){
         }
       }
       if(!q.dead&&bossVulnerable()&&circleRect(q.x,q.y,q.r,bossHB())){
-        hitBoss(dmg,q.type==='fire'?7:16);
+        hitBoss(dmg,q.type==='fire'?7:16,q.type==='fire'?'curry':q.type==='boomer'?'melon':q.ab); // ほしは はきだした ぐざいの パン
         if(q.type==='star'){q.dead=true;sparkle(q.x,q.y,10);ring(q.x,q.y,'#fff',26);}
       }
     }else if(!p.dead&&circleRect(q.x,q.y,q.r*0.8,phb())){hurtPlayer(q.x,q.crush);q.dead=true;if(q.type==='rock')rockBreak(q.x,q.y+q.r);}

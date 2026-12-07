@@ -18,8 +18,15 @@
 //   crushing(b,p)             … true の あいだ ぶつかると「つぶされた」あつかい
 //   pose(b,angry)             … [よこ,たて,かたむき] じぶんで よびどうさの ポーズを きめる
 //   draw(b)
+//   weak:'melon'              … にがてな パン（パン あいしょう）。その パンの こうげきは weakMul ばい（ないときは WEAK_MUL）
+//   onWeak(b)                 … にがてな こうげきが あたったときの ひるみかた
 // })
+//
+// パン あいしょう：にがてな パンの こうげき（むち・ブーメラン・ごろごろ・その パンの ぐざいを はきだした ほし）が
+// あたると ダメージが ふえて「にがてだ！」。こぶんを なげるときも、にがてな パンの てきを だしやすい。
+// HUD の ボスの バーの よこに「にがて」と その パンを だす（js/hud.js）。
 const BOSSES={};
+const WEAK_MUL=2,WEAK_MAX=10;
 function defineBoss(name,def){BOSSES[name]=def;}
 function makeBoss(name,tx,ty){
   const D=BOSSES[name];
@@ -37,9 +44,13 @@ function arenaPlats(){
   }
   return r;
 }
-function hitBoss(d,inv=14){
+// src：どの パンの こうげきか（'curry' 'anko' 'melon' 'wiener'。ふみつけは なし）
+function hitBoss(d,inv=14,src){
   const b=boss;if(!b||b.hit>0||!bossVulnerable())return false;
+  const weak=!!src&&b.def.weak===src;
+  if(weak)d=Math.min(WEAK_MAX,d*(b.def.weakMul||WEAK_MUL)); // 1かいで けずりすぎないように
   b.hp-=d;b.hit=inv;b.sv-=0.1;sfx('bosshit');
+  if(weak&&b.hp>0)bossWeakFx(b);
   burst(b.x+b.w/2,b.y+b.h/2,b.def.hitColors,8,5);b.bw=1;popText(b.x+b.w/2,b.y-6,'-'+d,'#ffd36a');
   if(b.hp<=0){
     b.hp=0;setB('dying');stopBGM();
@@ -48,6 +59,20 @@ function hitBoss(d,inv=14){
     addScore(5000,b.x+b.w/2,b.y-20);G.shake=10;
   }
   return true;
+}
+// にがてな こうげきが あたった
+function bossWeakFx(b){
+  const cx=b.x+b.w/2,D=b.def;
+  b.sv-=0.25;G.shake=Math.max(G.shake,8);sfx('crush');
+  ring(cx,b.y+b.h/2,'#ffe27a',70);sparkle(cx,b.y+b.h/2,12,'#ffe27a');
+  popText(cx,b.y-34,T('bossWeak'),'#ffe27a');
+  G.weakHits=(G.weakHits||0)+1;
+  if(D.onWeak)D.onWeak(b);
+}
+// じめんに いる ときだけ うしろへ のけぞる（とびかかり・とっしんの とちゅうは そのまま）
+function bossKnock(b,sp=5){
+  if(!b.onGround||!['idle','stun','shoot','summon','rockfall'].includes(b.state))return;
+  b.vx=(player.x+player.w/2<b.x+b.w/2?1:-1)*sp;b.vy=-4;
 }
 // ボスの予備動作ポーズ
 function bossPose(angry){
@@ -81,7 +106,9 @@ function bossSummon(b,D){ // へんしんできる こぶんを なげる
   D.brake(b);b.mouth=b.t>=12?1:0;
   if(b.t===25||b.t===45){
     b.sqx=0.88;b.sqy=1.22;
-    const tp=ABILS[Math.floor(Math.random()*4)],E=ENEMY[tp];
+    // 1ぴきめは かならず にがてな パンの てき、あとは ときどき
+    const tp=D.weak&&(!b.gaveWeak||Math.random()<0.4)?D.weak:ABILS[Math.floor(Math.random()*4)],E=ENEMY[tp];
+    if(tp===D.weak)b.gaveWeak=true;
     const e=spawnEnemy(tp,b.x+b.w/2+b.dir*30-E.w/2,b.y+20);
     e.vx=b.dir*rand(2.5,4.5);e.vy=D.summonVy;e.thrown=40;e.dir=b.dir;e.active=true;sfx('spit');
     if(D.onSummon)D.onSummon(b,e);
@@ -123,7 +150,7 @@ function bossContact(){
     if(p.roll>0){
       const rc=rollCircle();
       if(circleRect(rc.x,rc.y,rc.r,hb)){
-        hitBoss(4,20);p.roll=0;p.rollCd=25;p.hurtT=14;p.vx=(pcx<bcx?-1:1)*6;p.vy=lv.ph.rollBounceVy;p.inv=Math.max(p.inv,30);G.shake=8;
+        hitBoss(4,20,'anko');p.roll=0;p.rollCd=25;p.hurtT=14;p.vx=(pcx<bcx?-1:1)*6;p.vy=lv.ph.rollBounceVy;p.inv=Math.max(p.inv,30);G.shake=8;
       }
     }else if(overlap(phb(),hb)){
       if(isStomp(hb.y+6)){hitBoss(2,20);stompBounce(pcx,hb.y,-11);}

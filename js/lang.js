@@ -57,7 +57,7 @@ const TEXT={
     mapSomeLeft:'まだ たすけていない なかまが {n}にん いるよ！',mapAllSaved:'なかまは ぜんいん たすけた！',mapLocked:'まだ いけないよ',
     mapHelp:'←→ えらぶ　Z / エンター スタート（タップでも OK）　C パンこうぼう　P / エスケープ タイトルへ',saveErased:'セーブを けしました',squash:'ぺしゃんこ！',stomp:'ふみっ！',checkpoint:'チェックポイント！',goal:'ゴール',
     // ボス
-    bossSleep:'ぐうぐう…',bubbleBurst:'パチーン！',
+    bossSleep:'ぐうぐう…',bubbleBurst:'パチーン！',bossWeak:'にがてだ！',bossWeakLabel:'にがて',
     // エンディング
     endTitle:'ぜんぶ おいしく やけました！',endText:'こげこげ大王を 3かいも やっつけて パンの せかいに へいわが もどった！',
     endScore:'スコア  {n}',endGrains:'あつめた こむぎ  {n} こ',pressMap:'スペース / エンター で ちずへ',
@@ -100,7 +100,7 @@ const TEXT={
     clearWheat:'Wheat +{n} (saved: {t})',clearNewHat:'You got a new hat! Visit the Bakery',mapBestTotal:'Best total {n}',
     mapSomeLeft:'{n} friend(s) still need saving here!',mapAllSaved:'All friends here are saved!',mapLocked:'Not yet!',
     mapHelp:'←→ Choose   Z / Enter Start (or tap)   C Bakery   P / Esc Title',saveErased:'Save data erased',squash:'Squish!',stomp:'Stomp!',checkpoint:'Checkpoint!',goal:'GOAL',
-    bossSleep:'Zzz…',bubbleBurst:'POP!',
+    bossSleep:'Zzz…',bubbleBurst:'POP!',bossWeak:'He hates that!',bossWeakLabel:'Weakness',
     endTitle:'Everything is baked just right!',endText:'You beat the Burnt King 3 times. Peace is back in the bread world!',
     endScore:'Score  {n}',endGrains:'Wheat collected  {n}',pressMap:'Press Space / Enter for the map',
     endAllTitle:'You saved all your friends!',endAllText:'All the bread friends are back together. The bread world is safe at last!',

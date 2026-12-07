@@ -7,6 +7,8 @@ defineBoss('koge',{
   hudName:{ja:'こげこげ大王',en:'Burnt King'},hudColors:['#ffd36a','#ff4a2a','#ffb43a'],
   hitColors:['#3a2414','#ff8a3a','#ffd36a'],finishColors:['#fff','#ffd36a','#ff8a3a'],
   attacks:['jump','charge','shoot','jump'],
+  weak:'wiener', // ウインナーむちで ぴしっ！ と はたかれるのが にがて
+  onWeak(b){bossKnock(b,6);},
   summonVy:-7,
   brake(b){b.vx*=0.8;},
   states:{

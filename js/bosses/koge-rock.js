@@ -24,6 +24,8 @@ defineBoss('kogeRock',{
   hudName:{ja:'こげこげ大王',en:'Burnt King'},hudColors:['#ffd36a','#ff4a2a','#ffb43a'],
   hitColors:['#3a2414','#ff8a3a','#b8aea0'],finishColors:['#fff','#ffd36a','#b8aea0'],
   attacks:['press','hop','rockfall','press'],
+  weak:'anko', // かたい アンパンの ごろごろで ゴロン！
+  onWeak(b){bossKnock(b,7);burst(b.x+b.w/2,b.y+b.h-10,ROCK_COLS,10,4);},
   summonVy:-7,
   brake(b){b.vx*=0.8;},
   crushing:(b,p)=>b.vy>1&&!b.onGround&&p.y+p.h/2>b.y+b.h*0.45, // うえから おちてきた

@@ -10,6 +10,8 @@ defineBoss('kogeWater',{
   hudName:{ja:'こげこげ大王の あわ',en:'Burnt King\'s Bubble'},hudColors:['#bff0ff','#3aa8f4','#bff0ff'],
   hitColors:['#dff6ff','#a8e0ff','#fff'],finishColors:['#fff','#c8f0ff','#ffd36a'],
   attacks:['charge','shoot','slam','charge'],
+  weak:'melon',weakMul:3, // クッキーの かどで あわが すぐ われる
+  onWeak(b){b.bw=2.6;bubbles(b.x+b.w/2,b.y+b.h/2,12,2.5);b.vx+=(player.x+player.w/2<b.x+b.w/2?1:-1)*4;},
   summonVy:-5,
   pre(b){b.dropT=1;b.bw=(b.bw||0)*0.92;}, // あしばは すりぬける・あわの ゆれが おさまる
   brake(b){bossSteer(b,0,0,0.1);},

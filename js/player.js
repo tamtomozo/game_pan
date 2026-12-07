@@ -140,7 +140,7 @@ function updatePlayer(){
       for(let i=2;i<pts.length;i++){
         const pt=pts[i];breakAt(pt.x,pt.y,20,'whip');
         for(const e of enemies){if(!e.dead&&e.active&&!p.whipHit.has(e)&&circleRect(pt.x,pt.y,26,e)){p.whipHit.add(e);damageEnemy(e,3,p.face,4);}}
-        if(boss&&!p.whipHit.has(boss)&&bossVulnerable()&&circleRect(pt.x,pt.y,26,bossHB())){p.whipHit.add(boss);hitBoss(3,12);}
+        if(boss&&!p.whipHit.has(boss)&&bossVulnerable()&&circleRect(pt.x,pt.y,26,bossHB())){p.whipHit.add(boss);hitBoss(3,12,'wiener');}
       }
     }
   }
