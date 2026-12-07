@@ -7,7 +7,7 @@ const G={state:'title',stage:0,score:0,grains:0,t:0,freeze:0,shake:0,flash:0,ban
 let lv,player,enemies=[],items=[],projs=[],parts=[],boss=null,signs=[],checks=[],goal=null;
 const cam={x:0,y:ROWS*TS-H,minX:0,maxX:0,fy:0};
 
-function isSolid(t){return t==='#'||t==='B'||t==='~'||t==='L'||t==='C';}
+function isSolid(t){return t==='#'||t==='B'||t==='~'||t==='L'||t==='C'||t==='R'||t==='D';}
 function tileAt(tx,ty){if(tx<0||tx>=lv.w)return'#';if(ty<0||ty>=lv.rows)return'.';return lv.t[ty][tx];}
 function tileAtP(x,y){return tileAt(Math.floor(x/TS),Math.floor(y/TS));}
 
@@ -27,8 +27,8 @@ function loadStage(i,cp){
   const S=STAGES[i];G.stage=i;G.theme=S.theme;
   const rows=buildRows(S.chunks,S.rows||ROWS);
   lv={w:rows[0].length,rows:rows.length,t:rows.map(r=>r.split('')),wob:{},arenaX:null,arenaCol:null,arenaRow:null,locked:false,water:!!S.water,ph:PHYS[S.water?'water':'land'],dark:!!S.dark,darkK:1,vents:[],
-    heat:{},heatT:{},melt:[],chocoBlockT:-99,chocoHintT:-999,chocoTextT:-99, // チョコの かべ（js/gimmicks.js）
-    hooks:[],hookHintT:-999}; // プレッツェルの フック（js/gimmicks.js）
+    // しかけ（js/gimmicks.js）：チョコの あつさ・じゅんばんに とける／ひらく マス・フック・スイッチ・ヒントの まち
+    heat:{},heatT:{},melt:[],hooks:[],switches:[],blockT:-99,hintT:-999,textT:-99};
   enemies=[];items=[];projs=[];parts=[];signs=[];checks=[];goal=null;boss=null;
   let start=null,si=0;
   for(let x=0;x<lv.w;x++)for(let y=0;y<lv.rows;y++){
@@ -39,6 +39,7 @@ function loadStage(i,cp){
     else if(c==='H')items.push({type:'heart',x:x*TS+5,y:y*TS+5,w:22,h:22,t:0});
     else if(c==='O')items.push({type:'air',x:x*TS+6,y:y*TS+6,w:20,h:20,t:x*5});
     else if(c==='J')lv.hooks.push({x:x*TS+16,y:y*TS+16,wob:0});
+    else if(c==='T')lv.switches.push({x:x*TS+16,y:y*TS+16,on:false,t:0});
     else if(c==='o')lv.vents.push({x:x*TS+16,y:(y+1)*TS,t:(x*37)%150});
     else if(c==='S')signs.push({x:x*TS+16,y:(y+1)*TS,text:S.signs[si++]||''});
     else if(c==='K')checks.push({x:x*TS+16,y:(y+1)*TS,on:false});
@@ -103,7 +104,7 @@ function moveBody(b){
     for(let tx=x0;tx<=x1;tx++)if(isSolid(tileAt(tx,y0))){b.y=(y0+1)*TS;b.vy=0;break;}
   }
 }
-// kind：どの こうげきか（'fire' だけが チョコの かべ C を あたためる。ほかは C に カチン！と はねかえる）
+// kind：どの こうげきか。チョコの かべ C は 'fire'、ゴツゴツいわ R は 'roll' だけが きく（js/gimmicks.js）
 function breakAt(x,y,r,kind){
   let hit=false;
   const x0=Math.floor((x-r)/TS),x1=Math.floor((x+r)/TS),y0=Math.floor((y-r)/TS),y1=Math.floor((y+r)/TS);
@@ -113,7 +114,11 @@ function breakAt(x,y,r,kind){
       lv.t[ty][tx]='.';hit=true;
       burst(tx*TS+16,ty*TS+16,['#f0d29a','#c99a5a','#fff0c8'],10,4);sfx('brk');G.shake=Math.max(G.shake,3);
     }else if(lv.t[ty][tx]==='C'){
-      if(kind==='fire')heatChoco(tx,ty);else chocoBlock(tx,ty);
+      if(kind==='fire')heatChoco(tx,ty);else tileBlock(tx,ty);
+    }else if(lv.t[ty][tx]==='R'){
+      if(kind==='roll'){breakRock(tx,ty);hit=true;}else tileBlock(tx,ty);
+    }else if(lv.t[ty][tx]==='D'&&kind!=='boomer'){ // ブーメランは とびらを すりぬける
+      tileBlock(tx,ty);
     }
   }
   return hit;

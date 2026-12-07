@@ -41,11 +41,17 @@ const PHYS={
     clearGrav:0.2,clearFall:2.8,clearHop:-5,
   },
 };
+// アンパンは みずの なかで おもい：すぐ しずみ、ふきあげる ながれ ^ にも まけない（そのかわり およぎは よわい）
+PHYS.waterHeavy=Object.assign({},PHYS.water,{
+  grav:0.38,maxFall:4.5,riseGrav:0.5,floatGrav:0.25,floatFall:3.2,sinkGrav:0.6,sinkFall:7,
+  stroke:-4.4,strokeGround:-5.6,current:1.4,upCurrent:0.12,upCurrentMax:-4.4, // upCurrentMax は ひとかきの はやさを じゃましない あたいに
+});
 const ABILS=['curry','anko','melon','wiener'];
 
 // ---- ステージ（下から行をそろえて連結。上は自動で空白） ----
 // # 地面  = 一方通行の足場(バゲット)  B ラスクブロック  ~ パンきじ(ボヨン)
-// C チョコの かべ（カレーパンの 火でだけ とける。js/gimmicks.js）  J プレッツェルの フック（ウインナーパンで ぶらさがる）
+// （パンごとの しかけ。js/gimmicks.js）C チョコの かべ（カレーパンの 火で とける）  R ゴツゴツいわ（アンパンの ごろごろで くだける）
+//   J プレッツェルの フック（ウインナーパンで ぶらさがる）  T スイッチ（メロンパンの ブーメランで おす）  D とびら（スイッチで ひらく）
 // P スタート  S 看板  K チェックポイント  G ゴール  * こむぎ  H いちごジャム
 // c カレー a あんこ m メロン w ウインナー r ネズミ b スズメ f フォーク  | ボス部屋  X ボス（どのボスかは boss:'koge' のように かく）
 // （みずのなか）o あわのでる かい  O シャボン(あわほきゅう)  Y かいそう  Q サンゴ  > < ^ ながれ

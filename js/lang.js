@@ -38,7 +38,10 @@ const TEXT={
     stageClear:'ステージクリア！',bonus:'ボーナス +{n}',nextArea:'つぎは {name} へ！',pressNext:'スペース で つぎへ',
     // プレイヤー・アイテム
     transform:'{name} に へんしん！',grain50:'こむぎ50こ！ +1',airRefill:'あわ ほきゅう！',heal:'げんき +2',
-    bubblePop:'あわが われちゃった！',chocoHard:'かたい チョコ！ {name}の ひで とけるかも？',chocoMelt:'とろ〜り！',hookHint:'プレッツェル！ {name}の むちなら つかまれそう…',squash:'ぺしゃんこ！',stomp:'ふみっ！',checkpoint:'チェックポイント！',goal:'ゴール',
+    bubblePop:'あわが われちゃった！',chocoHard:'かたい チョコ！ {name}の ひで とけるかも？',chocoMelt:'とろ〜り！',hookHint:'プレッツェル！ {name}の むちなら つかまれそう…',
+    rockHard:'ゴツゴツいわ！ {name}の ごろごろなら くだけそう…',rockBreak:'ガラガラッ！',
+    gateHint:'とびらが しまってる… どこかに スイッチが あるかも？',switchHint:'スイッチ！ {name}の ブーメランなら とどきそう…',switchOn:'カチッ！',
+    ankoSink:'おもくて しずむ！',squash:'ぺしゃんこ！',stomp:'ふみっ！',checkpoint:'チェックポイント！',goal:'ゴール',
     // ボス
     bossSleep:'ぐうぐう…',bubbleBurst:'パチーン！',
     // エンディング
@@ -65,7 +68,10 @@ const TEXT={
     deadWater:'Too soggy...',deadCrush:'Squashed...',deadBurn:'Burnt...',
     stageClear:'Stage Clear!',bonus:'Bonus +{n}',nextArea:'Next: {name}!',pressNext:'Space: next',
     transform:'You\'re a {name}!',grain50:'50 wheat! +1',airRefill:'Air refill!',heal:'Health +2',
-    bubblePop:'Your bubble popped!',chocoHard:'Hard chocolate! Maybe the {name}\'s fire can melt it?',chocoMelt:'Melty!',hookHint:'A pretzel! The {name}\'s whip could grab it…',squash:'Squish!',stomp:'Stomp!',checkpoint:'Checkpoint!',goal:'GOAL',
+    bubblePop:'Your bubble popped!',chocoHard:'Hard chocolate! Maybe the {name}\'s fire can melt it?',chocoMelt:'Melty!',hookHint:'A pretzel! The {name}\'s whip could grab it…',
+    rockHard:'A rocky boulder! The {name}\'s roll could smash it…',rockBreak:'Crash!',
+    gateHint:'The gate is shut… Maybe there\'s a switch somewhere?',switchHint:'A switch! The {name}\'s boomerang could reach it…',switchOn:'Click!',
+    ankoSink:'So heavy, it sinks!',squash:'Squish!',stomp:'Stomp!',checkpoint:'Checkpoint!',goal:'GOAL',
     bossSleep:'Zzz…',bubbleBurst:'POP!',
     endTitle:'Everything is baked just right!',endText:'You beat the Burnt King 3 times. Peace is back in the bread world!',
     endScore:'Score  {n}',endGrains:'Wheat collected  {n}',pressTitle:'Press Space / Enter for the title',

@@ -20,7 +20,7 @@ function updateProjs(){
         const dx=p.x+p.w/2-q.x,dy=p.y+p.h/2-q.y,d=Math.hypot(dx,dy)||1,s=Math.min(14,5+(q.t-32)*0.25);
         q.x+=dx/d*s;q.y+=dy/d*s;if(d<24||q.t>240||p.dead)q.dead=true;
       }
-      breakAt(q.x,q.y,q.r-3,'boomer');
+      breakAt(q.x,q.y,q.r-3,'boomer');boomerTouch(q); // スイッチ・こむぎ（js/gimmicks.js）
       if(q.t%3===0)addP({type:'star',x:q.x,y:q.y,life:12,size:4,color:'#fff3b0'});
     }else if(q.type==='star'){
       q.x+=q.vx;q.y+=q.vy;q.life--;
@@ -81,6 +81,7 @@ function updateItems(){
   for(const it of items){
     if(it.dead)continue;
     it.t++;
+    if(it.carry){carryItem(it);continue;} // ブーメランに くっついた こむぎ（js/gimmicks.js）
     if(it.suckT>0)it.suckT--;
     else if(it.type==='air'&&it.rise){
       it.y-=it.rise;it.x+=Math.sin(it.t*0.05)*0.4;

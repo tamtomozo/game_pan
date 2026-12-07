@@ -1,12 +1,13 @@
 'use strict';
 // しかけ：その パンでしか とおれない ばしょ
+//   C チョコの かべ（カレーパン）  R ゴツゴツいわ（アンパン）  J プレッツェルの フック（ウインナーパン）
+//   T スイッチ と D とびら（メロンパン）。メロンパンの ブーメランは こむぎも とってくる
+//   アンパンが みずの なかで おもく しずむのは js/data.js の PHYS.waterHeavy
 // =====================================================================
 //  チョコの かべ（C）：カレーパンの 火で あたためると とける
 //   ・火が あたっている あいだ だんだん やわらかくなり、CHOCO_HEAT フレームで とける
 //   ・とけると すぐ うえの チョコも じゅんばんに とけおちる
 //     （じめんの たかさで 火を はくだけで、たかい かべも ぜんぶ ひらく）
-//   ・ほかの こうげき（むち・ブーメラン・ごろごろ・ほし）は カチン！と はねかえる
-//   ・カレーパン いがいで ぶつかったり たたいたりすると ヒントを だす
 //   じょうたいは lv.heat・lv.heatT・lv.melt に ある（js/world.js の loadStage で つくる）
 // =====================================================================
 const CHOCO_HEAT=30;   // とけるまでに 火を あてる フレームすう（だいたい 0.5びょう）
@@ -31,34 +32,47 @@ function meltChoco(tx,ty,byFire){
   for(let i=0;i<9;i++)addP({x:cx+rand(-12,12),y:cy+rand(-8,12),vx:rand(-1.2,1.2),vy:rand(-1.5,0.5),life:(rand(26,42))|0,size:rand(2.5,4.5),color:CHOCO_COLS[i%3],g:0.25,drag:0.98});
   for(let i=0;i<3;i++)addP({type:'smoke',x:cx+rand(-10,10),y:cy+rand(-6,6),vy:-rand(0.5,1.2),life:24,size:5,color:'rgba(255,236,220,0.55)',drag:0.95});
   sfx('melt');
-  if(byFire&&G.t-lv.chocoTextT>40){lv.chocoTextT=G.t;popText(cx,cy-24,T('chocoMelt'),'#ffe0b0');}
+  if(byFire&&G.t-lv.textT>40){lv.textT=G.t;popText(cx,cy-24,T('chocoMelt'),'#ffe0b0');}
   if(tileAt(tx,ty-1)==='C')lv.melt.push({tx,ty:ty-1,t:CHOCO_CHAIN});
 }
-// 火 いがいの こうげきが あたった
-function chocoBlock(tx,ty){
-  if(G.t-lv.chocoBlockT<14)return;
-  lv.chocoBlockT=G.t;
+// =====================================================================
+//  きょうつう：その パンで ないと ひらけない タイル
+//   ちがう こうげきが あたると カチン！。ちがう パンで ぶつかったり たたいたりすると ヒントを だす
+// =====================================================================
+const TILE_KEY={
+  C:{form:'curry',hint:'chocoHard'},  // チョコの かべ
+  R:{form:'anko',hint:'rockHard'},    // ゴツゴツいわ
+  D:{form:'melon',hint:'gateHint'},   // とびら（スイッチで ひらく）
+};
+function tileBlock(tx,ty){
+  if(G.t-lv.blockT<14)return;
+  lv.blockT=G.t;
   const cx=tx*TS+16,cy=ty*TS+16;
   sfx('clink');sparkle(cx,cy,3,'#ffe6c0');
-  chocoHint(tx,ty);
+  tileHint(tx,ty);
 }
-// 「カレーパンの ひで とけるかも？」（かべの うえに すこし ながく だして、しばらくは くりかえさない）
-function chocoHint(tx,ty){
-  if(player.form==='curry'||G.t-lv.chocoHintT<240)return;
-  lv.chocoHintT=G.t;
-  while(tileAt(tx,ty-1)==='C')ty--;
-  addP({type:'text',x:clamp(tx*TS+16,cam.x+180,cam.x+W-180),y:ty*TS-22,vy:-0.5,life:130,text:T('chocoHard',{name:L(FORMS.curry.name)}),color:'#fff',drag:0.98});
+// かべの うえに すこし ながく だして、しばらくは くりかえさない
+function tileHint(tx,ty){
+  const t=tileAt(tx,ty),k=TILE_KEY[t];
+  if(!k||player.form===k.form||G.t-lv.hintT<240)return;
+  lv.hintT=G.t;
+  while(tileAt(tx,ty-1)===t)ty--;
+  showHint(tx*TS+16,ty*TS-22,T(k.hint,{name:L(FORMS[k.form].name)}));
+}
+function showHint(x,y,text){
+  addP({type:'text',x:clamp(x,cam.x+200,cam.x+W-200),y,vy:-0.5,life:140,text,color:'#fff',drag:0.98});
 }
 function updateGimmicks(){
+  // じゅんばんに とける チョコ・ひらく とびら
   const list=lv.melt;lv.melt=[];
-  for(const m of list){if(--m.t<=0)meltChoco(m.tx,m.ty,false);else lv.melt.push(m);}
-  // チョコに ぶつかったら ヒント
+  for(const m of list){if(--m.t<=0)(m.gate?openGateTile:meltChoco)(m.tx,m.ty,false);else lv.melt.push(m);}
+  // ぶつかったら ヒント
   const p=player;
   if(p.hitWall&&!p.dead){
     const tx=Math.floor((p.hitWall>0?p.x+p.w+2:p.x-2)/TS),ty=Math.floor((p.y+p.h/2)/TS);
-    if(tileAt(tx,ty)==='C')chocoHint(tx,ty);
+    tileHint(tx,ty);
   }
-  hookHint();
+  hookHint();switchHint();
 }
 // ---------- えがく ----------
 function mixRGB(a,b,t){return'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')';}
@@ -143,12 +157,12 @@ function releaseSwing(p,jump){
 }
 function hookHint(){
   const p=player;
-  if(p.dead||p.form==='wiener'||G.t-lv.hookHintT<480)return;
+  if(p.dead||p.form==='wiener'||G.t-lv.hintT<480)return;
   const cx=p.x+p.w/2,cy=p.y+p.h/2;
   for(const h of lv.hooks){
     if(Math.abs(h.x-cx)<90&&h.y<cy&&cy-h.y<HOOK_REACH){
-      lv.hookHintT=G.t;
-      addP({type:'text',x:clamp(h.x,cam.x+200,cam.x+W-200),y:h.y-34,vy:-0.4,life:150,text:T('hookHint',{name:L(FORMS.wiener.name)}),color:'#fff',drag:0.98});
+      lv.hintT=G.t;
+      showHint(h.x,h.y-34,T('hookHint',{name:L(FORMS.wiener.name)}));
       return;
     }
   }
@@ -190,3 +204,104 @@ function drawRope(p){
   }
 }
 function ropeSeg(x,y,rx,ry,a,col){ctx.beginPath();ctx.ellipse(x,y,rx,ry,a,0,7);ctx.fillStyle=col;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#5a1a10';ctx.stroke();}
+
+// =====================================================================
+//  ゴツゴツいわ（R）：アンパンの ごろごろで くだける
+// =====================================================================
+function breakRock(tx,ty){
+  lv.t[ty][tx]='.';
+  const cx=tx*TS+16,cy=ty*TS+16;
+  burst(cx,cy,ROCK_COLS,12,5);dust(cx,cy+12,4);sfx('crumble');G.shake=Math.max(G.shake,5);
+  if(G.t-lv.textT>30){lv.textT=G.t;popText(cx,cy-24,T('rockBreak'),'#fff');}
+}
+
+// =====================================================================
+//  スイッチ（T）と とびら（D）：メロンパンの ブーメランで スイッチを おすと、いちばん ちかい とびらが ひらく
+//   ブーメランは かべを とおりぬけるので、かべの なかに とじこめた スイッチにも とどく
+//   メロンパンの ブーメランに あたった こむぎは くっついて、もどってきたときに てに はいる
+// =====================================================================
+const GATE_CHAIN=6; // とびらが 1マスずつ ひらく まち
+// ブーメランが とんでいる あいだ まいフレーム よぶ（js/objects.js）
+function boomerTouch(q){
+  for(const s of lv.switches)if(!s.on&&Math.hypot(s.x-q.x,s.y-q.y)<q.r+12)pressSwitch(s);
+  for(const it of items)if(it.type==='grain'&&!it.dead&&!it.carry&&circleRect(q.x,q.y,q.r,it)){it.carry=q;it.cdx=rand(-8,8);it.cdy=rand(-8,8);sfx('coin');}
+}
+// くっついた こむぎ（js/objects.js の updateItems から よぶ）。ブーメランが もどったら てに はいる
+function carryItem(it){
+  const q=it.carry;
+  if(q.dead){it.carry=null;collect(it);return;}
+  it.x=q.x+it.cdx-it.w/2;it.y=q.y+it.cdy-it.h/2;
+}
+function pressSwitch(s){
+  s.on=true;s.t=0;sfx('switch');G.shake=Math.max(G.shake,3);
+  ring(s.x,s.y,'#fff',30);sparkle(s.x,s.y,8,'#d8ffb0');popText(s.x,s.y-30,T('switchOn'),'#e8ffd0');
+  // いちばん ちかい とびらの マスから、つながっている とびらを ぜんぶ さがす
+  let best=null,bd=1e9;
+  for(let y=0;y<lv.rows;y++)for(let x=0;x<lv.w;x++)if(lv.t[y][x]==='D'){const d=Math.hypot(x*TS+16-s.x,y*TS+16-s.y);if(d<bd){bd=d;best=[x,y];}}
+  if(!best)return;
+  const seen=new Set([best+'']),q=[best],cells=[];
+  while(q.length){
+    const[x,y]=q.shift();cells.push([x,y]);
+    for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=[x+dx,y+dy];if(tileAt(n[0],n[1])==='D'&&!seen.has(n+'')){seen.add(n+'');q.push(n);}}
+  }
+  cells.sort((a,b)=>a[1]-b[1]||a[0]-b[0]); // うえから じゅんばんに
+  cells.forEach(([x,y],i)=>lv.melt.push({tx:x,ty:y,t:20+i*GATE_CHAIN,gate:true}));
+}
+function openGateTile(tx,ty){
+  if(lv.t[ty][tx]!=='D')return;
+  lv.t[ty][tx]='.';
+  const cx=tx*TS+16,cy=ty*TS+16;
+  burst(cx,cy,['#e0a860','#b07030','#fff0c8'],8,3);sparkle(cx,cy,3);sfx('pop');
+  if(lv.water)bubbles(cx,cy,4);else dust(cx,cy,3);
+}
+// メロンパン いがいで スイッチの ちかくに くると ヒント
+function switchHint(){
+  const p=player;
+  if(p.dead||p.form==='melon'||G.t-lv.hintT<480)return;
+  const cx=p.x+p.w/2,cy=p.y+p.h/2;
+  for(const s of lv.switches){
+    if(!s.on&&Math.abs(s.x-cx)<150&&Math.abs(s.y-cy)<120){
+      lv.hintT=G.t;showHint(s.x,s.y-56,T('switchHint',{name:L(FORMS.melon.name)}));return;
+    }
+  }
+}
+
+// ---------- えがく（いわ・とびら・スイッチ） ----------
+function drawRockTile(c,x,y,tx,ty){
+  const h=hash(tx,ty),r=TS/2-1.5,cx=x+16,cy=y+16;
+  c.beginPath();
+  for(let i=0;i<8;i++){const a=i/8*Math.PI*2+h,k=0.86+0.14*hash(tx+i,ty-i);i?c.lineTo(cx+Math.cos(a)*r*k*1.05,cy+Math.sin(a)*r*k):c.moveTo(cx+Math.cos(a)*r*k*1.05,cy+Math.sin(a)*r*k);}
+  c.closePath();
+  const g=c.createLinearGradient(x,y,x+TS,y+TS);g.addColorStop(0,'#b8ae9e');g.addColorStop(1,'#6e645a');
+  c.fillStyle=g;c.fill();c.lineWidth=2;c.strokeStyle='#3a342e';c.stroke();
+  c.strokeStyle='rgba(58,52,46,0.6)';c.lineWidth=1.5;c.beginPath();
+  c.moveTo(cx-6+h*6,cy-8);c.lineTo(cx-1,cy-1);c.lineTo(cx+5,cy+2+h*4);c.moveTo(cx-1,cy-1);c.lineTo(cx-4,cy+7);c.stroke();
+  ell(c,cx-6,cy-7,4,2,'rgba(255,255,255,0.35)',null,0,-0.5);
+}
+function drawGate(c,x,y,tx,ty){
+  const top=tileAt(tx,ty-1)!=='D',bot=tileAt(tx,ty+1)!=='D';
+  const opening=lv.melt.some(m=>m.gate&&m.tx===tx&&m.ty===ty),sh=opening?Math.sin(G.t*1.3)*1.5:0;
+  c.fillStyle='rgba(60,30,10,0.35)';c.fillRect(x+2,y,TS-4,TS);
+  for(const bx of[7,16,25]){ // スティックパンの こうし
+    rr(c,x+bx-3.5+sh,y-(top?-2:1),7,TS+(top?-2:2)-(bot?2:0),3.5);c.fillStyle='#e0a860';c.fill();c.lineWidth=1.5;c.strokeStyle='#7a4a1e';c.stroke();
+    c.fillStyle='rgba(255,250,230,0.5)';c.fillRect(x+bx-1.5+sh,y+4,1.5,TS-8);
+  }
+  if(top){ // かぎの マーク
+    ell(c,x+16,y+12,7,7,'#ffd36a','#8a5a00',1.5);c.fillStyle='#8a5a00';c.beginPath();c.arc(x+16,y+11,2,0,7);c.fill();c.fillRect(x+15,y+11,2,5);
+  }
+}
+function drawSwitches(){
+  const c=ctx;
+  for(const s of lv.switches){
+    if(s.x<cam.x-60||s.x>cam.x+W+60)continue;
+    if(s.on)s.t++;
+    const press=s.on?Math.min(1,s.t/6):0;
+    c.save();c.translate(s.x,s.y+10);
+    rr(c,-14,-4,28,10,4);c.fillStyle='#8a8a9a';c.fill();c.lineWidth=2;c.strokeStyle='#3a3a4a';c.stroke(); // だい
+    const top=-14+press*7;
+    ell(c,0,top+4,12,7,s.on?'#7ad04a':'#ff6a5a',s.on?'#2a6a1a':'#8a1a1a',2);          // ボタン（クッキーいろの ふち）
+    ell(c,-4,top+1,4,2,'rgba(255,255,255,0.6)');
+    c.restore();
+    if(!s.on&&G.t%40===0)sparkle(s.x+rand(-10,10),s.y-rand(0,12),1,'#fff6b0');
+  }
+}

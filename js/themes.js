@@ -66,6 +66,8 @@ function drawTiles(){
         c.stroke();
       }
     }else if(t==='C')drawChoco(c,x,y,tx,ty);
+    else if(t==='R')drawRockTile(c,x,y,tx,ty);
+    else if(t==='D')drawGate(c,x,y,tx,ty);
     else if(t==='L'){
       const[base,bar,line]=th.lock;
       c.fillStyle=base;c.fillRect(x,y,TS,TS);c.fillStyle=bar;c.fillRect(x+6,y,5,TS);c.fillRect(x+20,y,5,TS);

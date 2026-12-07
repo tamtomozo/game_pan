@@ -75,7 +75,7 @@ function draw(){
   const shx=G.shake?rand(-G.shake,G.shake):0,shy=G.shake?rand(-G.shake,G.shake):0;
   drawBG(G.theme,cam.x,cam.y);
   ctx.save();ctx.translate(-Math.round(cam.x)+shx,-Math.round(cam.y)+shy);
-  drawTiles();drawVents();drawHooks();drawSigns();drawItems();
+  drawTiles();drawVents();drawHooks();drawSwitches();drawSigns();drawItems();
   const under=player.dead&&player.crushed; // つぶされた パンは いわの したに
   if(under)drawPlayer();
   for(const e of enemies)drawEnemy(e);

@@ -36,7 +36,7 @@ function updatePlayer(){
   if(--p.blinkT<-6)p.blinkT=(rand(120,280))|0;
   if(!K.act||P.act)p.needRelease=false;
   const actH=K.act&&!p.needRelease,actP=P.act;
-  const f=p.form,move=(K.left?-1:0)+(K.right?1:0),wet=lv.water,ph=lv.ph;
+  const f=p.form,move=(K.left?-1:0)+(K.right?1:0),wet=lv.water,ph=wet&&f==='anko'?PHYS.waterHeavy:lv.ph; // アンパンは みずの なかで おもい
   p.inhaling=f==='plain'&&actH&&p.hurtT<=0;
   const breathing=f==='curry'&&actH&&p.hurtT<=0;
   // フックに ぶらさがっている あいだは ふりこの うごきだけ（js/gimmicks.js）
@@ -176,6 +176,7 @@ function transform(ab){
   const p=player;p.form=ab;p.needRelease=true;G.freeze=28;G.flash=1;p.s=1.45;p.sv=0;p.roll=0;p.whip=0;p.swing=null;
   const cx=p.x+p.w/2,cy=p.y+p.h/2;ring(cx,cy,'#fff',52);ring(cx,cy,'#ffd36a',36);sparkle(cx,cy,12);
   sfx('transform');setBanner(T('transform',{name:L(FORMS[ab].name)}),L(FORMS[ab].desc),120,ab);
+  if(lv.water&&ab==='anko')popText(cx,cy-40,T('ankoSink'),'#c8f0ff');
 }
 function spit(){
   const p=player;
