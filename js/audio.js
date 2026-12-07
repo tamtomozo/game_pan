@@ -39,6 +39,7 @@ const SFX={
   gulp(){tone(320,0.08,'sine',0.22,120);tone(220,0.1,'sine',0.18,90,0.08);},
   transform(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,0.13,'square',0.07,null,i*0.055));},
   fire(){noise(0.16,0.09,500);tone(90,0.12,'sawtooth',0.04,60);},
+  steam(){noise(0.18,0.05,3200);tone(300,0.12,'sine',0.03,420);}, // みずの なかの ゆげ：シュー
   roll(){tone(110,0.45,'sawtooth',0.06,55);noise(0.3,0.05,300);},
   throw(){tone(700,0.16,'triangle',0.1,330);},
   whip(){noise(0.08,0.12,3200);tone(950,0.08,'sine',0.06,300);},

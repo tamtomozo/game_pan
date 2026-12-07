@@ -127,8 +127,13 @@ function updatePlayer(){
   // ファイヤー
   if(breathing){
     p.fireT++;
-    if(p.fireT%3===1)projs.push({type:'fire',x:p.x+p.w/2+p.face*16,y:p.y+p.h*0.5+rand(-3,3),vx:p.face*rand(13,17)+p.vx*0.4,vy:rand(-0.7,0.5),r:12,life:24,max:24,friendly:true,t:0});
-    if(p.fireT%10===1)sfx('fire');
+    if(wet){ // みずの なかでは 火が ゆげに なる：ちかくまでしか とどかず、あたる かいすうも すくない（js/objects.js）
+      if(p.fireT%3===1)projs.push({type:'fire',steam:true,x:p.x+p.w/2+p.face*16,y:p.y+p.h*0.5+rand(-3,3),vx:p.face*rand(9,11)+p.vx*0.3,vy:rand(-0.9,-0.2),r:10,life:20,max:20,friendly:true,t:0});
+      if(p.fireT%10===1)sfx('steam');
+    }else{
+      if(p.fireT%3===1)projs.push({type:'fire',x:p.x+p.w/2+p.face*16,y:p.y+p.h*0.5+rand(-3,3),vx:p.face*rand(13,17)+p.vx*0.4,vy:rand(-0.7,0.5),r:12,life:24,max:24,friendly:true,t:0});
+      if(p.fireT%10===1)sfx('fire');
+    }
   }else p.fireT=0;
   // すいこみ
   if(p.inhaling)doInhale();
@@ -175,7 +180,7 @@ function swallow(e){
 function transform(ab){
   const p=player;p.form=ab;p.needRelease=true;G.freeze=28;G.flash=1;p.s=1.45;p.sv=0;p.roll=0;p.whip=0;p.swing=null;
   const cx=p.x+p.w/2,cy=p.y+p.h/2;ring(cx,cy,'#fff',52);ring(cx,cy,'#ffd36a',36);sparkle(cx,cy,12);
-  sfx('transform');setBanner(T('transform',{name:L(FORMS[ab].name)}),L(FORMS[ab].desc),120,ab);
+  sfx('transform');setBanner(T('transform',{name:L(FORMS[ab].name)}),formDesc(ab),120,ab);
   if(lv.water&&ab==='anko')popText(cx,cy-40,T('ankoSink'),'#c8f0ff');
 }
 function spit(){

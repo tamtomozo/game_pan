@@ -7,7 +7,7 @@ function drawHUD(){
   for(let i=0;i<G.maxHp;i++)drawHeart(30+i*26,30,9.5,i<p.hp);
   c.save();c.translate(36,80);c.scale(0.72,0.72);const bb=Math.sin(G.t*0.12)*0.05;c.scale(1-bb,1+bb);drawBread(c,p.form,{face:1,hat:wornHat()});c.restore();
   txt(L(FORMS[p.form].name),62,57,18,'#7a3a10',null,'left',undefined,226);
-  txt(L(FORMS[p.form].desc)+(p.form!=='plain'?T('spitHint'):''),62,76,12,'#a0603a',null,'left',undefined,226);
+  txt(formDesc(p.form)+(p.form!=='plain'?T('spitHint'):''),62,76,12,'#a0603a',null,'left',undefined,226);
   rr(c,W-200,10,190,58,14);c.fillStyle='rgba(255,248,230,0.88)';c.fill();c.stroke();
   drawGrain(W-178,30,1.1);txt('× '+G.grains,W-160,30,18,'#7a3a10',null,'left');
   txt(T('score',{n:G.score}),W-20,53,16,'#7a3a10',null,'right',undefined,170);

@@ -12,12 +12,14 @@ const BREAD={
 };
 const FORMS={
   plain:{name:{ja:'まるパン',en:'Round Bun'},desc:{ja:'X ながおし：すいこみ',en:'Hold X: inhale'}},
-  curry:{name:{ja:'カレーパン',en:'Curry Bun'},desc:{ja:'X ながおし：ファイヤーブレス',en:'Hold X: fire breath'}},
+  curry:{name:{ja:'カレーパン',en:'Curry Bun'},desc:{ja:'X ながおし：ファイヤーブレス',en:'Hold X: fire breath'},
+    wetDesc:{ja:'X ながおし：ゆげ（みずで よわい）',en:'Hold X: steam (weak in water)'}}, // みずの なかでは 火が ゆげに なる
   anko:{name:{ja:'アンパン',en:'Bean Bun'},desc:{ja:'X：おおきくなって ごろごろアタック',en:'X: grow big and roll'}},
   melon:{name:{ja:'メロンパン',en:'Melon Bun'},desc:{ja:'X：クッキーブーメラン',en:'X: cookie boomerang'}},
   wiener:{name:{ja:'ウインナーパン',en:'Sausage Bun'},desc:{ja:'X：ウインナーむち',en:'X: sausage whip'}},
 };
-// name・desc は L() で いまの ことばを とりだす
+// name・desc は L() で いまの ことばを とりだす。みずの なかで ちがう せつめいが あれば wetDesc
+function formDesc(f){const F=FORMS[f];return L(typeof lv!=='undefined'&&lv&&lv.water&&F.wetDesc||F.desc);}
 // てきの データは js/enemies/*.js の defineEnemy() に ある
 const AREA_NAMES={1:{ja:'パンの くに',en:'Bread Land'},2:{ja:'うみの せかい',en:'Ocean World'},3:{ja:'ゴツゴツ いわやま',en:'Rocky Mountain'}};
 function stageLabel(i){const a=STAGES[i].area||1;let n=0;for(let j=0;j<=i;j++)if((STAGES[j].area||1)===a)n++;return a+'-'+n;}

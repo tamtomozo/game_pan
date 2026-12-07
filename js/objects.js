@@ -8,7 +8,11 @@ function updateProjs(){
   for(const q of projs){
     if(q.dead)continue;
     q.t++;
-    if(q.type==='fire'){
+    if(q.type==='fire'&&q.steam){ // ゆげ（みずの なかの カレーパン）：すぐ とまって ふわっと うく
+      q.x+=q.vx;q.y+=q.vy;q.vx*=0.9;q.vy-=0.05;q.r+=0.8;q.life--;
+      if(q.life<=0){q.dead=true;if(Math.random()<0.4)bubbles(q.x,q.y,1,0.8);}
+      if(isSolid(tileAtP(q.x,q.y))){breakAt(q.x,q.y,10,'fire');q.life=Math.min(q.life,2);}
+    }else if(q.type==='fire'){
       q.x+=q.vx;q.y+=q.vy;q.vx*=0.94;q.vy-=0.03;q.r+=0.6;q.life--;
       if(q.life<=0)q.dead=true;
       if(isSolid(tileAtP(q.x,q.y))){breakAt(q.x,q.y,12,'fire');q.life=Math.min(q.life,2);}
@@ -50,7 +54,7 @@ function updateProjs(){
     }
     if(q.dead)continue;
     if(q.friendly){
-      const dmg={fire:1,boomer:2,star:5}[q.type],inv={fire:6,boomer:14,star:10}[q.type];
+      const dmg={fire:1,boomer:2,star:5}[q.type],inv=q.steam?14:{fire:6,boomer:14,star:10}[q.type]; // ゆげは あたる かいすうが はんぶんより すくない
       for(const o of projs)if(o.type==='sbub'&&!o.dead&&Math.hypot(o.x-q.x,o.y-q.y)<o.r+q.r){o.dead=true;bubbles(o.x,o.y,6);sfx('pop');}
       for(const e of enemies){
         if(e.dead||!e.active||e.suckT>0)continue;
@@ -59,7 +63,7 @@ function updateProjs(){
         }
       }
       if(!q.dead&&bossVulnerable()&&circleRect(q.x,q.y,q.r,bossHB())){
-        hitBoss(dmg,q.type==='fire'?7:16,q.type==='fire'?'curry':q.type==='boomer'?'melon':q.ab); // ほしは はきだした ぐざいの パン
+        hitBoss(dmg,q.steam?16:q.type==='fire'?7:16,q.type==='fire'?'curry':q.type==='boomer'?'melon':q.ab); // ほしは はきだした ぐざいの パン
         if(q.type==='star'){q.dead=true;sparkle(q.x,q.y,10);ring(q.x,q.y,'#fff',26);}
       }
     }else if(!p.dead&&circleRect(q.x,q.y,q.r*0.8,phb())){hurtPlayer(q.x,q.crush);q.dead=true;if(q.type==='rock')rockBreak(q.x,q.y+q.r);}
@@ -279,7 +283,13 @@ function drawGoal(g){
 function drawProjs(){
   const c=ctx;
   for(const q of projs){
-    if(q.type==='fire'){
+    if(q.type==='fire'&&q.steam){
+      const a=q.life/q.max;c.save();c.globalAlpha=Math.min(0.85,a*1.3);
+      ell(c,q.x,q.y,q.r,q.r*0.85,'rgba(240,250,255,0.55)');
+      ell(c,q.x-q.r*0.35,q.y-q.r*0.2,q.r*0.55,q.r*0.5,'rgba(255,255,255,0.7)');
+      ell(c,q.x+q.r*0.3,q.y+q.r*0.15,q.r*0.45,q.r*0.4,'rgba(255,255,255,0.5)');
+      c.restore();
+    }else if(q.type==='fire'){
       const a=q.life/q.max;c.save();c.globalCompositeOperation='lighter';
       c.globalAlpha=Math.min(1,a*1.4);
       ell(c,q.x,q.y,q.r,q.r,a>0.6?'#ffb030':a>0.3?'#ff6a1a':'#a02a10');
